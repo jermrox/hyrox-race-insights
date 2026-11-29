@@ -181,7 +181,7 @@ for g in base:
     contact = addr.get("contactDetails") or g["address"].get("contactDetails") or {}
     out.append({
         "id": gid, "name": g["gymName"].strip(), "type": gym_type(g["gymName"]),
-        "street": addr.get("street", ""), "city": addr.get("city", ""), "zip": addr.get("postalCode", ""), "county": county,
+        "street": addr.get("street", ""), "city": addr.get("city", "").strip(),  "zip": addr.get("postalCode", ""), "county": county,
         "lat": lat, "lng": lng,
         "phone": phone(contact.get("phone")) or phone(e.get("phone")), "email": contact.get("email"),
         "website": e.get("website"), "instagram": e.get("instagram"), "facebook": e.get("facebook"), "tiktok": e.get("tiktok"),

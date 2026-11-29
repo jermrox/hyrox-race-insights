@@ -204,6 +204,45 @@ select { background: var(--raised); border: 1px solid var(--line); border-radius
 .leaflet-control-attribution a { color: var(--muted) !important; }
 .tiles-on .leaflet-tile-pane { filter: saturate(0.55); }
 
+/* Search suggestions */
+.searchwrap { position: relative; flex: 1 1 340px; min-width: 0; display: flex; }
+.searchwrap .box { flex: 1; }
+.suggest { position: absolute; z-index: 1100; top: calc(100% + 6px); left: 0; right: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 6px; max-height: 360px; overflow-y: auto; }
+.sopt { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: none; padding: 9px 10px; border-radius: 8px; cursor: pointer; }
+.sopt:hover, .sopt[aria-selected=true] { background: var(--raised); }
+.sopt .k { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--turf); min-width: 52px; }
+.sopt .n { font-weight: 600; }
+.sopt .m { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+/* Active filters */
+.active { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.achip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 5px 6px 5px 10px; border-radius: 999px; background: var(--fg); color: var(--bg); border: 0; cursor: pointer; }
+.achip span { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: rgb(127 127 127 / 0.35); font-size: 12px; line-height: 1; }
+.filtertoggle { display: none; }
+.morefilters { display: grid; gap: 12px; }
+
+/* Map view toggle (phones) */
+.viewbar { display: none; }
+.seg { display: inline-flex; background: var(--ink); color: var(--ink-fg); border-radius: 999px; padding: 4px; box-shadow: 0 8px 28px rgb(0 0 0 / 0.3); }
+.seg button { border: 0; background: none; color: inherit; font-weight: 700; font-size: 14px; padding: 10px 20px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed=true] { background: var(--turf); color: var(--turf-fg); }
+
+.boundsopt { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow); cursor: pointer; }
+.boundsopt input { accent-color: var(--turf); width: 16px; height: 16px; margin: 0; }
+.dist { font-size: 12px; font-weight: 700; color: var(--fg); white-space: nowrap; }
+.status { font-size: 12px; font-weight: 600; }
+.status.open { color: var(--deal); }
+.status.closed { color: var(--muted); }
+.pin.hover { transform: scale(1.35); background: var(--signal); }
+.pin { transition: transform 0.12s; }
+.railwrap { position: relative; }
+.railbtn { position: absolute; top: 50%; transform: translateY(-60%); z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); cursor: pointer; font-size: 18px; font-weight: 700; }
+.railbtn.l { left: -10px; } .railbtn.r { right: -10px; }
+.skel { height: 84px; margin: 12px 16px; border-radius: 12px; background: linear-gradient(90deg, var(--raised), var(--line), var(--raised)); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.toast { position: fixed; z-index: 2000; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--ink-fg); padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; box-shadow: var(--shadow); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 /* Footer */
 footer { margin-top: 28px; background: var(--ink); color: var(--ink-fg); }
 footer .wrap { padding-block: 28px; display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -215,10 +254,17 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
 
 @media (max-width: 1000px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); }
-  .main { grid-template-columns: minmax(0, 1fr); height: auto; }
-  .mapwrap { height: 58vh; min-height: 360px; }
-  .side { height: 78vh; min-height: 480px; }
+  .main { grid-template-columns: minmax(0, 1fr); height: calc(100svh - 150px); min-height: 520px; }
+  .main[data-view=list] .mapwrap { display: none; }
+  .main[data-view=map] .side { display: none; }
   footer .wrap { grid-template-columns: minmax(0, 1fr); }
+  .viewbar { display: flex; justify-content: center; position: sticky; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 900; margin-top: -64px; pointer-events: none; padding-bottom: 6px; }
+  .viewbar .seg { pointer-events: auto; }
+  .railbtn { display: none; }
+}
+@media (max-width: 760px) {
+  .filtertoggle { display: inline-flex; align-items: center; gap: 6px; }
+  .morefilters[data-open=false] { display: none; }
 }
 @media (max-width: 560px) {
   .nav { flex-wrap: nowrap; }
@@ -228,6 +274,12 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
   .brand b { font-size: 19px; white-space: nowrap; }
   .stat .k { font-size: 12px; }
   .frow > .label { min-width: 0; width: 100%; }
+  .searchwrap { flex-basis: 100%; }
+  .maptools { top: 8px; right: 8px; gap: 6px; }
+  .tool, .boundsopt { font-size: 12px; padding: 7px 10px; }
+  .legend { padding: 7px 9px; bottom: 76px; }
+  .legend .ramp span { width: 26px; }
+  .chipbtn { width: 100%; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero h1, .stats { animation: rise 0.5s ease-out both; }
@@ -261,11 +313,14 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
       <div class="stat"><div class="v" id="sDeals">–</div><div class="k">with intro deals</div></div>
     </div>
     <div class="searchbig">
-      <label class="box" for="q">
-        <span class="label" style="white-space:nowrap">Search</span>
-        <input id="q" type="search" placeholder="City, ZIP code or club name" autocomplete="off">
-        <button class="go" type="button" id="goList">Show clubs</button>
-      </label>
+      <div class="searchwrap">
+        <label class="box" for="q">
+          <span class="label" style="white-space:nowrap">Search</span>
+          <input id="q" type="search" placeholder="City, county, ZIP or club name" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+          <button class="go" type="button" id="goList">Show clubs</button>
+        </label>
+        <div id="suggest" class="suggest" role="listbox" aria-label="Suggestions" hidden></div>
+      </div>
       <button class="chipbtn" type="button" id="nearMe">Clubs near me</button>
     </div>
   </div>
@@ -274,7 +329,11 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
 <section class="deals gut" aria-labelledby="dealsTitle">
   <div class="wrap">
     <div class="head"><h2 id="dealsTitle">Intro deals right now</h2><span class="note" id="dealsNote"></span></div>
-    <div class="rail" id="dealRail"></div>
+    <div class="railwrap">
+      <button class="railbtn l" type="button" id="railL" aria-label="Scroll deals left">‹</button>
+      <div class="rail" id="dealRail"></div>
+      <button class="railbtn r" type="button" id="railR" aria-label="Scroll deals right">›</button>
+    </div>
   </div>
 </section>
 
@@ -288,17 +347,22 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
           <option value="deals">Sort: Deals first</option>
           <option value="near">Sort: Nearest to map center</option>
         </select>
-        <button id="reset" class="linkbtn" type="button" style="margin-left:auto">Clear all filters</button>
+        <button id="filterToggle" class="pill filtertoggle" type="button" aria-expanded="false" aria-controls="moreFilters">Filters <span class="c" id="fcount"></span></button>
+        <button id="reset" class="linkbtn" type="button" style="margin-left:auto">Clear all</button>
       </div>
-      <div class="frow" id="types"><span class="label">Club type</span></div>
-      <div class="frow" id="feats"><span class="label">Must have</span></div>
+      <div class="active" id="activeChips" aria-label="Active filters"></div>
+      <div class="morefilters" id="moreFilters" data-open="false">
+        <div class="frow" id="types"><span class="label">Club type</span></div>
+        <div class="frow" id="feats"><span class="label">Must have</span></div>
+      </div>
     </div>
 
-    <div class="main">
+    <div class="main" id="main" data-view="list">
       <div class="mapwrap" id="mapwrap">
         <div id="map" role="region" aria-label="Map of HYROX clubs in North Carolina"></div>
         <div class="maptools">
           <button id="fence" class="tool" type="button" aria-pressed="false">Draw a search circle</button>
+          <label class="boundsopt"><input id="inView" type="checkbox"> Only clubs in this view</label>
           <div id="radiusBox" class="radius" hidden>
             <label for="radius">Radius <b id="rv" class="num">10 mi</b></label>
             <input id="radius" type="range" min="2" max="50" value="10">
@@ -317,13 +381,15 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
       </div>
 
       <aside class="side" aria-label="Clubs">
-        <div class="sidehead"><b id="count" class="num">–</b><span id="scope" class="note"></span></div>
-        <div id="list" class="list" role="list"></div>
+        <div class="sidehead"><b id="count" class="num" aria-live="polite">–</b><span id="scope" class="note"></span></div>
+        <div id="list" class="list" role="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
         <div id="detail" class="detail" hidden></div>
       </aside>
     </div>
+    <div class="viewbar"><div class="seg" role="group" aria-label="View"><button type="button" id="vList" aria-pressed="true">List</button><button type="button" id="vMap" aria-pressed="false">Map</button></div></div>
   </div>
 </section>
+<div id="toast" class="toast" role="status" hidden></div>
 
 <footer class="gut" id="about">
   <div class="wrap">
@@ -359,7 +425,38 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
   $("brandName").textContent = SITE.brand; $("footBrand").textContent = SITE.brand;
   if (SITE.raceUrl) $("raceLink").href = SITE.raceUrl; else $("raceLink").hidden = true;
 
-  let gyms = [], counties = null, map, cluster, countyLayer, fenceCircle = null, fenceMode = false, selected = null;
+  let gyms = [], counties = null, map, cluster, countyLayer, fenceCircle = null, fenceMode = false, selected = null, me = null;
+  const slug = g => g.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const isPhone = () => matchMedia("(max-width: 1000px)").matches;
+  let pendingFit = null;
+  // Fit the map to bounds, or remember them until the map is visible (phones hide it behind the list).
+  function fit(b, opts) {
+    if (!$("map").offsetWidth) { pendingFit = [b, opts]; return; }
+    map.fitBounds(b, opts);
+  }
+  function setView(v) {
+    $("main").dataset.view = v; $("vList").setAttribute("aria-pressed", v === "list"); $("vMap").setAttribute("aria-pressed", v === "map");
+    if (v === "map" && map) requestAnimationFrame(() => {
+      map.invalidateSize();
+      if (pendingFit) { map.fitBounds(...pendingFit); pendingFit = null; }
+      if (selected && markers.get(selected)) cluster.zoomToShowLayer(markers.get(selected), () => {});
+    });
+  }
+  $("vList").onclick = () => setView("list"); $("vMap").onclick = () => setView("map");
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2200); }
+  const fmtTime = t => { let [h, m] = t.split(":").map(Number); if (h === 24) h = 0; const ap = h >= 12 ? "PM" : "AM"; const hh = h % 12 || 12; return m ? `${hh}:${String(m).padStart(2, "0")} ${ap}` : `${hh} ${ap}`; };
+  function statusText(g) {
+    const h = g.hours; if (!h) return null;
+    const now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
+    const slots = (h[DAYS[now.getDay()]] || []).map(s => s.split("-"));
+    const toM = t => { const [a, b] = t.split(":").map(Number); return a * 60 + b; };
+    for (const [a, b] of slots) { const end = toM(b) || 1440; if (mins >= toM(a) && mins < end) return { open: true, text: `Open · closes ${fmtTime(b)}` }; }
+    const later = slots.find(([a]) => toM(a) > mins);
+    if (later) return { open: false, text: `Closed · opens ${fmtTime(later[0])}` };
+    for (let i = 1; i <= 7; i++) { const d = DAYS[(now.getDay() + i) % 7]; const s = (h[d] || [])[0]; if (s) return { open: false, text: `Closed · opens ${d[0].toUpperCase() + d.slice(1, 3)} ${fmtTime(s.split("-")[0])}` }; }
+    return null;
+  }
+  const refPoint = () => fenceCircle ? [fenceCircle.getLatLng().lat, fenceCircle.getLatLng().lng] : me;
   const markers = new Map();
   const state = { q: "", area: "", sort: "name", types: new Set(), feats: new Set() };
 
@@ -397,13 +494,14 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
     if (skip !== "types" && state.types.size && !state.types.has(g.type)) return false;
     if (skip !== "feats") for (const f of state.feats) { const def = FEATS.find(x => x[0] === f); if (def && !def[2](g)) return false; }
     if (fenceCircle && miles([g.lat, g.lng], [fenceCircle.getLatLng().lat, fenceCircle.getLatLng().lng]) > +$("radius").value) return false;
+    if (skip !== "view" && $("inView").checked && map && !map.getBounds().contains([g.lat, g.lng])) return false;
     return true;
   }
   function visible() {
     const list = gyms.filter(g => passes(g));
     if (state.sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
     else if (state.sort === "deals") list.sort((a, b) => (b.deals.length > 0) - (a.deals.length > 0) || b.prices.length - a.prices.length || a.name.localeCompare(b.name));
-    else { const c = fenceCircle ? fenceCircle.getLatLng() : map.getCenter(); list.sort((a, b) => miles([a.lat, a.lng], [c.lat, c.lng]) - miles([b.lat, b.lng], [c.lat, c.lng])); }
+    else { const r = refPoint(); const c = r ? { lat: r[0], lng: r[1] } : map.getCenter(); list.sort((a, b) => miles([a.lat, a.lng], [c.lat, c.lng]) - miles([b.lat, b.lng], [c.lat, c.lng])); }
     return list;
   }
 
@@ -415,6 +513,30 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
     $("types").onclick = e => { const b = e.target.closest("[data-type]"); if (!b) return; const t = b.dataset.type; state.types.has(t) ? state.types.delete(t) : state.types.add(t); update(); };
     $("feats").onclick = e => { const b = e.target.closest("[data-feat]"); if (!b) return; const f = b.dataset.feat; state.feats.has(f) ? state.feats.delete(f) : state.feats.add(f); update(); };
   }
+  function renderActive() {
+    const chips = [];
+    if (state.q) chips.push(["q", `“${state.q}”`]);
+    if (state.area) chips.push(["area", `${state.area} County`]);
+    if (fenceCircle) chips.push(["fence", `Within ${$("radius").value} mi`]);
+    if ($("inView").checked) chips.push(["view", "In map view"]);
+    state.types.forEach(t => chips.push(["type:" + t, typeLabel(t)]));
+    state.feats.forEach(f => chips.push(["feat:" + f, FEATS.find(x => x[0] === f)[1]]));
+    $("activeChips").innerHTML = chips.map(([k, l]) => `<button type="button" class="achip" data-k="${esc(k)}" aria-label="Remove filter ${esc(l)}">${esc(l)}<span aria-hidden="true">×</span></button>`).join("");
+    $("activeChips").hidden = !chips.length;
+    $("fcount").textContent = state.types.size + state.feats.size || "";
+  }
+  $("activeChips").onclick = e => {
+    const b = e.target.closest(".achip"); if (!b) return; const k = b.dataset.k;
+    if (k === "q") { state.q = ""; $("q").value = ""; }
+    else if (k === "area") { state.area = ""; $("area").value = ""; }
+    else if (k === "fence") $("clearFence").click();
+    else if (k === "view") $("inView").checked = false;
+    else if (k.startsWith("type:")) state.types.delete(k.slice(5));
+    else if (k.startsWith("feat:")) state.feats.delete(k.slice(5));
+    update();
+  };
+  $("filterToggle").onclick = () => { const m = $("moreFilters"); const open = m.dataset.open !== "true"; m.dataset.open = open; $("filterToggle").setAttribute("aria-expanded", open); };
+  $("inView").onchange = () => update();
   function updatePills() {
     const baseT = gyms.filter(g => passes(g, "types")), baseF = gyms.filter(g => passes(g, "feats"));
     document.querySelectorAll("[data-type]").forEach(b => { b.setAttribute("aria-pressed", state.types.has(b.dataset.type)); b.querySelector(".c").textContent = baseT.filter(g => g.type === b.dataset.type).length; });
@@ -431,6 +553,8 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
         <span class="t">${esc(g.deals[0].text)}</span>
         <span class="c">${esc(g.city)} · ${esc(g.county)} County</span>
       </button>`).join("");
+    $("railL").onclick = () => $("dealRail").scrollBy({ left: -620, behavior: "smooth" });
+    $("railR").onclick = () => $("dealRail").scrollBy({ left: 620, behavior: "smooth" });
     $("dealRail").onclick = e => { const c = e.target.closest(".dealcard"); if (!c) return; $("clubs").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); openGym(c.dataset.id, true); };
   }
 
@@ -472,12 +596,12 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
           if (fenceMode) { placeFence(e.latlng); return; }
           const name = f.properties.name;
           state.area = state.area === name ? "" : name; $("area").value = state.area;
-          if (state.area) map.fitBounds(l.getBounds(), { padding: [30, 30] });
+          if (state.area) fit(l.getBounds(), { padding: [30, 30] });
           update();
         });
       },
     }).addTo(map);
-    map.fitBounds(countyLayer.getBounds(), { padding: [10, 10] });
+    fit(countyLayer.getBounds(), { padding: [10, 10] });
     map.on("click", e => { if (fenceMode) placeFence(e.latlng); });
 
     const cityLayer = L.layerGroup(CITIES.map(([n, lat, lng]) => L.marker([lat, lng], { interactive: false, icon: L.divIcon({ className: "", html: `<div class="city">${esc(n)}</div>`, iconSize: [0, 0], iconAnchor: [-8, 8] }) })));
@@ -489,11 +613,11 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
     gyms.forEach(g => {
       const m = L.marker([g.lat, g.lng], { icon: pinIcon(g, false), title: g.name, keyboard: true, riseOnHover: true });
       m.bindTooltip(`<b>${esc(g.name)}</b><br>${esc(g.street)}, ${esc(g.city)}${g.deals.length ? `<br><span style="color:var(--deal);font-weight:600">Intro deal listed</span>` : ""}`, { direction: "top", offset: [0, -10] });
-      m.on("click", () => openGym(g.id, false));
+      m.on("click", () => { openGym(g.id, false); if (isPhone()) setView("list"); });
       markers.set(g.id, m);
     });
     map.addLayer(cluster);
-    map.on("moveend", () => { if (state.sort === "near") renderList(); });
+    map.on("moveend", () => { if ($("inView").checked) update(); else if (state.sort === "near") renderList(); });
   }
   function pinIcon(g, on) {
     const lab = map && map.getZoom() >= 12 ? `<span class="pinlab">${esc(g.name)}</span>` : "";
@@ -505,7 +629,7 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
     if (fenceCircle) fenceCircle.setLatLng(latlng);
     else fenceCircle = L.circle(latlng, { radius: +$("radius").value * 1609.34, color: css("--signal"), weight: 2, dashArray: "6 6", fillColor: css("--signal"), fillOpacity: 0.08, interactive: false }).addTo(map);
     setFenceMode(false); $("radiusBox").hidden = false;
-    map.fitBounds(fenceCircle.getBounds(), { padding: [20, 20] });
+    fit(fenceCircle.getBounds(), { padding: [20, 20] });
     update();
   }
   function setFenceMode(on) { fenceMode = on; $("fence").setAttribute("aria-pressed", on); $("hint").hidden = !on; $("map").style.cursor = on ? "crosshair" : ""; }
@@ -526,15 +650,19 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
       <button type="button" class="card${selected === g.id ? " on" : ""}" role="listitem" data-id="${g.id}">
         <span class="mono${g.type === "Independent HYROX gym" ? " indie" : ""}" aria-hidden="true">${esc(initials(g.name))}</span>
         <span>
-          <span class="top"><span class="name">${esc(g.name)}</span><span class="city">${esc(g.city)}</span></span>
+          <span class="top"><span class="name">${esc(g.name)}</span>${refPoint() ? `<span class="dist">${miles(refPoint(), [g.lat, g.lng]).toFixed(1)} mi</span>` : `<span class="city">${esc(g.city)}</span>`}</span>
           <span class="addr" style="display:block">${esc(g.street)}${g.zip ? ", " + esc(g.zip) : ""}</span>
+          ${(st => st ? `<span class="status ${st.open ? "open" : "closed"}" style="display:block;margin-top:2px">${esc(st.text)}</span>` : "")(statusText(g))}
           ${g.deals.length ? `<span class="offer">${esc(g.deals[0].text)}</span>` : ""}
-          <span class="tags"><span class="tag official">HYROX Training Club</span>${g.htcx ? `<span class="tag htcx">HTCx</span>` : ""}${g.type !== "Independent HYROX gym" ? `<span class="tag">${esc(typeLabel(g.type))}</span>` : ""}${g.prices.length ? `<span class="tag price">Prices</span>` : ""}${openNow(g) === true ? `<span class="tag deal">Open now</span>` : ""}</span>
+          <span class="tags"><span class="tag official">HYROX Training Club</span>${g.htcx ? `<span class="tag htcx">HTCx</span>` : ""}${g.type !== "Independent HYROX gym" ? `<span class="tag">${esc(typeLabel(g.type))}</span>` : ""}${g.prices.length ? `<span class="tag price">Prices</span>` : ""}</span>
         </span>
       </button>`).join("") : `<div class="empty">No clubs match these filters. <button type="button" class="linkbtn" id="reset2">Clear all filters</button></div>`;
     const r2 = $("reset2"); if (r2) r2.onclick = resetAll;
   }
-  $("list").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openGym(c.dataset.id, true); });
+  $("list").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openGym(c.dataset.id, !isPhone()); });
+  const hoverPin = (id, on) => { const el = markers.get(id)?.getElement()?.querySelector(".pin"); if (el) el.classList.toggle("hover", on); };
+  $("list").addEventListener("mouseover", e => { const c = e.target.closest(".card"); if (c) hoverPin(c.dataset.id, true); });
+  $("list").addEventListener("mouseout", e => { const c = e.target.closest(".card"); if (c) hoverPin(c.dataset.id, false); });
 
   function openGym(id, fly) {
     const g = gyms.find(x => x.id === id); if (!g) return;
@@ -546,14 +674,16 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
     const amen = Object.entries(g.amenities).filter(([, v]) => v).map(([k]) => AMEN[k] || k);
     const social = [["instagram", "Instagram", h => `https://www.instagram.com/${h}/`], ["facebook", "Facebook", h => `https://www.facebook.com/${h}`], ["tiktok", "TikTok", h => `https://www.tiktok.com/@${h}`], ["youtube", "YouTube", h => `https://www.youtube.com/@${h}`]].filter(([k]) => g[k]);
     const offNote = k => g.official && g.official[k] ? ` <span class="note">from their HYROX profile</span>` : "";
-    const on = openNow(g);
+    const on = openNow(g); const st = statusText(g);
+    try { history.replaceState(null, "", "#" + slug(g)); } catch {}
     const strip = `<div class="strip" aria-hidden="true">${"<i></i>".repeat(16)}</div>`;
     $("detail").innerHTML = `
       <div class="dhead">
         <button type="button" class="back" id="back">← All clubs</button>
-        <div class="tags" style="margin:0"><span class="tag official">Official HYROX Training Club</span>${g.htcx ? `<span class="tag htcx">HTCx certified</span>` : ""}${g.type !== "Independent HYROX gym" ? `<span class="tag">${esc(typeLabel(g.type))}</span>` : `<span class="tag">Independent</span>`}${on === true ? `<span class="tag deal">Open now</span>` : on === false ? `<span class="tag">Closed now</span>` : ""}</div>
+        <div class="tags" style="margin:0"><span class="tag official">Official HYROX Training Club</span>${g.htcx ? `<span class="tag htcx">HTCx certified</span>` : ""}${g.type !== "Independent HYROX gym" ? `<span class="tag">${esc(typeLabel(g.type))}</span>` : `<span class="tag">Independent</span>`}</div>
         <h2>${esc(g.name)}</h2>
-        <div class="where">${esc(g.street)}, ${esc(g.city)}, NC ${esc(g.zip || "")} · ${esc(g.county)} County</div>
+        <div class="where">${esc(g.street)}, ${esc(g.city)}, NC ${esc(g.zip || "")} · ${esc(g.county)} County${refPoint() ? ` · ${miles(refPoint(), [g.lat, g.lng]).toFixed(1)} mi away` : ""}</div>
+        ${st ? `<div class="where" style="opacity:1;font-weight:700;color:${st.open ? "var(--turf)" : "inherit"}">${esc(st.text)}</div>` : ""}
         ${strip}
       </div>
       <div class="dbody">
@@ -563,6 +693,7 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
           <a class="act" href="https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lng}" target="_blank" rel="noopener">Directions</a>
           ${social.map(([k, l, u]) => `<a class="act" href="${esc(u(g[k]))}" target="_blank" rel="noopener">${l}</a>`).join("")}
           <a class="act" href="${esc(g.finderUrl)}" target="_blank" rel="noopener">HYROX listing</a>
+          <button type="button" class="act" id="share" style="cursor:pointer">Share</button>
         </div>
         ${g.deals.length ? `<div class="sec"><h3>Intro deals</h3><ul class="offers">${g.deals.map(d => `<li>${esc(d.text)}<br><a href="${esc(d.source)}" target="_blank" rel="noopener">Source: ${esc(srcLabel(d.source))}</a></li>`).join("")}</ul></div>` : ""}
         <div class="sec"><h3>Prices and packages</h3>
@@ -586,12 +717,18 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
       </div>`;
     $("detail").hidden = false; $("detail").scrollTop = 0;
     $("back").onclick = closeGym; $("back").focus({ preventScroll: true });
+    $("share").onclick = async () => {
+      const url = location.href.split("#")[0] + "#" + slug(g);
+      try { if (navigator.share) { await navigator.share({ title: g.name, url }); return; } } catch {}
+      try { await navigator.clipboard.writeText(url); toast("Link copied"); } catch { toast(url); }
+    };
     renderList();
   }
   function closeGym() {
     $("detail").hidden = true;
     if (selected && markers.get(selected)) markers.get(selected).setIcon(pinIcon(gyms.find(x => x.id === selected), false));
     const prev = selected; selected = null; renderList();
+    try { history.replaceState(null, "", location.pathname + location.search); } catch {}
     const c = document.querySelector(`.card[data-id="${prev}"]`); if (c) c.focus({ preventScroll: true });
   }
   $("detail").addEventListener("click", async e => {
@@ -604,34 +741,66 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
   function update() {
     const vis = new Set(visible().map(g => g.id));
     cluster.clearLayers(); cluster.addLayers([...markers].filter(([id]) => vis.has(id)).map(([, m]) => m));
-    styleCounties(); updatePills(); renderList();
+    styleCounties(); updatePills(); renderActive(); renderList();
   }
   function resetAll() {
-    state.q = ""; state.area = ""; state.types.clear(); state.feats.clear();
+    state.q = ""; state.area = ""; state.types.clear(); state.feats.clear(); $("inView").checked = false;
     $("q").value = ""; $("area").value = "";
     if (fenceCircle) { fenceCircle.remove(); fenceCircle = null; } $("radiusBox").hidden = true;
-    map.fitBounds(countyLayer.getBounds(), { padding: [10, 10] });
+    fit(countyLayer.getBounds(), { padding: [10, 10] });
     update();
   }
   $("reset").onclick = resetAll;
-  $("q").oninput = () => { state.q = $("q").value.trim(); update(); };
-  $("q").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); $("goList").click(); } };
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("detail").hidden && !$("suggest").contains(document.activeElement)) closeGym(); });
+  let sugg = [], sIdx = -1;
+  function buildSuggest(v) {
+    const q = v.trim().toLowerCase(); if (q.length < 2) return [];
+    const out = [];
+    const cityNames = [...new Set(gyms.map(g => g.city))];
+    cityNames.filter(c => c.toLowerCase().includes(q)).slice(0, 4).forEach(c => { const gs = gyms.filter(g => g.city === c); out.push({ kind: "City", name: c, meta: `${gs.length} club${gs.length === 1 ? "" : "s"}`, lat: gs.reduce((s, g) => s + g.lat, 0) / gs.length, lng: gs.reduce((s, g) => s + g.lng, 0) / gs.length }); });
+    [...new Set(gyms.map(g => g.county))].filter(c => c.toLowerCase().includes(q)).slice(0, 3).forEach(c => out.push({ kind: "County", name: `${c} County`, county: c, meta: `${gyms.filter(g => g.county === c).length} clubs` }));
+    gyms.filter(g => g.name.toLowerCase().includes(q) || (g.zip || "").startsWith(q)).slice(0, 6).forEach(g => out.push({ kind: "Club", name: g.name, id: g.id, meta: g.city }));
+    return out;
+  }
+  function showSuggest() {
+    sugg = buildSuggest($("q").value); sIdx = -1;
+    $("suggest").innerHTML = sugg.map((s, i) => `<button type="button" class="sopt" role="option" data-i="${i}"><span class="k">${s.kind}</span><span class="n">${esc(s.name)}</span><span class="m">${esc(s.meta)}</span></button>`).join("");
+    $("suggest").hidden = !sugg.length; $("q").setAttribute("aria-expanded", !!sugg.length);
+  }
+  function pickSuggest(s) {
+    $("suggest").hidden = true; $("q").setAttribute("aria-expanded", "false");
+    state.q = ""; $("q").value = "";
+    if (s.kind === "Club") { $("clubs").scrollIntoView({ behavior: "smooth" }); if (isPhone()) setView("list"); update(); openGym(s.id, !isPhone()); return; }
+    if (s.kind === "County") { state.area = s.county; $("area").value = s.county; $("area").onchange(); }
+    if (s.kind === "City") { if (isPhone()) setView("list"); $("radius").value = 15; $("rv").textContent = "15 mi"; placeFence(L.latLng(s.lat, s.lng)); state.sort = "near"; $("sort").value = "near"; renderList(); }
+    $("clubs").scrollIntoView({ behavior: "smooth" });
+  }
+  $("q").oninput = () => { state.q = $("q").value.trim(); showSuggest(); update(); };
+  $("q").onkeydown = e => {
+    const opts = $("suggest").querySelectorAll(".sopt");
+    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && opts.length) { e.preventDefault(); sIdx = (sIdx + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length; opts.forEach((o, i) => o.setAttribute("aria-selected", i === sIdx)); }
+    else if (e.key === "Enter") { e.preventDefault(); if (sIdx >= 0 && sugg[sIdx]) pickSuggest(sugg[sIdx]); else { $("suggest").hidden = true; $("goList").click(); } }
+    else if (e.key === "Escape") { $("suggest").hidden = true; }
+  };
+  $("suggest").onclick = e => { const b = e.target.closest(".sopt"); if (b) pickSuggest(sugg[+b.dataset.i]); };
+  document.addEventListener("click", e => { if (!e.target.closest(".searchwrap")) $("suggest").hidden = true; });
   $("goList").onclick = () => {
+    $("suggest").hidden = true;
     const vis = visible();
-    if (vis.length && vis.length < gyms.length) map.fitBounds(L.latLngBounds(vis.map(g => [g.lat, g.lng])).pad(0.3), { maxZoom: 13 });
+    if (vis.length && vis.length < gyms.length) fit(L.latLngBounds(vis.map(g => [g.lat, g.lng])).pad(0.3), { maxZoom: 13 });
     $("clubs").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
   $("nearMe").onclick = () => {
-    const done = (lat, lng) => { $("radius").value = 15; $("rv").textContent = "15 mi"; placeFence(L.latLng(lat, lng)); state.sort = "near"; $("sort").value = "near"; renderList(); $("clubs").scrollIntoView({ behavior: "smooth" }); };
+    const done = (lat, lng) => { if (isPhone()) setView("list"); $("radius").value = 15; $("rv").textContent = "15 mi"; placeFence(L.latLng(lat, lng)); state.sort = "near"; $("sort").value = "near"; renderList(); $("clubs").scrollIntoView({ behavior: "smooth" }); };
     if (!navigator.geolocation) { setFenceMode(true); $("clubs").scrollIntoView({ behavior: "smooth" }); return; }
     $("nearMe").textContent = "Finding you…";
-    navigator.geolocation.getCurrentPosition(p => { $("nearMe").textContent = "Clubs near me"; done(p.coords.latitude, p.coords.longitude); },
+    navigator.geolocation.getCurrentPosition(p => { $("nearMe").textContent = "Clubs near me"; me = [p.coords.latitude, p.coords.longitude]; done(p.coords.latitude, p.coords.longitude); },
       () => { $("nearMe").textContent = "Tap the map instead"; setFenceMode(true); $("clubs").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("nearMe").textContent = "Clubs near me", 2500); }, { timeout: 8000 });
   };
   $("area").onchange = () => {
     state.area = $("area").value;
-    if (state.area) countyLayer.eachLayer(l => { if (l.feature.properties.name === state.area) map.fitBounds(l.getBounds(), { padding: [30, 30] }); });
-    else map.fitBounds(countyLayer.getBounds(), { padding: [10, 10] });
+    if (state.area) countyLayer.eachLayer(l => { if (l.feature.properties.name === state.area) fit(l.getBounds(), { padding: [30, 30] }); });
+    else fit(countyLayer.getBounds(), { padding: [10, 10] });
     update();
   };
   $("sort").onchange = () => { state.sort = $("sort").value; renderList(); };
@@ -645,6 +814,9 @@ footer .strip i:nth-child(even) { background: var(--ink-fg); }
     const areas = [...new Set(gyms.map(g => g.county))].sort();
     $("area").innerHTML = `<option value="">All counties</option>` + areas.map(a => `<option value="${esc(a)}">${esc(a)} County · ${gyms.filter(g => g.county === a).length}</option>`).join("");
     buildPills(); drawRamp(); renderDeals(); initMap(); update();
+    const h = decodeURIComponent(location.hash.slice(1));
+    const hit = h && gyms.find(g => slug(g) === h);
+    if (hit) { $("clubs").scrollIntoView(); openGym(hit.id, !isPhone()); }
   }).catch(() => { $("count").textContent = "Couldn't load clubs"; $("scope").textContent = "Reload the page to try again."; });
 })();
 </script>

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111513">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111513'/%3E%3Cg fill='%230b7a55'%3E%3Crect x='5' y='8' width='3' height='16'/%3E%3Crect x='13' y='8' width='3' height='16'/%3E%3Crect x='21' y='8' width='3' height='16'/%3E%3C/g%3E%3Cg fill='%23f4f6f2'%3E%3Crect x='9' y='8' width='3' height='16'/%3E%3Crect x='17' y='8' width='3' height='16'/%3E%3Crect x='25' y='8' width='2' height='16'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Cg fill='%23ffed00'%3E%3Crect x='5' y='8' width='3' height='16'/%3E%3Crect x='13' y='8' width='3' height='16'/%3E%3Crect x='21' y='8' width='3' height='16'/%3E%3C/g%3E%3Cg fill='%23f4f6f2'%3E%3Crect x='9' y='8' width='3' height='16'/%3E%3Crect x='17' y='8' width='3' height='16'/%3E%3Crect x='25' y='8' width='2' height='16'/%3E%3C/g%3E%3C/svg%3E">
 </head>
 <body>
 <title>Race analyser · 8 Stations NC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wght@700;800;900&display=swap">
 <style>
 /* Layout: one working column — race picker on top, then a report that reads summary → per-event detail. */
 :root {
@@ -24,7 +24,7 @@
   --slower: #ec4647;
   --neutral: #9aa0a6;
   --mark: #f2a600;
-  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-display: "Archivo", "Arial Black", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --radius: 10px;
 }
@@ -50,7 +50,7 @@ body {
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: 0.005em; text-transform: uppercase; }
 .sitebar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 3px solid var(--fg); }
 .sitebar a { color: inherit; text-decoration: none; font-weight: 600; font-size: 14px; }
-.sitebar .b { font-family: var(--font-display); font-size: 22px; font-weight: 800; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+.sitebar .b { font-family: var(--font-display); font-size: 19px; font-weight: 900; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
 .sitebar .s { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; width: 48px; height: 16px; }
 .sitebar .s i { background: #0b7a55; border-radius: 1px; } .sitebar .s i:nth-child(even) { background: var(--fg); }
 .sitebar nav { margin-left: auto; display: flex; gap: 14px; }
@@ -126,6 +126,18 @@ footer a { color: inherit; }
 }
 @media (max-width: 480px) { .splits3 { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: no-preference) { .report { animation: in 0.25s ease-out; } @keyframes in { from { opacity: 0.4; } to { opacity: 1; } } }
+
+:root:root, :root:root[data-theme] {
+  --bg: #0b0b0b; --surface: #161616; --fg: #ffffff; --muted: #a3a3a3; --line: #2e2e2e;
+  --ink: #ffed00; --ink-fg: #000000; --faster: #338ced; --slower: #eb6263; --neutral: #6b6b6b; --mark: #ffed00;
+  color-scheme: dark;
+}
+h1, h2, h3 { font-weight: 900; }
+.panel { border-radius: 6px; }
+.sitebar { border-bottom-color: #ffed00 !important; }
+.sitebar .s i { background: #ffed00 !important; } .sitebar .s i:nth-child(even) { background: #ffffff !important; }
+.stats { border-top-color: #ffed00; }
+select, input[type=text] { border-radius: 4px; }
 </style>
 
 <div class="wrap">

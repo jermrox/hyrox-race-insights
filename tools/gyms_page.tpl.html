@@ -1,0 +1,650 @@
+<title>8 Stations NC</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Find every official HYROX Training Club in North Carolina: map, prices, intro deals, hours and contact details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<script>window.SITE = Object.assign({ brand: "8 Stations NC", tagline: "Find your HYROX club in North Carolina", tiles: false, raceUrl: "https://claude.ai/artifact/NJ6yJp4mNduQRUvfK8Gk5z" }, window.SITE || {});</script>
+<!--SITE_CONFIG-->
+<style>
+/*LEAFLET_CSS*/
+</style>
+<style>
+/* Layout: sticky brand bar → compact hero (title, live stats, search) → deals strip → filter rail → map + club list workspace → footer.
+   Identity: the race itself. A 16-segment strip (8 runs, 8 stations) is the logo and recurring rule; condensed caps read like race bibs; turf green comes from the sled lane. */
+:root {
+  --bg: #eceeea;
+  --surface: #ffffff;
+  --raised: #f6f7f4;
+  --fg: #111513;
+  --muted: #59615c;
+  --line: #d8ddd7;
+  --ink: #111513;
+  --ink-fg: #f4f6f2;
+  --turf: #0b7a55;
+  --turf-soft: #d9efe5;
+  --turf-fg: #ffffff;
+  --signal: #e2551c;
+  --deal: #0b7a55;
+  --price: #1b64be;
+  --c0: #e4e8e2; --c1: #c6e6d6; --c2: #8fcfb0; --c3: #3fae7f; --c4: #0b7a55; --c5: #064d36;
+  --county-line: #ffffff;
+  --shadow: 0 1px 2px rgb(17 21 19 / 0.06), 0 8px 24px rgb(17 21 19 / 0.08);
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c0f0e; --surface: #151a18; --raised: #1b211f; --fg: #e9eeeb; --muted: #97a39c; --line: #27302c;
+    --ink: #e9eeeb; --ink-fg: #0c0f0e; --turf: #2fbf8a; --turf-soft: #12352a; --turf-fg: #06140f; --signal: #ff7a45; --deal: #3fd29c; --price: #6aabf1;
+    --c0: #1c2320; --c1: #133a2c; --c2: #165c43; --c3: #1d8661; --c4: #2fbf8a; --c5: #8fe3c1; --county-line: #0c0f0e;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c0f0e; --surface: #151a18; --raised: #1b211f; --fg: #e9eeeb; --muted: #97a39c; --line: #27302c;
+  --ink: #e9eeeb; --ink-fg: #0c0f0e; --turf: #2fbf8a; --turf-soft: #12352a; --turf-fg: #06140f; --signal: #ff7a45; --deal: #3fd29c; --price: #6aabf1;
+  --c0: #1c2320; --c1: #133a2c; --c2: #165c43; --c3: #1d8661; --c4: #2fbf8a; --c5: #8fe3c1; --county-line: #0c0f0e;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.gut { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1440px; margin: 0 auto; }
+h1, h2, h3, .display { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.005em; text-transform: uppercase; margin: 0; text-wrap: balance; line-height: 1; }
+a { color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--font-display); font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--turf); }
+.label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--turf); outline-offset: 2px; }
+
+/* Race strip: 8 runs + 8 stations */
+.strip { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; }
+.strip i { display: block; height: 100%; border-radius: 1px; background: var(--turf); }
+.strip i:nth-child(even) { background: var(--fg); }
+
+/* Top bar */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 1001; background: var(--ink); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 1000; background: var(--ink); color: var(--ink-fg); }
+.bar .wrap { display: flex; align-items: center; gap: 16px; padding-block: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand .strip { width: 56px; height: 18px; }
+.brand .strip i:nth-child(even) { background: var(--ink-fg); }
+.brand b { font-family: var(--font-display); font-size: 24px; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; }
+.nav { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+.nav a { text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; opacity: 0.8; }
+.nav a:hover { opacity: 1; background: rgb(255 255 255 / 0.08); }
+.nav a[aria-current=page] { opacity: 1; background: var(--turf); color: var(--turf-fg); }
+
+/* Hero */
+.hero { padding-block: 36px 24px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 48px; align-items: end; }
+.hero h1 { font-size: clamp(44px, 7.2vw, 92px); font-weight: 800; line-height: 0.92; margin-top: 10px; }
+.hero h1 em { font-style: normal; color: var(--turf); }
+.hero p.lede { color: var(--muted); font-size: 17px; max-width: 54ch; margin: 16px 0 0; }
+.hero .strip { height: 10px; margin-top: 22px; max-width: 520px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 3px solid var(--fg); }
+.stat { padding: 14px 14px 0 0; }
+.stat + .stat { padding-left: 14px; border-left: 1px solid var(--line); }
+.stat .v { font-family: var(--font-display); font-size: clamp(40px, 5vw, 60px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat .k { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.searchbig { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
+.searchbig .box { flex: 1 1 340px; display: flex; align-items: center; gap: 10px; background: var(--surface); border: 2px solid var(--fg); border-radius: 12px; padding: 4px 6px 4px 14px; box-shadow: var(--shadow); min-width: 0; }
+.searchbig input { flex: 1; min-width: 0; border: 0; background: none; font-size: 17px; padding: 10px 0; outline: none; }
+.searchbig .go { border: 0; border-radius: 9px; background: var(--turf); color: var(--turf-fg); font-weight: 700; padding: 10px 16px; cursor: pointer; white-space: nowrap; }
+.chipbtn { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 0 16px; min-height: 52px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow); }
+
+/* Deals strip */
+.deals { padding-block: 4px 18px; }
+.deals .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.deals h2 { font-size: 26px; }
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
+.dealcard { scroll-snap-align: start; text-align: left; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: grid; gap: 8px; align-content: start; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.dealcard::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--turf); }
+.dealcard .t { font-weight: 600; font-size: 15px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.dealcard .g { font-family: var(--font-display); font-size: 19px; font-weight: 700; text-transform: uppercase; line-height: 1.05; }
+.dealcard .c { font-size: 12px; color: var(--muted); }
+.dealcard:hover { border-color: var(--turf); }
+
+/* Filter rail */
+.filters { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: grid; gap: 12px; box-shadow: var(--shadow); }
+.frow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.frow > .label { min-width: 84px; }
+select { background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-height: 40px; font-weight: 500; }
+.pill { font-size: 13px; font-weight: 600; padding: 7px 13px; border-radius: 999px; cursor: pointer; border: 1px solid var(--line); background: var(--raised); white-space: nowrap; transition: background 0.12s, border-color 0.12s; }
+.pill:hover { border-color: var(--fg); }
+.pill[aria-pressed=true] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.pill .c { color: var(--muted); margin-left: 6px; font-variant-numeric: tabular-nums; font-weight: 500; }
+.pill[aria-pressed=true] .c { color: inherit; opacity: 0.7; }
+.linkbtn { font-size: 13px; font-weight: 600; color: var(--turf); background: none; border: 0; cursor: pointer; padding: 4px; }
+
+/* Workspace */
+.work { padding-block: 14px 8px; }
+.main { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(360px, 1fr); gap: 14px; height: min(78vh, 860px); min-height: 560px; }
+.mapwrap { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; min-width: 0; box-shadow: var(--shadow); }
+#map { position: absolute; inset: 0; background: var(--raised); }
+.leaflet-container { font-family: var(--font-body); background: var(--raised); }
+.maptools { position: absolute; z-index: 500; top: 12px; right: 12px; display: grid; gap: 8px; justify-items: end; }
+.tool { font-size: 13px; font-weight: 700; padding: 9px 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; box-shadow: var(--shadow); }
+.tool[aria-pressed=true] { background: var(--turf); color: var(--turf-fg); border-color: var(--turf); }
+.radius { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; box-shadow: var(--shadow); display: grid; gap: 6px; min-width: 190px; }
+.radius input { accent-color: var(--turf); }
+.legend { position: absolute; z-index: 500; left: 12px; bottom: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12px; box-shadow: var(--shadow); }
+.ramp { display: flex; gap: 2px; margin-top: 6px; }
+.ramp span { display: grid; place-items: center; width: 32px; height: 18px; border-radius: 3px; font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hint { position: absolute; z-index: 500; left: 50%; top: 12px; transform: translateX(-50%); background: var(--turf); color: var(--turf-fg); font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; box-shadow: var(--shadow); }
+
+.side { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; min-width: 0; box-shadow: var(--shadow); }
+.sidehead { padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sidehead b { font-family: var(--font-display); font-size: 22px; text-transform: uppercase; }
+.note { font-size: 12px; color: var(--muted); }
+.list { overflow-y: auto; flex: 1; }
+.card { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 14px 16px; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; background: none; text-align: left; width: 100%; }
+.card:hover, .card.on { background: var(--raised); }
+.card.on { box-shadow: inset 4px 0 0 var(--turf); }
+.mono { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-family: var(--font-display); font-size: 21px; font-weight: 800; letter-spacing: 0.02em; background: var(--fg); color: var(--bg); }
+.mono.indie { background: var(--turf); color: var(--turf-fg); }
+.card .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.card .name { font-weight: 700; font-size: 15px; line-height: 1.3; }
+.card .city { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.card .addr { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.card .offer { font-size: 13px; color: var(--deal); font-weight: 600; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--raised); border: 1px solid var(--line); color: var(--muted); letter-spacing: 0.01em; }
+.tag.official { background: var(--turf-soft); border-color: transparent; color: var(--turf); }
+.tag.htcx { background: var(--fg); color: var(--bg); border-color: transparent; }
+.tag.deal { color: var(--deal); border-color: color-mix(in srgb, var(--deal) 45%, transparent); }
+.tag.price { color: var(--price); border-color: color-mix(in srgb, var(--price) 45%, transparent); }
+.empty { padding: 28px 16px; color: var(--muted); }
+
+/* Detail sheet */
+.detail { position: absolute; inset: 0; background: var(--surface); overflow-y: auto; z-index: 2; }
+.dhead { position: sticky; top: 0; z-index: 1; background: var(--ink); color: var(--ink-fg); padding: 16px; display: grid; gap: 10px; }
+.dhead .back { justify-self: start; color: var(--ink-fg); opacity: 0.8; background: none; border: 0; cursor: pointer; font-weight: 600; font-size: 13px; padding: 0; }
+.dhead h2 { font-size: clamp(28px, 3vw, 36px); }
+.dhead .where { font-size: 13px; opacity: 0.75; }
+.dhead .strip { height: 6px; }
+.dhead .strip i:nth-child(even) { background: var(--ink-fg); }
+.dbody { padding: 16px; display: grid; gap: 22px; }
+.sec { display: grid; gap: 8px; }
+.sec h3 { font-size: 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.act { font-size: 13px; font-weight: 700; text-decoration: none; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--raised); }
+.act:hover { border-color: var(--fg); }
+.act.primary { background: var(--turf); color: var(--turf-fg); border-color: var(--turf); }
+.offers { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.offers li { padding: 10px 12px; border-radius: 10px; background: var(--raised); border-left: 4px solid var(--deal); font-size: 14px; font-weight: 500; }
+.offers.p li { border-left-color: var(--price); }
+.offers li a { display: inline-block; margin-top: 4px; color: var(--muted); font-size: 12px; font-weight: 400; }
+.kv { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 12px; font-size: 14px; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.kv a { color: var(--turf); font-weight: 600; text-decoration: none; }
+.copy { font-size: 12px; font-weight: 600; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 0 0 0 8px; }
+.hours { display: grid; grid-template-columns: 96px 1fr; gap: 3px 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.hours .today { font-weight: 700; color: var(--turf); }
+.desc { max-width: 62ch; margin: 0; }
+
+/* Map marks */
+.pin { width: 16px; height: 16px; border-radius: 50%; background: var(--fg); border: 3px solid var(--surface); box-shadow: 0 1px 5px rgb(0 0 0 / 0.4); }
+.pin.deal { background: var(--turf); }
+.pin.on { background: var(--signal); width: 24px; height: 24px; margin: -4px 0 0 -4px; }
+.pinlab { position: absolute; left: 20px; top: -1px; font-size: 12px; font-weight: 700; white-space: nowrap; text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 3px var(--surface); pointer-events: none; color: var(--fg); }
+.cl { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--fg); color: var(--bg); font-family: var(--font-display); font-weight: 800; font-size: 17px; border: 3px solid var(--turf); box-shadow: 0 2px 8px rgb(0 0 0 / 0.35); }
+.city { font-family: var(--font-display); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--fg); text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 3px var(--surface); white-space: nowrap; pointer-events: none; }
+.leaflet-tooltip { background: var(--surface); color: var(--fg); border: 1px solid var(--line); box-shadow: var(--shadow); font-family: var(--font-body); border-radius: 8px; }
+.leaflet-tooltip-top:before { border-top-color: var(--line); }
+.leaflet-control-zoom a { background: var(--surface) !important; color: var(--fg) !important; border-color: var(--line) !important; }
+.leaflet-bar { border: 1px solid var(--line) !important; box-shadow: var(--shadow) !important; border-radius: 10px !important; overflow: hidden; }
+.leaflet-control-attribution { background: color-mix(in srgb, var(--surface) 85%, transparent) !important; color: var(--muted) !important; }
+.leaflet-control-attribution a { color: var(--muted) !important; }
+.tiles-on .leaflet-tile-pane { filter: saturate(0.55); }
+
+/* Footer */
+footer { margin-top: 28px; background: var(--ink); color: var(--ink-fg); }
+footer .wrap { padding-block: 28px; display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: 24px; }
+footer h3 { font-size: 18px; margin-bottom: 8px; }
+footer p { margin: 0; font-size: 13px; opacity: 0.75; max-width: 52ch; }
+footer a { color: inherit; }
+footer .strip { height: 8px; max-width: 220px; margin-bottom: 14px; }
+footer .strip i:nth-child(even) { background: var(--ink-fg); }
+
+@media (max-width: 1000px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .main { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .mapwrap { height: 58vh; min-height: 360px; }
+  .side { height: 78vh; min-height: 480px; }
+  footer .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .nav { flex-wrap: nowrap; }
+  .nav a { padding: 6px 9px; font-size: 13px; white-space: nowrap; }
+  .nav a[href="#about"] { display: none; }
+  .brand .strip { width: 38px; }
+  .brand b { font-size: 19px; white-space: nowrap; }
+  .stat .k { font-size: 12px; }
+  .frow > .label { min-width: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1, .stats { animation: rise 0.5s ease-out both; }
+  .stats { animation-delay: 0.08s; }
+  @keyframes rise { from { transform: translateY(8px); opacity: 0.2; } to { transform: none; opacity: 1; } }
+}
+</style>
+
+<header class="bar gut">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Home"><span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b id="brandName">8 Stations NC</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#clubs" aria-current="page">Clubs</a>
+      <a id="raceLink" href="#" target="_blank" rel="noopener">Race analyser</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero gut">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">North Carolina · 8 × 1 km + 8 stations</div>
+      <h1>Find your <em>HYROX</em> club before race day.</h1>
+      <p class="lede">Every official HYROX Training Club in the state on one map, with intro deals, prices, hours and the fastest way to get in touch.</p>
+      <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="stats" aria-label="At a glance">
+      <div class="stat"><div class="v" id="sClubs">–</div><div class="k">official clubs</div></div>
+      <div class="stat"><div class="v" id="sCounties">–</div><div class="k">counties covered</div></div>
+      <div class="stat"><div class="v" id="sDeals">–</div><div class="k">with intro deals</div></div>
+    </div>
+    <div class="searchbig">
+      <label class="box" for="q">
+        <span class="label" style="white-space:nowrap">Search</span>
+        <input id="q" type="search" placeholder="City, ZIP code or club name" autocomplete="off">
+        <button class="go" type="button" id="goList">Show clubs</button>
+      </label>
+      <button class="chipbtn" type="button" id="nearMe">Clubs near me</button>
+    </div>
+  </div>
+</section>
+
+<section class="deals gut" aria-labelledby="dealsTitle">
+  <div class="wrap">
+    <div class="head"><h2 id="dealsTitle">Intro deals right now</h2><span class="note" id="dealsNote"></span></div>
+    <div class="rail" id="dealRail"></div>
+  </div>
+</section>
+
+<section class="work gut" id="clubs" aria-label="Club finder">
+  <div class="wrap" style="display:grid;gap:14px">
+    <div class="filters">
+      <div class="frow">
+        <select id="area" aria-label="Area"><option value="">All counties</option></select>
+        <select id="sort" aria-label="Sort">
+          <option value="name">Sort: A to Z</option>
+          <option value="deals">Sort: Deals first</option>
+          <option value="near">Sort: Nearest to map center</option>
+        </select>
+        <button id="reset" class="linkbtn" type="button" style="margin-left:auto">Clear all filters</button>
+      </div>
+      <div class="frow" id="types"><span class="label">Club type</span></div>
+      <div class="frow" id="feats"><span class="label">Must have</span></div>
+    </div>
+
+    <div class="main">
+      <div class="mapwrap" id="mapwrap">
+        <div id="map" role="region" aria-label="Map of HYROX clubs in North Carolina"></div>
+        <div class="maptools">
+          <button id="fence" class="tool" type="button" aria-pressed="false">Draw a search circle</button>
+          <div id="radiusBox" class="radius" hidden>
+            <label for="radius">Radius <b id="rv" class="num">10 mi</b></label>
+            <input id="radius" type="range" min="2" max="50" value="10">
+            <button id="clearFence" class="linkbtn" type="button" style="padding:0;text-align:left">Remove circle</button>
+          </div>
+        </div>
+        <div id="hint" class="hint" hidden>Tap the map to drop your circle</div>
+        <div class="legend" aria-label="Legend">
+          <div class="label">Clubs per county</div>
+          <div class="ramp" id="ramp"></div>
+          <div style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap">
+            <span><span class="pin" style="display:inline-block;width:12px;height:12px;border-width:2px;vertical-align:-1px"></span> Club</span>
+            <span><span class="pin deal" style="display:inline-block;width:12px;height:12px;border-width:2px;vertical-align:-1px"></span> Intro deal</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side" aria-label="Clubs">
+        <div class="sidehead"><b id="count" class="num">–</b><span id="scope" class="note"></span></div>
+        <div id="list" class="list" role="list"></div>
+        <div id="detail" class="detail" hidden></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="gut" id="about">
+  <div class="wrap">
+    <div>
+      <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h3 id="footBrand">8 Stations NC</h3>
+      <p>An independent guide to training for HYROX in North Carolina. Every club listed is an official HYROX Training Club in HYROX's own affiliate finder. Not endorsed by, associated with, or affiliated with HYROX.</p>
+    </div>
+    <div>
+      <h3>Where the data comes from</h3>
+      <p>Clubs, hours and official links: the <a href="https://hyrox-training-finder.hyrox.com/">HYROX Training Club finder</a>. Prices and deals: each club's own website, checked <span id="asof"></span>. Always confirm with the club before you sign up.</p>
+    </div>
+    <div>
+      <h3>Own a club?</h3>
+      <p>Details wrong or missing? Update your profile in the HYROX finder and it flows through on the next refresh. County boundaries: US Census Bureau.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const SITE = window.SITE;
+  const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+  const AMEN = { showers: "Showers", parking: "Parking", lockers: "Lockers", towels: "Towels", wifi: "Wi-Fi", bikeStorage: "Bike storage", mats: "Mats" };
+  const SPEC = { beginnerFriendly: "Beginner friendly", seniors: "Seniors", "LGBTQ+": "LGBTQ+ friendly", adaptive: "Adaptive athletes", childPrograms: "Kids programs", postNatal: "Postnatal", womenOnlySessions: "Women-only sessions" };
+  const CITIES = [["Charlotte",35.2271,-80.8431],["Raleigh",35.7796,-78.6382],["Durham",35.994,-78.8986],["Greensboro",36.0726,-79.792],["Winston-Salem",36.0999,-80.2442],["Wilmington",34.2104,-77.8868],["Asheville",35.5951,-82.5515],["Fayetteville",35.0527,-78.8784],["Greenville",35.6127,-77.3664],["Hickory",35.7332,-81.3412],["Boone",36.2168,-81.6746],["Jacksonville",34.7541,-77.4302],["Chapel Hill",35.9132,-79.0558],["Cary",35.7915,-78.7811],["Concord",35.4088,-80.5795],["Gastonia",35.2621,-81.1873],["Outer Banks",35.95,-75.62],["Rocky Mount",35.9382,-77.7905]];
+
+  document.title = SITE.brand;
+  $("brandName").textContent = SITE.brand; $("footBrand").textContent = SITE.brand;
+  if (SITE.raceUrl) $("raceLink").href = SITE.raceUrl; else $("raceLink").hidden = true;
+
+  let gyms = [], counties = null, map, cluster, countyLayer, fenceCircle = null, fenceMode = false, selected = null;
+  const markers = new Map();
+  const state = { q: "", area: "", sort: "name", types: new Set(), feats: new Set() };
+
+  const FEATS = [
+    ["deals", "Intro deal", g => g.deals.length > 0],
+    ["prices", "Prices online", g => g.prices.length > 0],
+    ["open", "Open now", g => openNow(g) === true],
+    ["beginner", "Beginner friendly", g => g.specialities.includes("beginnerFriendly")],
+    ["instagram", "Instagram", g => !!g.instagram],
+    ["phone", "Phone", g => !!g.phone],
+    ["showers", "Showers", g => g.amenities.showers],
+    ["parking", "Parking", g => g.amenities.parking],
+    ["lockers", "Lockers", g => g.amenities.lockers],
+    ["htcx", "HTCx certified", g => g.htcx],
+  ];
+  const typeLabel = t => t.replace(/^Also (a|an) /, "").replace(/^Independent HYROX gym$/, "Independent");
+
+  function openNow(g) {
+    const h = g.hours; if (!h) return null;
+    const now = new Date(); const slots = h[DAYS[now.getDay()]];
+    if (!slots) return null;
+    const mins = now.getHours() * 60 + now.getMinutes();
+    return slots.some(s => { const [a, b] = s.split("-").map(t => { const [hh, mm] = t.split(":").map(Number); return hh * 60 + mm; }); return mins >= a && mins < (b === 0 ? 1440 : b); });
+  }
+  const fmtPhone = p => p && p.length === 10 ? `(${p.slice(0, 3)}) ${p.slice(3, 6)}-${p.slice(6)}` : p;
+  const miles = (a, b) => { const R = 3958.8, toR = x => x * Math.PI / 180; const dLat = toR(b[0] - a[0]), dLng = toR(b[1] - a[1]); const h = Math.sin(dLat / 2) ** 2 + Math.cos(toR(a[0])) * Math.cos(toR(b[0])) * Math.sin(dLng / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const initials = n => n.replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter(w => w && !/^(the|of|and|training|fitness|nc|llc)$/i.test(w)).slice(0, 2).map(w => /^\d+$/.test(w) ? w.slice(0, 3) : w[0]).join("").toUpperCase() || "HX";
+  const srcLabel = u => { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + (x.pathname.length > 1 ? x.pathname : ""); } catch { return u; } };
+
+  // ---------- filtering
+  function passes(g, skip) {
+    if (state.q) { const h = `${g.name} ${g.street} ${g.city} ${g.zip} ${g.county} ${g.type}`.toLowerCase(); if (!state.q.toLowerCase().split(/\s+/).every(w => h.includes(w))) return false; }
+    if (state.area && g.county !== state.area) return false;
+    if (skip !== "types" && state.types.size && !state.types.has(g.type)) return false;
+    if (skip !== "feats") for (const f of state.feats) { const def = FEATS.find(x => x[0] === f); if (def && !def[2](g)) return false; }
+    if (fenceCircle && miles([g.lat, g.lng], [fenceCircle.getLatLng().lat, fenceCircle.getLatLng().lng]) > +$("radius").value) return false;
+    return true;
+  }
+  function visible() {
+    const list = gyms.filter(g => passes(g));
+    if (state.sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+    else if (state.sort === "deals") list.sort((a, b) => (b.deals.length > 0) - (a.deals.length > 0) || b.prices.length - a.prices.length || a.name.localeCompare(b.name));
+    else { const c = fenceCircle ? fenceCircle.getLatLng() : map.getCenter(); list.sort((a, b) => miles([a.lat, a.lng], [c.lat, c.lng]) - miles([b.lat, b.lng], [c.lat, c.lng])); }
+    return list;
+  }
+
+  // ---------- pills
+  function buildPills() {
+    const types = [...new Set(gyms.map(g => g.type))].sort((a, b) => gyms.filter(g => g.type === b).length - gyms.filter(g => g.type === a).length);
+    $("types").innerHTML = `<span class="label">Club type</span>` + types.map(t => `<button type="button" class="pill" data-type="${esc(t)}" aria-pressed="false" title="${esc(t === "Independent HYROX gym" ? "HYROX clubs that aren't part of a CrossFit box or studio chain" : "HYROX Training Club that is " + t.replace(/^Also /, ""))}">${esc(typeLabel(t))}<span class="c"></span></button>`).join("");
+    $("feats").innerHTML = `<span class="label">Must have</span>` + FEATS.map(([k, l]) => `<button type="button" class="pill" data-feat="${k}" aria-pressed="false">${l}<span class="c"></span></button>`).join("");
+    $("types").onclick = e => { const b = e.target.closest("[data-type]"); if (!b) return; const t = b.dataset.type; state.types.has(t) ? state.types.delete(t) : state.types.add(t); update(); };
+    $("feats").onclick = e => { const b = e.target.closest("[data-feat]"); if (!b) return; const f = b.dataset.feat; state.feats.has(f) ? state.feats.delete(f) : state.feats.add(f); update(); };
+  }
+  function updatePills() {
+    const baseT = gyms.filter(g => passes(g, "types")), baseF = gyms.filter(g => passes(g, "feats"));
+    document.querySelectorAll("[data-type]").forEach(b => { b.setAttribute("aria-pressed", state.types.has(b.dataset.type)); b.querySelector(".c").textContent = baseT.filter(g => g.type === b.dataset.type).length; });
+    document.querySelectorAll("[data-feat]").forEach(b => { const def = FEATS.find(x => x[0] === b.dataset.feat); const n = baseF.filter(def[2]).length; b.setAttribute("aria-pressed", state.feats.has(b.dataset.feat)); b.querySelector(".c").textContent = n; b.hidden = n === 0 && !state.feats.has(b.dataset.feat) && b.dataset.feat === "htcx"; });
+  }
+
+  // ---------- deals rail
+  function renderDeals() {
+    const withDeals = gyms.filter(g => g.deals.length).sort((a, b) => (/\$|%|free|trial|week/i.test(b.deals[0].text) - /\$|%|free|trial|week/i.test(a.deals[0].text)) || a.name.localeCompare(b.name));
+    $("dealsNote").textContent = `${withDeals.length} clubs · from their own websites`;
+    $("dealRail").innerHTML = withDeals.slice(0, 18).map(g => `
+      <button type="button" class="dealcard" data-id="${g.id}">
+        <span class="g">${esc(g.name)}</span>
+        <span class="t">${esc(g.deals[0].text)}</span>
+        <span class="c">${esc(g.city)} · ${esc(g.county)} County</span>
+      </button>`).join("");
+    $("dealRail").onclick = e => { const c = e.target.closest(".dealcard"); if (!c) return; $("clubs").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); openGym(c.dataset.id, true); };
+  }
+
+  // ---------- map
+  function shade(n) { return n === 0 ? css("--c0") : n === 1 ? css("--c1") : n <= 3 ? css("--c2") : n <= 7 ? css("--c3") : n <= 15 ? css("--c4") : css("--c5"); }
+  const BINS = [["0", 0], ["1", 1], ["2–3", 2], ["4–7", 4], ["8–15", 8], ["16+", 16]];
+  function drawRamp() {
+    const dark = css("--bg").toLowerCase() === "#0c0f0e";
+    $("ramp").innerHTML = BINS.map(([l, n], i) => `<span style="background:${shade(n)};color:${(dark ? i <= 3 : i >= 3) ? (dark ? "#e9eeeb" : "#fff") : (dark ? "#06140f" : css("--fg"))}">${l}</span>`).join("");
+  }
+  function styleCounties() {
+    const counts = {}; gyms.filter(g => passes(g)).forEach(g => counts[g.county] = (counts[g.county] || 0) + 1);
+    const z = map.getZoom();
+    const base = SITE.tiles ? (z >= 10 ? 0.08 : z >= 8.5 ? 0.35 : 0.65) : (z >= 11 ? 0.2 : z >= 9.5 ? 0.6 : 1);
+    countyLayer.eachLayer(l => {
+      const n = counts[l.feature.properties.name] || 0;
+      const on = state.area === l.feature.properties.name;
+      l.setStyle({ fillColor: shade(n), fillOpacity: base, color: on ? css("--signal") : css("--county-line"), weight: on ? 3 : SITE.tiles ? 0.8 : 1, opacity: SITE.tiles && z >= 10 ? 0.5 : 1 });
+      l.setTooltipContent(`<b>${esc(l.feature.properties.name)} County</b><br>${n} HYROX club${n === 1 ? "" : "s"}${n ? " · click to zoom in" : ""}`);
+      if (on) l.bringToFront();
+    });
+  }
+  function initMap() {
+    map = L.map("map", { zoomControl: true, minZoom: 6, maxZoom: 16, zoomSnap: 0.25, attributionControl: true, scrollWheelZoom: true });
+    map.attributionControl.setPrefix(false);
+    if (SITE.tiles) {
+      $("mapwrap").classList.add("tiles-on");
+      const dark = matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light" || document.documentElement.dataset.theme === "dark";
+      const canvas = dark ? "Dark_Gray" : "Light_Gray";
+      L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${canvas}_Base/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16, attribution: "Basemap &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors" }).addTo(map);
+      L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${canvas}_Reference/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16, pane: "shadowPane" }).addTo(map);
+    }
+    map.attributionControl.addAttribution("Counties: US Census Bureau");
+    countyLayer = L.geoJSON(counties, {
+      style: { fillOpacity: 1, weight: 1 },
+      onEachFeature: (f, l) => {
+        l.bindTooltip("", { sticky: true, direction: "top" });
+        l.on("click", e => {
+          if (fenceMode) { placeFence(e.latlng); return; }
+          const name = f.properties.name;
+          state.area = state.area === name ? "" : name; $("area").value = state.area;
+          if (state.area) map.fitBounds(l.getBounds(), { padding: [30, 30] });
+          update();
+        });
+      },
+    }).addTo(map);
+    map.fitBounds(countyLayer.getBounds(), { padding: [10, 10] });
+    map.on("click", e => { if (fenceMode) placeFence(e.latlng); });
+
+    const cityLayer = L.layerGroup(CITIES.map(([n, lat, lng]) => L.marker([lat, lng], { interactive: false, icon: L.divIcon({ className: "", html: `<div class="city">${esc(n)}</div>`, iconSize: [0, 0], iconAnchor: [-8, 8] }) })));
+    const syncCities = () => (!SITE.tiles && map.getZoom() >= 7 && map.getZoom() < 11.5) ? cityLayer.addTo(map) : cityLayer.remove();
+    map.on("zoomend", () => { syncCities(); styleCounties(); refreshPins(); }); syncCities();
+
+    cluster = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 46, spiderfyOnMaxZoom: true,
+      iconCreateFunction: c => L.divIcon({ className: "", html: `<div class="cl">${c.getChildCount()}</div>`, iconSize: [38, 38] }) });
+    gyms.forEach(g => {
+      const m = L.marker([g.lat, g.lng], { icon: pinIcon(g, false), title: g.name, keyboard: true, riseOnHover: true });
+      m.bindTooltip(`<b>${esc(g.name)}</b><br>${esc(g.street)}, ${esc(g.city)}${g.deals.length ? `<br><span style="color:var(--deal);font-weight:600">Intro deal listed</span>` : ""}`, { direction: "top", offset: [0, -10] });
+      m.on("click", () => openGym(g.id, false));
+      markers.set(g.id, m);
+    });
+    map.addLayer(cluster);
+    map.on("moveend", () => { if (state.sort === "near") renderList(); });
+  }
+  function pinIcon(g, on) {
+    const lab = map && map.getZoom() >= 12 ? `<span class="pinlab">${esc(g.name)}</span>` : "";
+    return L.divIcon({ className: "", html: `<div style="position:relative"><div class="pin${g.deals.length ? " deal" : ""}${on ? " on" : ""}"></div>${lab}</div>`, iconSize: [16, 16], iconAnchor: [8, 8] });
+  }
+  function refreshPins() { markers.forEach((m, id) => m.setIcon(pinIcon(gyms.find(x => x.id === id), id === selected))); }
+
+  function placeFence(latlng) {
+    if (fenceCircle) fenceCircle.setLatLng(latlng);
+    else fenceCircle = L.circle(latlng, { radius: +$("radius").value * 1609.34, color: css("--signal"), weight: 2, dashArray: "6 6", fillColor: css("--signal"), fillOpacity: 0.08, interactive: false }).addTo(map);
+    setFenceMode(false); $("radiusBox").hidden = false;
+    map.fitBounds(fenceCircle.getBounds(), { padding: [20, 20] });
+    update();
+  }
+  function setFenceMode(on) { fenceMode = on; $("fence").setAttribute("aria-pressed", on); $("hint").hidden = !on; $("map").style.cursor = on ? "crosshair" : ""; }
+  $("fence").onclick = () => setFenceMode(!fenceMode);
+  $("radius").oninput = () => { $("rv").textContent = `${$("radius").value} mi`; if (fenceCircle) { fenceCircle.setRadius(+$("radius").value * 1609.34); update(); } };
+  $("clearFence").onclick = () => { if (fenceCircle) { fenceCircle.remove(); fenceCircle = null; } $("radiusBox").hidden = true; update(); };
+
+  // ---------- list + detail
+  function renderList() {
+    const list = visible();
+    $("count").textContent = `${list.length} club${list.length === 1 ? "" : "s"}`;
+    const bits = [];
+    if (state.area) bits.push(`${state.area} County`);
+    if (fenceCircle) bits.push(`within ${$("radius").value} mi of your circle`);
+    if (state.q) bits.push(`matching “${state.q}”`);
+    $("scope").textContent = bits.join(" · ") || "Across North Carolina";
+    $("list").innerHTML = list.length ? list.map(g => `
+      <button type="button" class="card${selected === g.id ? " on" : ""}" role="listitem" data-id="${g.id}">
+        <span class="mono${g.type === "Independent HYROX gym" ? " indie" : ""}" aria-hidden="true">${esc(initials(g.name))}</span>
+        <span>
+          <span class="top"><span class="name">${esc(g.name)}</span><span class="city">${esc(g.city)}</span></span>
+          <span class="addr" style="display:block">${esc(g.street)}${g.zip ? ", " + esc(g.zip) : ""}</span>
+          ${g.deals.length ? `<span class="offer">${esc(g.deals[0].text)}</span>` : ""}
+          <span class="tags"><span class="tag official">HYROX Training Club</span>${g.htcx ? `<span class="tag htcx">HTCx</span>` : ""}${g.type !== "Independent HYROX gym" ? `<span class="tag">${esc(typeLabel(g.type))}</span>` : ""}${g.prices.length ? `<span class="tag price">Prices</span>` : ""}${openNow(g) === true ? `<span class="tag deal">Open now</span>` : ""}</span>
+        </span>
+      </button>`).join("") : `<div class="empty">No clubs match these filters. <button type="button" class="linkbtn" id="reset2">Clear all filters</button></div>`;
+    const r2 = $("reset2"); if (r2) r2.onclick = resetAll;
+  }
+  $("list").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openGym(c.dataset.id, true); });
+
+  function openGym(id, fly) {
+    const g = gyms.find(x => x.id === id); if (!g) return;
+    if (selected && markers.get(selected)) markers.get(selected).setIcon(pinIcon(gyms.find(x => x.id === selected), false));
+    selected = id;
+    const m = markers.get(id); m.setIcon(pinIcon(g, true));
+    if (fly) cluster.zoomToShowLayer(m, () => map.setView([g.lat, g.lng], Math.max(map.getZoom(), 13)));
+    const today = DAYS[new Date().getDay()];
+    const amen = Object.entries(g.amenities).filter(([, v]) => v).map(([k]) => AMEN[k] || k);
+    const social = [["instagram", "Instagram", h => `https://www.instagram.com/${h}/`], ["facebook", "Facebook", h => `https://www.facebook.com/${h}`], ["tiktok", "TikTok", h => `https://www.tiktok.com/@${h}`], ["youtube", "YouTube", h => `https://www.youtube.com/@${h}`]].filter(([k]) => g[k]);
+    const offNote = k => g.official && g.official[k] ? ` <span class="note">from their HYROX profile</span>` : "";
+    const on = openNow(g);
+    const strip = `<div class="strip" aria-hidden="true">${"<i></i>".repeat(16)}</div>`;
+    $("detail").innerHTML = `
+      <div class="dhead">
+        <button type="button" class="back" id="back">← All clubs</button>
+        <div class="tags" style="margin:0"><span class="tag official">Official HYROX Training Club</span>${g.htcx ? `<span class="tag htcx">HTCx certified</span>` : ""}${g.type !== "Independent HYROX gym" ? `<span class="tag">${esc(typeLabel(g.type))}</span>` : `<span class="tag">Independent</span>`}${on === true ? `<span class="tag deal">Open now</span>` : on === false ? `<span class="tag">Closed now</span>` : ""}</div>
+        <h2>${esc(g.name)}</h2>
+        <div class="where">${esc(g.street)}, ${esc(g.city)}, NC ${esc(g.zip || "")} · ${esc(g.county)} County</div>
+        ${strip}
+      </div>
+      <div class="dbody">
+        <div class="actions">
+          ${g.website ? `<a class="act primary" href="${esc(g.website)}" target="_blank" rel="noopener">Learn more</a>` : ""}
+          ${g.phone ? `<a class="act" href="tel:+1${esc(g.phone)}">Call</a>` : ""}
+          <a class="act" href="https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lng}" target="_blank" rel="noopener">Directions</a>
+          ${social.map(([k, l, u]) => `<a class="act" href="${esc(u(g[k]))}" target="_blank" rel="noopener">${l}</a>`).join("")}
+          <a class="act" href="${esc(g.finderUrl)}" target="_blank" rel="noopener">HYROX listing</a>
+        </div>
+        ${g.deals.length ? `<div class="sec"><h3>Intro deals</h3><ul class="offers">${g.deals.map(d => `<li>${esc(d.text)}<br><a href="${esc(d.source)}" target="_blank" rel="noopener">Source: ${esc(srcLabel(d.source))}</a></li>`).join("")}</ul></div>` : ""}
+        <div class="sec"><h3>Prices and packages</h3>
+          ${g.prices.length ? `<ul class="offers p">${g.prices.map(p => `<li>${esc(p.text)}<br><a href="${esc(p.source)}" target="_blank" rel="noopener">Source: ${esc(srcLabel(p.source))}</a></li>`).join("")}</ul>`
+            : `<p class="note" style="font-size:14px;margin:0">${g.website ? "This club doesn't publish prices online. Call or message them for membership rates." : "No website found for this club yet."}</p>`}
+          <p class="note" style="margin:0">From the club's own website, checked ${esc(window.ASOF)}. Prices change, so confirm with the club.</p>
+        </div>
+        <div class="sec"><h3>Contact</h3>
+          <dl class="kv">
+            <dt>Address</dt><dd>${esc(g.street)}, ${esc(g.city)}, NC ${esc(g.zip || "")}<button type="button" class="copy" data-copy="${esc(`${g.street}, ${g.city}, NC ${g.zip || ""}`)}">Copy</button></dd>
+            ${g.phone ? `<dt>Phone</dt><dd><a href="tel:+1${esc(g.phone)}">${esc(fmtPhone(g.phone))}</a><button type="button" class="copy" data-copy="${esc(fmtPhone(g.phone))}">Copy</button></dd>` : ""}
+            ${g.email ? `<dt>Email</dt><dd>${esc(g.email)}<button type="button" class="copy" data-copy="${esc(g.email)}">Copy</button></dd>` : ""}
+            ${g.website ? `<dt>Website</dt><dd><a href="${esc(g.website)}" target="_blank" rel="noopener">${esc(srcLabel(g.website).split("/")[0])}</a>${offNote("website")}</dd>` : ""}
+            ${g.instagram ? `<dt>Instagram</dt><dd><a href="https://www.instagram.com/${esc(g.instagram)}/" target="_blank" rel="noopener">@${esc(g.instagram)}</a>${offNote("instagram")}</dd>` : ""}
+          </dl>
+        </div>
+        ${g.hours ? `<div class="sec"><h3>Opening hours</h3><div class="hours">${["monday","tuesday","wednesday","thursday","friday","saturday","sunday"].map(d => `<span class="${d === today ? "today" : ""}">${d[0].toUpperCase() + d.slice(1)}</span><span class="${d === today ? "today" : ""}">${(g.hours[d] || []).join(", ") || "Closed"}</span>`).join("")}</div></div>` : ""}
+        ${g.specialities.length ? `<div class="sec"><h3>Good for</h3><div class="tags">${g.specialities.map(k => `<span class="tag">${esc(SPEC[k] || k)}</span>`).join("")}</div></div>` : ""}
+        ${amen.length ? `<div class="sec"><h3>Amenities</h3><div class="tags">${amen.map(a => `<span class="tag">${esc(a)}</span>`).join("")}</div></div>` : ""}
+        ${g.description ? `<div class="sec"><h3>About the club</h3><p class="desc">${esc(g.description)}</p></div>` : ""}
+      </div>`;
+    $("detail").hidden = false; $("detail").scrollTop = 0;
+    $("back").onclick = closeGym; $("back").focus({ preventScroll: true });
+    renderList();
+  }
+  function closeGym() {
+    $("detail").hidden = true;
+    if (selected && markers.get(selected)) markers.get(selected).setIcon(pinIcon(gyms.find(x => x.id === selected), false));
+    const prev = selected; selected = null; renderList();
+    const c = document.querySelector(`.card[data-id="${prev}"]`); if (c) c.focus({ preventScroll: true });
+  }
+  $("detail").addEventListener("click", async e => {
+    const b = e.target.closest("[data-copy]"); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; }
+    catch { const r = document.createRange(); r.selectNodeContents(b.parentElement); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
+    setTimeout(() => b.textContent = "Copy", 1500);
+  });
+
+  function update() {
+    const vis = new Set(visible().map(g => g.id));
+    cluster.clearLayers(); cluster.addLayers([...markers].filter(([id]) => vis.has(id)).map(([, m]) => m));
+    styleCounties(); updatePills(); renderList();
+  }
+  function resetAll() {
+    state.q = ""; state.area = ""; state.types.clear(); state.feats.clear();
+    $("q").value = ""; $("area").value = "";
+    if (fenceCircle) { fenceCircle.remove(); fenceCircle = null; } $("radiusBox").hidden = true;
+    map.fitBounds(countyLayer.getBounds(), { padding: [10, 10] });
+    update();
+  }
+  $("reset").onclick = resetAll;
+  $("q").oninput = () => { state.q = $("q").value.trim(); update(); };
+  $("q").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); $("goList").click(); } };
+  $("goList").onclick = () => {
+    const vis = visible();
+    if (vis.length && vis.length < gyms.length) map.fitBounds(L.latLngBounds(vis.map(g => [g.lat, g.lng])).pad(0.3), { maxZoom: 13 });
+    $("clubs").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  $("nearMe").onclick = () => {
+    const done = (lat, lng) => { $("radius").value = 15; $("rv").textContent = "15 mi"; placeFence(L.latLng(lat, lng)); state.sort = "near"; $("sort").value = "near"; renderList(); $("clubs").scrollIntoView({ behavior: "smooth" }); };
+    if (!navigator.geolocation) { setFenceMode(true); $("clubs").scrollIntoView({ behavior: "smooth" }); return; }
+    $("nearMe").textContent = "Finding you…";
+    navigator.geolocation.getCurrentPosition(p => { $("nearMe").textContent = "Clubs near me"; done(p.coords.latitude, p.coords.longitude); },
+      () => { $("nearMe").textContent = "Tap the map instead"; setFenceMode(true); $("clubs").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("nearMe").textContent = "Clubs near me", 2500); }, { timeout: 8000 });
+  };
+  $("area").onchange = () => {
+    state.area = $("area").value;
+    if (state.area) countyLayer.eachLayer(l => { if (l.feature.properties.name === state.area) map.fitBounds(l.getBounds(), { padding: [30, 30] }); });
+    else map.fitBounds(countyLayer.getBounds(), { padding: [10, 10] });
+    update();
+  };
+  $("sort").onchange = () => { state.sort = $("sort").value; renderList(); };
+  const repaint = () => { drawRamp(); styleCounties(); };
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repaint);
+  new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  Promise.all([fetch("data/gyms.json").then(r => r.json()), fetch("data/nc_counties.geojson").then(r => r.json())]).then(([data, geo]) => {
+    gyms = data.gyms; window.ASOF = data.asOf; $("asof").textContent = data.asOf; counties = geo;
+    $("sClubs").textContent = gyms.length; $("sCounties").textContent = new Set(gyms.map(g => g.county)).size; $("sDeals").textContent = gyms.filter(g => g.deals.length).length;
+    const areas = [...new Set(gyms.map(g => g.county))].sort();
+    $("area").innerHTML = `<option value="">All counties</option>` + areas.map(a => `<option value="${esc(a)}">${esc(a)} County · ${gyms.filter(g => g.county === a).length}</option>`).join("");
+    buildPills(); drawRamp(); renderDeals(); initMap(); update();
+  }).catch(() => { $("count").textContent = "Couldn't load clubs"; $("scope").textContent = "Reload the page to try again."; });
+})();
+</script>

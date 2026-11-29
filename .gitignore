@@ -118,7 +118,7 @@ venv.bak/
 .ropeproject
 
 # mkdocs documentation
-/site
+# /site (mkdocs output) is not used here: site/ holds the public website
 
 # mypy
 .mypy_cache/
@@ -145,3 +145,5 @@ node_modules/
 # Data files
 *.csv
 data
+# Race results are downloaded at deploy time by .github/workflows/pages.yml
+site/race/data/

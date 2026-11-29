@@ -147,3 +147,4 @@ node_modules/
 data
 # Race results are downloaded at deploy time by .github/workflows/pages.yml
 site/race/data/
+!site/data/

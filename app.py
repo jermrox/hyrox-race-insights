@@ -71,6 +71,20 @@ COUNTRY_FLAGS: dict[str, str] = {
 }
 
 
+def _clean_value(key: str, value: object) -> object:
+    if not isinstance(value, str) and pd.isna(value):
+        return None
+    # A zero-length split is a timing glitch, not a real time: treat it as missing.
+    if key.endswith("_time") and isinstance(value, (int, float)) and value <= 0:
+        return None
+    return value
+
+
+def clean_records(records: list[dict[str, object]]) -> list[dict[str, object]]:
+    """Replace NaN/NA values and zero splits with None so missing data is skipped consistently."""
+    return [{key: _clean_value(key, value) for key, value in record.items()} for record in records]
+
+
 class HyroxRaceInsights:
     """Analyses Hyrox race data and generates performance insights."""
 
@@ -208,7 +222,7 @@ class HyroxRaceInsights:
 
         race = client.get_race(**race_params)
 
-        self.race_records = race.to_dict(orient="records")
+        self.race_records = clean_records(race.to_dict(orient="records"))
 
         if self.age_group:
             self.race_records = [

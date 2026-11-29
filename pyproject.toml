@@ -22,7 +22,8 @@ dependencies = [
     "rich>=13.0.0",
     "dash>=2.0",
     "plotly>=5.0",
-    "dash-bootstrap-components>=1.0"
+    "dash-bootstrap-components>=1.0",
+    "gunicorn>=21.0"
 ]
 
 [project.optional-dependencies]
@@ -35,7 +36,7 @@ dev = [
 ]
 
 [tool.setuptools]
-py-modules = ["stats"]
+py-modules = ["app", "web"]
 
 [tool.black]
 line-length = 88

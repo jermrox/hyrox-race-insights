@@ -47,11 +47,12 @@ CONFIG_TAG = f"<script>window.SITE = {json.dumps(SITE)};</script>"
 
 # Shared assets and custom domain
 shutil.copytree(os.path.join(HERE, "assets"), os.path.join(SITE_DIR, "assets"), dirs_exist_ok=True)
+shutil.copytree(os.path.join(HERE, "img"), os.path.join(SITE_DIR, "img"), dirs_exist_ok=True)
 if SITE.get("domain"):
     write(os.path.join(SITE_DIR, "CNAME"), SITE["domain"] + "\n")
 
 # Account and gym-owner pages
-for name in ("account", "owners"):
+for name in ("account", "owners", "privacy"):
     sub = read(f"{name}.tpl.html").replace("<!--SITE_CONFIG-->", CONFIG_TAG)
     write(os.path.join(SITE_DIR, name, "index.html"), HEAD + sub + FOOT)
 

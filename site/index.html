@@ -241,121 +241,194 @@ select { background: var(--raised); border: 1px solid var(--line); border-radius
 .toast { position: fixed; z-index: 2000; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--ink-fg); padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; box-shadow: var(--shadow); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ---------- Pace-style layout ---------- */
-html { scroll-behavior: smooth; scroll-padding-top: 96px; }
-.topnav { position: fixed; z-index: 1000; left: 0; right: 0; top: calc(14px + env(safe-area-inset-top, 0px)); pointer-events: none; }
-.navpill { pointer-events: auto; display: flex; align-items: center; gap: 16px; background: #ffffff; color: #0d0c11; border-radius: 12px; padding: 6px 6px 6px 16px; box-shadow: 0 10px 40px rgb(0 0 0 / 0.35); }
+/* ---------- Site layout ---------- */
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+.announce { background: #ffed00; color: #0d0c11; font-size: 14px; font-weight: 500; }
+.announce .wrap { padding-block: 9px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.announce a { font-weight: 700; color: inherit; text-underline-offset: 3px; }
+.topnav { position: sticky; z-index: 1000; top: calc(10px + env(safe-area-inset-top, 0px)); padding-top: 10px; }
+.navpill { display: flex; align-items: center; gap: 16px; background: #ffffff; color: #0d0c11; border-radius: 12px; padding: 6px 6px 6px 16px; box-shadow: 0 1px 0 rgb(0 0 0 / 0.06), 0 12px 32px rgb(0 0 0 / 0.28); }
 .navpill .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .navpill .brand .strip { width: 44px; height: 16px; }
-.navpill .brand b { font-family: var(--font-display); font-size: 26px; font-weight: 400; letter-spacing: 0.02em; color: #0d0c11; white-space: nowrap; }
-.navpill .brand .strip i { background: #0d0c11; } .navpill .brand .strip i:nth-child(even) { background: #ffed00; }
-.navlinks { margin-left: auto; display: flex; align-items: center; gap: 4px; }
-.navlinks a { color: #0d0c11; text-decoration: none; font-size: 14px; font-weight: 500; padding: 9px 12px; border-radius: 8px; white-space: nowrap; }
+.navpill .brand b { font-family: var(--font-display); font-size: 27px; font-weight: 400; letter-spacing: 0.02em; color: #0d0c11; white-space: nowrap; line-height: 1; padding-top: 3px; }
+.navpill .brand .strip i { background: #0d0c11; } .navpill .brand .strip i:nth-child(even) { background: #e3cf00; }
+.navlinks { margin-left: auto; display: flex; align-items: center; gap: 2px; }
+.navlinks a { color: #0d0c11; text-decoration: none; font-size: 15px; font-weight: 500; padding: 9px 13px; border-radius: 8px; white-space: nowrap; }
 .navlinks a:hover { background: #f1f1f4; }
-.navlinks .navcta { background: #0d0c11; color: #fff; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 13px; padding: 12px 18px; }
-.navlinks .navcta:hover { background: #24232c; }
-.hero { position: relative; min-height: min(92vh, 860px); display: grid; place-items: center; text-align: center; overflow: hidden; background: #08070b; }
-#lanes { position: absolute; inset: 0; width: 100%; height: 100%; }
-.heroshade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, rgb(13 12 17 / 0.1) 0%, rgb(13 12 17 / 0.65) 62%, #0d0c11 100%), linear-gradient(to bottom, rgb(13 12 17 / 0.25), rgb(13 12 17 / 0.5) 70%, #0d0c11); }
-.herobody { position: relative; z-index: 1; width: 100%; max-width: 900px; padding-block: calc(140px + env(safe-area-inset-top, 0px)) 72px; display: grid; justify-items: center; gap: 18px; }
-.kicker { font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #ffed00; }
-.hero h1 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(56px, 9vw, 120px); line-height: 0.9; letter-spacing: 0.01em; }
-.hero .lede { font-size: 18px; color: #b7b8c3; max-width: 56ch; margin: 0; }
-.hero .searchbig { width: min(640px, 100%); display: block; }
+.navlinks .navcta { background: #0d0c11; color: #fff; font-weight: 700; font-size: 14px; padding: 11px 18px; margin-left: 6px; }
+.navlinks .navcta:hover { background: #2b2a33; }
+
+.hero { padding-block: 44px 56px; background: var(--bg); }
+.herogrid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center; }
+.crumb { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 14px; font-weight: 600; color: #c9cad3; }
+.crumb .dot { width: 8px; height: 8px; border-radius: 50%; background: #ffed00; box-shadow: 0 0 0 4px rgb(255 237 0 / 0.15); }
+.hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(54px, 6.6vw, 96px); line-height: 0.92; letter-spacing: 0.005em; text-transform: none; margin: 0; max-width: 11ch; }
+.hero .lede { font-size: 19px; line-height: 1.55; color: #b9bac4; max-width: 46ch; margin: 22px 0 28px; }
+.hero .searchbig { display: block; max-width: 560px; }
 .hero .searchwrap { display: block; }
-.hero .searchbig .box { background: #ffffff; border: 0; border-radius: 999px; padding: 6px 6px 6px 22px; box-shadow: 0 16px 50px rgb(0 0 0 / 0.5); }
-.hero .searchbig input { color: #0d0c11; font-size: 17px; }
-.hero .searchbig input::placeholder { color: #6d6e7a; }
-.hero .searchbig .go { border-radius: 999px; background: #0d0c11; color: #ffffff; padding: 13px 22px; font-weight: 700; letter-spacing: 0.04em; }
+.hero .searchbig .box { display: flex; align-items: center; gap: 10px; background: #ffffff; color: #6d6e7a; border: 0; border-radius: 12px; padding: 6px 6px 6px 16px; box-shadow: 0 1px 0 rgb(255 255 255 / 0.1), 0 16px 44px rgb(0 0 0 / 0.45); }
+.hero .searchbig input { color: #0d0c11; font-size: 17px; padding: 12px 0; }
+.hero .searchbig input::placeholder { color: #7b7c88; }
+.hero .searchbig .go { border-radius: 9px; background: #0d0c11; color: #ffffff; padding: 13px 22px; font-weight: 700; text-transform: none; letter-spacing: 0; }
 .suggest { text-align: left; }
-.herobtns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-.pillbtn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 12px 22px; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; border: 1.5px solid #ffffff; background: #ffffff; color: #0d0c11; white-space: nowrap; font-family: var(--font-body); }
-.pillbtn:hover { background: #ececf1; }
-.pillbtn.ghost { background: transparent; color: #ffffff; border-color: rgb(255 255 255 / 0.5); }
-.pillbtn.ghost:hover { border-color: #ffffff; background: rgb(255 255 255 / 0.08); }
-.indep { font-size: 12px; color: #80818d; }
-.marquee { border-block: 1px solid var(--line); background: #0d0c11; overflow: hidden; padding-block: 26px; }
-.marquee .track { display: flex; gap: 64px; width: max-content; animation: slide 38s linear infinite; }
-.marquee span { font-family: var(--font-display); font-size: clamp(30px, 3.6vw, 46px); letter-spacing: 0.04em; text-transform: uppercase; color: #ffffff; white-space: nowrap; display: flex; align-items: center; gap: 64px; }
-.marquee span::after { content: ""; width: 10px; height: 10px; background: #ffed00; transform: rotate(45deg); }
+.cityquick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 16px; font-size: 14px; color: var(--muted); }
+.cityquick button { font: inherit; font-size: 14px; color: #e6e6ec; background: none; border: 0; border-bottom: 1px solid #4a4955; padding: 2px 1px; cursor: pointer; }
+.cityquick button:hover { color: #ffed00; border-color: #ffed00; }
+.herophoto { position: relative; margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 562 / 520; max-width: 100%; background: #1a1920; }
+.herophoto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.herophoto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(13 12 17 / 0.55), transparent 45%); pointer-events: none; }
+.photocard { position: absolute; z-index: 1; left: 16px; bottom: 16px; background: #ffffff; color: #0d0c11; border-radius: 12px; padding: 10px 14px; display: grid; gap: 1px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); }
+.photocard b { font-size: 14px; }
+.photocard span { font-size: 13px; color: #55565f; }
+
+.proof { border-block: 1px solid var(--line); }
+.proofrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.proofrow > div { padding: 22px 18px; display: grid; gap: 2px; }
+.proofrow > div + div { border-left: 1px solid var(--line); }
+.proofrow b { font-family: var(--font-display); font-weight: 400; font-size: 44px; line-height: 1; }
+.proofrow span { font-size: 14px; color: var(--muted); }
+
+.marquee { background: #0d0c11; overflow: hidden; padding-block: 22px; border-bottom: 1px solid var(--line); }
+.marquee .track { display: flex; gap: 56px; width: max-content; animation: slide 44s linear infinite; }
+.marquee span { font-family: var(--font-display); font-size: clamp(28px, 3.2vw, 40px); letter-spacing: 0.03em; text-transform: uppercase; color: #6f6f7b; white-space: nowrap; display: flex; align-items: center; gap: 56px; }
+.marquee span::after { content: ""; width: 7px; height: 7px; background: #ffed00; border-radius: 50%; }
 @keyframes slide { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee .track { animation: none; } }
-.concept { padding-block: 88px 56px; }
-.conceptgrid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 56px; align-items: center; }
-.concept h2, .split h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 5.4vw, 72px); line-height: 0.92; margin: 8px 0 18px; }
-.concept p, .split p { color: var(--muted); font-size: 17px; max-width: 58ch; margin: 0 0 22px; }
-.eyebrow { font-family: var(--font-body); font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #ffed00; }
-.concept .stats { border-top: 1px solid var(--line); }
-.stat .v { font-family: var(--font-display); font-weight: 400; font-size: clamp(48px, 5vw, 68px); }
-.racecard { background: linear-gradient(160deg, #1b1a22, #121117); border: 1px solid var(--line); border-radius: 22px; padding: 26px; box-shadow: var(--shadow); }
-.rchead { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
-.rclist { list-style: none; margin: 0 0 18px; padding: 0; display: grid; }
-.rclist li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
-.rclist li:first-child { font-family: var(--font-display); font-size: 30px; color: #ffed00; justify-content: flex-start; gap: 8px; }
-.rclist li:first-child em { font-style: normal; color: var(--fg); }
-.rclist b { font-family: var(--font-display); font-weight: 400; font-size: 22px; letter-spacing: 0.03em; }
-.rcstrip { height: 8px; }
-.deals { padding-top: 24px; }
-.deals h2, .sidehead b, .dhead h2, .sec h3, footer h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.02em; }
-.deals h2 { font-size: 40px; }
-.sidehead b { font-size: 28px; }
-.dealcard { border-radius: 16px; }
-.dealcard .g { font-family: var(--font-display); font-weight: 400; font-size: 22px; letter-spacing: 0.02em; }
-.filters, .mapwrap, .side { border-radius: 18px; }
-.dhead h2 { font-size: clamp(34px, 3.4vw, 46px); }
-.sec h3 { font-size: 24px; }
-footer h3 { font-size: 26px; }
-.mono { font-family: var(--font-display); font-weight: 400; font-size: 22px; border-radius: 12px; }
-.act, .act.primary { border-radius: 999px; }
-.split { padding-block: 72px 24px; }
-.splitgrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; }
-.joincard, .ownercard { border-radius: 22px; padding: 34px; border: 1px solid var(--line); }
+
+.sechead { display: grid; gap: 8px; margin-bottom: 26px; }
+.sechead h2, .story h2, .split h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(42px, 4.6vw, 64px); line-height: 0.95; letter-spacing: 0.005em; margin: 0; }
+.sechead p { margin: 0; color: var(--muted); font-size: 17px; max-width: 60ch; }
+.ways { padding-block: 72px 24px; }
+.waygrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.way { display: grid; grid-template-rows: auto 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; transition: border-color 0.15s, transform 0.15s; }
+.way:hover { border-color: #4a4955; transform: translateY(-2px); }
+.way img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; max-width: 100%; }
+.wayt { display: grid; gap: 6px; padding: 18px 18px 20px; align-content: start; }
+.wayt b { font-size: 20px; font-weight: 700; }
+.wayt span { color: var(--muted); font-size: 15px; }
+.wayt em { font-style: normal; font-weight: 700; font-size: 14px; margin-top: 6px; color: #ffed00; }
+
+.deals { padding-top: 48px; }
+.deals h2 { font-family: var(--font-display); font-weight: 400; font-size: 44px; letter-spacing: 0.005em; }
+.dealcard { border-radius: 14px; }
+.dealcard::before { width: 3px; }
+.dealcard .g { font-family: var(--font-body); font-weight: 700; font-size: 16px; text-transform: none; letter-spacing: 0; }
+.sidehead b, .dhead h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.01em; }
+.sidehead b { font-size: 30px; }
+.dhead h2 { font-size: clamp(34px, 3.2vw, 44px); text-transform: none; }
+.sec h3 { font-family: var(--font-body); font-weight: 700; font-size: 17px; text-transform: none; letter-spacing: 0; }
+.filters, .mapwrap, .side { border-radius: 16px; }
+.mono { font-family: var(--font-display); font-weight: 400; font-size: 22px; border-radius: 10px; }
+.act, .act.primary { border-radius: 10px; }
+.act.primary { text-transform: none; letter-spacing: 0; }
+
+.story { padding-block: 80px 24px; }
+.storygrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.storyphoto { margin: 0; border-radius: 18px; overflow: hidden; }
+.storyphoto img { display: block; width: 100%; height: auto; aspect-ratio: 1023 / 576; object-fit: cover; max-width: 100%; }
+.story p { color: var(--muted); font-size: 17px; line-height: 1.6; max-width: 56ch; margin: 18px 0; }
+.story p.small { font-size: 14px; margin: 12px 0 0; }
+.rclist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; counter-reset: st; }
+.rclist li { counter-increment: st; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.rclist li span::before { content: counter(st); display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 10px; border-radius: 50%; border: 1px solid #4a4955; font-size: 12px; font-weight: 700; color: #c9cad3; }
+.rclist b { font-weight: 700; font-variant-numeric: tabular-nums; color: #ffffff; white-space: nowrap; }
+
+.faq { padding-block: 80px 24px; }
+.faqgrid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
+.faqlist { border-top: 1px solid var(--line); }
+.faqlist details { border-bottom: 1px solid var(--line); }
+.faqlist summary { cursor: pointer; list-style: none; padding: 20px 40px 20px 0; font-size: 18px; font-weight: 600; position: relative; }
+.faqlist summary::-webkit-details-marker { display: none; }
+.faqlist summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 400; color: var(--muted); transition: transform 0.15s; }
+.faqlist details[open] summary::after { transform: translateY(-50%) rotate(45deg); color: #ffed00; }
+.faqlist p { margin: 0 0 20px; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 62ch; }
+.faqlist a { color: #ffffff; }
+.inlinelink { font: inherit; color: #ffffff; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.split { padding-block: 80px 32px; }
+.splitgrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; }
+.joincard, .ownercard { border-radius: 18px; padding: 34px; border: 1px solid var(--line); }
 .joincard { background: #ffed00; color: #0d0c11; border-color: #ffed00; }
 .joincard .eyebrow { color: #0d0c11; }
-.joincard p { color: #2a2933; }
+.joincard p { color: #33323b; }
 .ownercard { background: var(--surface); }
+.split p { color: var(--muted); font-size: 16px; margin: 14px 0 22px; max-width: 52ch; }
+.split .eyebrow { font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.split .joincard .eyebrow { color: #0d0c11; }
+.split .joincard p { color: #33323b; }
 .joinform { display: flex; gap: 8px; flex-wrap: wrap; }
-.joinform input { flex: 1 1 220px; min-width: 0; border: 0; border-radius: 999px; padding: 14px 20px; font-size: 16px; background: #ffffff; color: #0d0c11; }
+.joinform input { flex: 1 1 220px; min-width: 0; border: 0; border-radius: 10px; padding: 14px 16px; font-size: 16px; background: #ffffff; color: #0d0c11; }
+.pillbtn { display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; padding: 13px 22px; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; border: 1.5px solid #ffffff; background: #ffffff; color: #0d0c11; white-space: nowrap; font-family: var(--font-body); }
+.pillbtn.ghost { background: transparent; color: #ffffff; border-color: #4a4955; }
+.pillbtn.ghost:hover { border-color: #ffffff; }
 .joinform .pillbtn { background: #0d0c11; color: #ffffff; border-color: #0d0c11; }
 .formnote { font-size: 14px; font-weight: 600; margin: 10px 0 0 !important; min-height: 1.4em; }
-.helpfab { transition: opacity 0.2s, transform 0.2s; }
+
+.helpfab { position: fixed; z-index: 950; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); border: 0; border-radius: 999px; background: #ffffff; color: #0d0c11; font-weight: 700; padding: 13px 18px; box-shadow: 0 12px 34px rgb(0 0 0 / 0.45); cursor: pointer; transition: opacity 0.2s, transform 0.2s; }
 .helpfab.away { opacity: 0; transform: translateY(12px); pointer-events: none; }
-.helpfab { position: fixed; z-index: 950; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); border: 0; border-radius: 999px; background: #ffffff; color: #0d0c11; font-weight: 800; padding: 14px 20px; box-shadow: 0 12px 34px rgb(0 0 0 / 0.45); cursor: pointer; }
-.helppanel { position: fixed; z-index: 960; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(82px + env(safe-area-inset-bottom, 0px)); width: min(360px, calc(100vw - 32px)); background: #ffffff; color: #0d0c11; border-radius: 18px; padding: 18px; box-shadow: 0 24px 60px rgb(0 0 0 / 0.55); }
+.helppanel { position: fixed; z-index: 960; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: min(360px, calc(100vw - 32px)); background: #ffffff; color: #0d0c11; border-radius: 16px; padding: 18px; box-shadow: 0 24px 60px rgb(0 0 0 / 0.55); }
 .helppanel p { font-size: 14px; color: #4a4a55; margin: 6px 0 12px; }
 .hphead { display: flex; justify-content: space-between; align-items: center; }
-.hphead b { font-family: var(--font-display); font-weight: 400; font-size: 26px; }
+.hphead b { font-size: 18px; }
 .hphead button { border: 0; background: #f1f1f4; border-radius: 50%; width: 32px; height: 32px; font-size: 20px; cursor: pointer; color: #0d0c11; }
 #helpForm { display: grid; gap: 6px; }
-#helpForm label { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6d6e7a; margin-top: 4px; }
+#helpForm label { font-size: 13px; font-weight: 600; color: #55565f; margin-top: 4px; }
 #helpForm input, #helpForm select, #helpForm textarea { border: 1px solid #d9d9e0; border-radius: 10px; padding: 10px 12px; background: #ffffff; color: #0d0c11; font: inherit; }
 #helpForm .pillbtn { margin-top: 8px; background: #0d0c11; color: #ffffff; border-color: #0d0c11; }
 .favbtn[aria-pressed=true] { background: #ffed00; color: #0d0c11; border-color: #ffed00; }
 .ownerbadge { font-size: 11px; font-weight: 700; color: #0d0c11; background: #ffffff; border-radius: 999px; padding: 3px 8px; }
-@media (max-width: 900px) {
-  .conceptgrid, .splitgrid { grid-template-columns: minmax(0, 1fr); }
+
+footer { margin-top: 56px; background: #08070b; color: #d6d7de; border-top: 1px solid var(--line); }
+footer .footgrid { padding-block: 48px 28px; display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+footer .footbrand h3 { font-family: var(--font-display); font-weight: 400; font-size: 34px; letter-spacing: 0.02em; margin: 12px 0 8px; color: #ffffff; }
+footer h4 { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8b8c97; margin: 0 0 12px; }
+footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+footer a, footer .inlinelink { color: #e6e6ec; text-decoration: none; font-size: 15px; }
+footer a:hover, footer .inlinelink:hover { color: #ffed00; }
+footer .footbrand p { font-size: 14px; color: #8b8c97; max-width: 36ch; margin: 0; }
+footer .strip { height: 10px; max-width: 120px; }
+footer .strip i:nth-child(even) { background: #ffffff; }
+.footbottom { border-top: 1px solid var(--line); padding-block: 20px 28px; display: grid; gap: 8px; }
+.footbottom p { margin: 0; font-size: 13px; color: #7b7c88; max-width: none; }
+.footbottom a { font-size: 13px; color: #a3a4ae; text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 960px) {
+  .herogrid, .storygrid, .faqgrid, .splitgrid { grid-template-columns: minmax(0, 1fr); }
+  .herogrid { gap: 32px; }
+  .herophoto { aspect-ratio: 16 / 11; }
+  .waygrid { grid-template-columns: minmax(0, 1fr); }
+  .way { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: none; }
+  .way img { aspect-ratio: auto; height: 100%; }
+  .proofrow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proofrow > div:nth-child(3) { border-left: 0; }
+  .proofrow > div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .navlinks .hidephone { display: none; }
+  footer .footgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  footer .footbrand { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
-  .topnav { top: calc(10px + env(safe-area-inset-top, 0px)); }
+  .announce { font-size: 13px; }
   .navpill { gap: 6px; padding-left: 10px; }
   .navpill .brand .strip { width: 30px; height: 14px; gap: 1px; }
-  .navpill .brand b { font-size: 21px; }
-  .navlinks a { padding: 8px 6px; font-size: 13px; }
-  .navlinks .navcta { padding: 10px 11px; font-size: 11px; }
+  .navpill .brand b { font-size: 22px; }
+  .navlinks a { padding: 8px 6px; font-size: 14px; }
+  .navlinks .navcta { padding: 10px 12px; font-size: 13px; margin-left: 2px; }
   .navlinks #acctLink, .navlinks a[href="#clubs"]:not(.navcta) { display: none; }
   .navlinks .long { display: none; }
-  .hero .searchbig .box { padding-left: 16px; }
-  .hero .searchbig .go { padding: 12px 14px; font-size: 13px; }
-  .herobody { padding-block: calc(110px + env(safe-area-inset-top, 0px)) 48px; }
-  .concept { padding-block: 56px 32px; }
+  .hero { padding-block: 28px 40px; }
+  .hero .lede { font-size: 17px; }
+  .hero .searchbig .go { padding: 12px 16px; }
+  .way { grid-template-columns: minmax(0, 1fr); }
+  .way img { aspect-ratio: 16 / 9; height: auto; }
+  .rclist { grid-template-columns: minmax(0, 1fr); }
   .joincard, .ownercard { padding: 24px; }
-  .helpfab { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); padding: 12px 16px; }
+  .helpfab { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .proofrow b { font-size: 36px; }
 }
 
 /* Footer */
 footer { margin-top: 28px; background: var(--ink); color: var(--ink-fg); border-top: 4px solid var(--turf); }
-footer .wrap { padding-block: 28px; display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: 24px; }
+
 footer h3 { font-size: 18px; margin-bottom: 8px; }
 footer p { margin: 0; font-size: 13px; opacity: 0.75; max-width: 52ch; }
 footer a { color: inherit; }
@@ -400,40 +473,59 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 }
 </style>
 
+<div class="announce gut"><div class="wrap"><span>New: save your race results and favourite clubs.</span> <a href="account/">Create a free account <span aria-hidden="true">→</span></a></div></div>
 <header class="topnav gut">
   <nav class="navpill wrap" aria-label="Main">
     <a class="brand" href="#top" aria-label="HYROX RDU home"><span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b id="brandName">HYROX RDU</b></a>
     <div class="navlinks">
       <a href="#clubs">Clubs</a>
       <a id="raceLink" href="#" target="_blank" rel="noopener">Race<span class="long"> analyser</span></a>
-      <a href="#join" class="hidephone">Join</a>
+      <a href="#faq" class="hidephone">FAQ</a>
       <a id="acctLink" href="account/" hidden>Sign in</a>
       <a class="navcta" href="#clubs" id="navFind">Find a club</a>
     </div>
   </nav>
 </header>
 
-<section class="hero" id="top" aria-label="Introduction">
-  <canvas id="lanes" aria-hidden="true"></canvas>
-  <div class="heroshade" aria-hidden="true"></div>
-  <div class="herobody gut">
-    <div class="kicker">Raleigh · Durham · Chapel Hill · and all of NC</div>
-    <h1>Home of HYROX<br>in the Triangle</h1>
-    <p class="lede">Every official HYROX Training Club near you, with intro deals, prices and hours, plus a race analyser that shows where you gained and lost time.</p>
-    <div class="searchbig">
-      <div class="searchwrap">
-        <label class="box" for="q">
-          <input id="q" type="search" placeholder="Search Raleigh, a ZIP or a club" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
-          <button class="go" type="button" id="goList">Find a club</button>
-        </label>
-        <div id="suggest" class="suggest" role="listbox" aria-label="Suggestions" hidden></div>
+<section class="hero gut" id="top" aria-label="Introduction">
+  <div class="wrap herogrid">
+    <div class="herotext">
+      <p class="crumb"><span class="dot" aria-hidden="true"></span>Raleigh–Durham HYROX training guide</p>
+      <h1>Find your HYROX club in the Triangle.</h1>
+      <p class="lede">Every official HYROX Training Club from Raleigh to Chapel Hill, with intro offers, prices, hours and the quickest way to book a first session.</p>
+      <div class="searchbig">
+        <div class="searchwrap">
+          <label class="box" for="q">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="q" type="search" placeholder="City, ZIP code or club" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+            <button class="go" type="button" id="goList">Search</button>
+          </label>
+          <div id="suggest" class="suggest" role="listbox" aria-label="Suggestions" hidden></div>
+        </div>
+      </div>
+      <div class="cityquick" aria-label="Popular areas">
+        <span>Popular:</span>
+        <button type="button" data-city="Raleigh">Raleigh</button>
+        <button type="button" data-city="Durham">Durham</button>
+        <button type="button" data-city="Cary">Cary</button>
+        <button type="button" data-city="Chapel Hill">Chapel Hill</button>
+        <button type="button" data-city="Wake Forest">Wake Forest</button>
+        <button type="button" id="nearMe">Near me</button>
       </div>
     </div>
-    <div class="herobtns">
-      <button class="pillbtn ghost" type="button" id="nearMe">Clubs near me</button>
-      <a class="pillbtn ghost" id="raceLink2" href="#" target="_blank" rel="noopener">Analyse my race</a>
-    </div>
-    <div class="indep">Independent community guide · not affiliated with or endorsed by HYROX</div>
+    <figure class="herophoto">
+      <img src="img/hero-wallballs.jpg" width="562" height="520" alt="Athletes doing wall balls at a HYROX competition">
+      <figcaption class="photocard"><b>Station 8 · Wall balls</b><span>100 reps to the finish line</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="proof gut" aria-label="At a glance">
+  <div class="wrap proofrow">
+    <div><b id="sTri">–</b><span>clubs in the Triangle</span></div>
+    <div><b id="sClubs">–</b><span>across North Carolina</span></div>
+    <div><b id="sDeals">–</b><span>with intro offers right now</span></div>
+    <div><b>Weekly</b><span>prices and deals re-checked</span></div>
   </div>
 </section>
 
@@ -441,32 +533,22 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   <div class="track"><span>SkiErg</span><span>Sled Push</span><span>Sled Pull</span><span>Burpee Broad Jumps</span><span>Rowing</span><span>Farmers Carry</span><span>Sandbag Lunges</span><span>Wall Balls</span><span aria-hidden="true">SkiErg</span><span aria-hidden="true">Sled Push</span><span aria-hidden="true">Sled Pull</span><span aria-hidden="true">Burpee Broad Jumps</span><span aria-hidden="true">Rowing</span><span aria-hidden="true">Farmers Carry</span><span aria-hidden="true">Sandbag Lunges</span><span aria-hidden="true">Wall Balls</span></div>
 </div>
 
-<section class="concept gut" aria-labelledby="conceptTitle">
-  <div class="wrap conceptgrid">
-    <div>
-      <div class="eyebrow">Our concept</div>
-      <h2 id="conceptTitle">Built for Triangle athletes</h2>
-      <p>HYROX is 8 × 1 km of running, each followed by a functional station. Training for it means finding a club with sleds, ergs and coaches who know the format. We put every official HYROX Training Club in one place and checked each club's own website for intro offers and prices.</p>
-      <div class="stats" aria-label="At a glance">
-        <div class="stat"><div class="v" id="sTri">–</div><div class="k">clubs in the Triangle</div></div>
-        <div class="stat"><div class="v" id="sClubs">–</div><div class="k">across North Carolina</div></div>
-        <div class="stat"><div class="v" id="sDeals">–</div><div class="k">with intro deals</div></div>
-      </div>
-    </div>
-    <div class="racecard" aria-label="The race format">
-      <div class="rchead"><span>The race</span><span>16 segments</span></div>
-      <ol class="rclist">
-        <li><b>1 km</b> run <em>×8</em></li>
-        <li><span>SkiErg</span><b>1,000 m</b></li>
-        <li><span>Sled Push</span><b>50 m</b></li>
-        <li><span>Sled Pull</span><b>50 m</b></li>
-        <li><span>Burpee Broad Jumps</span><b>80 m</b></li>
-        <li><span>Rowing</span><b>1,000 m</b></li>
-        <li><span>Farmers Carry</span><b>200 m</b></li>
-        <li><span>Sandbag Lunges</span><b>100 m</b></li>
-        <li><span>Wall Balls</span><b>100 reps</b></li>
-      </ol>
-      <span class="strip rcstrip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+<section class="ways gut" aria-labelledby="waysTitle">
+  <div class="wrap">
+    <div class="sechead"><h2 id="waysTitle">Start here</h2><p>Three ways to use HYROX RDU, whether you're booking a first class or chasing a PR.</p></div>
+    <div class="waygrid">
+      <a class="way" href="#clubs">
+        <img src="img/rowing-room.jpg" width="1024" height="768" alt="An athlete on a rowing machine in a dim training room" loading="lazy">
+        <span class="wayt"><b>Find a club</b><span>Map every HYROX Training Club near you, with hours, intro offers and prices.</span><em>Open the club finder →</em></span>
+      </a>
+      <a class="way" id="wayRace" href="#" target="_blank" rel="noopener">
+        <img src="img/ergs.jpg" width="1024" height="683" alt="A row of rowing machines in black and white" loading="lazy">
+        <span class="wayt"><b>Analyse your race</b><span>See where you gained and lost time against everyone in your category.</span><em>Open the race analyser →</em></span>
+      </a>
+      <a class="way" href="account/">
+        <img src="img/rowers.jpg" width="1023" height="768" alt="Two athletes training side by side on rowing machines" loading="lazy">
+        <span class="wayt"><b>Track your progress</b><span>Save race results and favourite clubs to a free account.</span><em>Create an account →</em></span>
+      </a>
     </div>
   </div>
 </section>
@@ -532,6 +614,40 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 </section>
 <div id="toast" class="toast" role="status" hidden></div>
 
+<section class="story gut" aria-labelledby="storyTitle">
+  <div class="wrap storygrid">
+    <figure class="storyphoto"><img src="img/skierg.jpg" width="1023" height="576" alt="An athlete pulling on a SkiErg" loading="lazy"></figure>
+    <div>
+      <h2 id="storyTitle">New to HYROX? Here's race day.</h2>
+      <p>You run 1 km, complete a station, and repeat eight times. Most first-timers finish in 75 to 105 minutes. The running is steady; the stations are where races are won and lost, which is why training at a club with sleds and ergs matters.</p>
+      <ol class="rclist">
+        <li><span>SkiErg</span><b>1,000 m</b></li>
+        <li><span>Sled Push</span><b>50 m</b></li>
+        <li><span>Sled Pull</span><b>50 m</b></li>
+        <li><span>Burpee Broad Jumps</span><b>80 m</b></li>
+        <li><span>Rowing</span><b>1,000 m</b></li>
+        <li><span>Farmers Carry</span><b>200 m</b></li>
+        <li><span>Sandbag Lunges</span><b>100 m</b></li>
+        <li><span>Wall Balls</span><b>100 reps</b></li>
+      </ol>
+      <p class="small">With a 1 km run before each station: 8 km of running in total.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq gut" id="faq" aria-labelledby="faqTitle">
+  <div class="wrap faqgrid">
+    <div class="sechead"><h2 id="faqTitle">Questions</h2><p>Still deciding? Use the <button type="button" class="inlinelink" id="faqAsk">Ask us</button> form and we'll reply by email.</p></div>
+    <div class="faqlist">
+      <details><summary>What is a HYROX Training Club?</summary><p>A gym that HYROX has approved to run HYROX-style training, with the equipment the race uses: sleds, SkiErgs, rowers and wall balls. Every club on this site appears in HYROX's own training club finder.</p></details>
+      <details><summary>Is HYROX RDU run by HYROX?</summary><p>No. HYROX RDU is an independent community guide for athletes in the Raleigh–Durham area. It isn't affiliated with, endorsed by or sponsored by HYROX.</p></details>
+      <details><summary>Where do the prices and intro offers come from?</summary><p>From each club's own website, re-checked every week, or from the club itself once it has claimed its listing. Prices change, so always confirm with the club before you sign up.</p></details>
+      <details><summary>How do I pick a club?</summary><p>Start with location: you'll train two to four times a week, so a short drive matters most. Then check for an intro offer, class times that fit your schedule, and whether the club runs dedicated HYROX classes or only open gym time.</p></details>
+      <details><summary>I'm a gym owner. How do I update my listing?</summary><p>Claim your club in the <a href="owners/">owner portal</a>. Once we verify you, you can publish your own prices, intro offer, hours and booking link.</p></details>
+    </div>
+  </div>
+</section>
+
 <section class="split gut" id="join" aria-label="Join and owners">
   <div class="wrap splitgrid">
     <div class="joincard">
@@ -569,20 +685,19 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 </div>
 
 <footer class="gut" id="about">
-  <div class="wrap">
-    <div>
+  <div class="wrap footgrid">
+    <div class="footbrand">
       <span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       <h3 id="footBrand">HYROX RDU</h3>
-      <p>An independent community guide to training for HYROX in Raleigh, Durham, Chapel Hill and across North Carolina. Every club listed is an official HYROX Training Club in HYROX's own finder. HYROX RDU is not affiliated with, endorsed by or sponsored by HYROX.</p>
+      <p>The independent guide to HYROX training in Raleigh, Durham, Chapel Hill and across North Carolina.</p>
     </div>
-    <div>
-      <h3>Where the data comes from</h3>
-      <p>Clubs, hours and official links: the <a href="https://hyrox-training-finder.hyrox.com/">HYROX Training Club finder</a>. Prices and deals: each club's own website, checked <span id="asof"></span>, or the club itself where it has claimed its listing. Always confirm with the club before you sign up.</p>
-    </div>
-    <div>
-      <h3>Explore</h3>
-      <p><a href="#clubs">Club finder</a> · <a id="raceLink3" href="#">Race analyser</a> · <a href="account/">My account</a> · <a href="owners/">Gym owners</a></p>
-    </div>
+    <div><h4>Explore</h4><ul><li><a href="#clubs">Club finder</a></li><li><a id="raceLink3" href="#">Race analyser</a></li><li><a href="#faq">FAQ</a></li><li><a href="account/">My account</a></li></ul></div>
+    <div><h4>For gyms</h4><ul><li><a href="owners/">Claim your club</a></li><li><a href="owners/">Update prices and offers</a></li><li><a href="https://hyrox-training-finder.hyrox.com/">HYROX finder profile</a></li></ul></div>
+    <div><h4>About</h4><ul><li><a href="privacy/">Privacy</a></li><li><button type="button" class="inlinelink" id="footAsk">Contact us</button></li></ul></div>
+  </div>
+  <div class="wrap footbottom">
+    <p>© 2026 HYROX RDU. Independent community guide; not affiliated with, endorsed by or sponsored by HYROX. Club details from the HYROX Training Club finder and each club's website, checked <span id="asof"></span>.</p>
+    <p class="credits">Photos: <a href="https://www.flickr.com/photos/63526116@N03/55042088722">wall balls</a> and <a href="https://www.flickr.com/photos/63526116@N03/55043243589">SkiErg</a> by Sgt. Justin Rachal, 3d U.S. Infantry Regiment (public domain; no endorsement implied). <a href="https://www.flickr.com/photos/31392863@N04/7158757302">Rowing room</a> and <a href="https://www.flickr.com/photos/31392863@N04/6370292937">rowers</a> by ednl, <a href="https://www.flickr.com/photos/79066400@N06/12136750386">ergometers</a> by Eigenberg Fotografie, all <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Images cropped and color-graded. Map data © OpenStreetMap contributors; counties: US Census Bureau.</p>
   </div>
 </footer>
 
@@ -600,40 +715,11 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 
   document.title = SITE.brand;
   $("brandName").textContent = SITE.brand; $("footBrand").textContent = SITE.brand;
-  ["raceLink", "raceLink2", "raceLink3"].forEach(id => { const el = $(id); if (!el) return; if (SITE.raceUrl) el.href = SITE.raceUrl; else el.hidden = true; });
-  if (!/^https?:/.test(SITE.raceUrl || "")) ["raceLink", "raceLink2"].forEach(id => { const el = $(id); if (el) el.removeAttribute("target"); });
+  ["raceLink", "raceLink3"].forEach(id => { const el = $(id); if (!el) return; if (SITE.raceUrl) el.href = SITE.raceUrl; else el.hidden = true; });
+  if (!/^https?:/.test(SITE.raceUrl || "")) ["raceLink"].forEach(id => { const el = $(id); if (el) el.removeAttribute("target"); });
   if (window.RDU) RDU.mountAccountLink($("acctLink"), "");
 
-  // ---------- hero: animated training-floor lanes (drawn, no footage)
-  (function lanes() {
-    const c = $("lanes"), x = c.getContext("2d");
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, t = 0;
-    const size = () => { const r = devicePixelRatio || 1; w = c.clientWidth; h = c.clientHeight; c.width = w * r; c.height = h * r; x.setTransform(r, 0, 0, r, 0, 0); };
-    function frame() {
-      x.fillStyle = "#08070b"; x.fillRect(0, 0, w, h);
-      const vx = w / 2, vy = h * 0.36, n = 16;
-      const floor = x.createLinearGradient(0, vy, 0, h); floor.addColorStop(0, "#0d0c11"); floor.addColorStop(1, "#2a2931");
-      x.fillStyle = floor; x.fillRect(0, vy, w, h - vy);
-      for (let i = 0; i <= n; i++) {
-        const bx = (i / n) * w * 3 - w, mid = i === n / 2;
-        x.strokeStyle = mid ? "rgba(255,237,0,0.6)" : "rgba(255,255,255,0.11)"; x.lineWidth = mid ? 3 : 1.2;
-        x.beginPath(); x.moveTo(vx, vy); x.lineTo(bx, h); x.stroke();
-      }
-      for (let k = 0; k < 12; k++) {
-        const p = ((k / 12) + t) % 1, y = vy + (h - vy) * p * p;
-        x.strokeStyle = `rgba(255,255,255,${0.03 + p * 0.1})`; x.lineWidth = 1 + p * 2;
-        x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke();
-      }
-      for (let i = 0; i < 9; i++) {
-        const lx = (i / 8) * w * 1.6 - w * 0.3;
-        x.strokeStyle = "rgba(255,255,255,0.2)"; x.lineWidth = 3;
-        x.beginPath(); x.moveTo(vx + (lx - vx) * 0.1, vy * 0.6); x.lineTo(lx, -10); x.stroke();
-      }
-      if (!still) { t = (t + 0.0016) % 1; requestAnimationFrame(frame); }
-    }
-    size(); addEventListener("resize", () => { size(); if (still) frame(); }); frame();
-  })();
+  const wr = $("wayRace"); if (wr) { if (SITE.raceUrl) wr.href = SITE.raceUrl; if (!/^https?:/.test(SITE.raceUrl || "")) wr.removeAttribute("target"); }
 
   // ---------- join list + help panel (Supabase leads)
   async function sendLead(fields, note) {
@@ -653,6 +739,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   // Keep the help button out of the hero; it appears once you're browsing.
   new IntersectionObserver(([e]) => { $("helpFab").classList.toggle("away", e.isIntersecting && $("helpPanel").hidden); }, { threshold: 0.35 }).observe(document.querySelector(".hero"));
   $("helpClose").onclick = () => { openHelp(false); $("helpFab").focus(); };
+  ["faqAsk", "footAsk"].forEach(id => { const el = $(id); if (el) el.onclick = () => { $("helpFab").classList.remove("away"); openHelp(true); }; });
   $("helpForm").onsubmit = async e => {
     e.preventDefault(); const em = $("helpEmail");
     if (!em.checkValidity() || !em.value) { $("helpNote").textContent = "Enter a valid email address."; em.focus(); return; }
@@ -1018,6 +1105,12 @@ footer .strip i:nth-child(even) { background: #ffffff; }
     if (s.kind === "City") { if (isPhone()) setView("list"); $("radius").value = 15; $("rv").textContent = "15 mi"; placeFence(L.latLng(s.lat, s.lng)); state.sort = "near"; $("sort").value = "near"; renderList(); }
     $("clubs").scrollIntoView({ behavior: "smooth" });
   }
+  document.querySelector(".cityquick").addEventListener("click", e => {
+    const btn = e.target.closest("[data-city]"); if (!btn) return;
+    const c = btn.dataset.city.toLowerCase(), gs = gyms.filter(g => g.city.toLowerCase() === c);
+    if (!gs.length) { $("q").value = btn.dataset.city; state.q = btn.dataset.city; update(); $("clubs").scrollIntoView({ behavior: "smooth" }); return; }
+    pickSuggest({ kind: "City", name: btn.dataset.city, lat: gs.reduce((s, g) => s + g.lat, 0) / gs.length, lng: gs.reduce((s, g) => s + g.lng, 0) / gs.length });
+  });
   $("q").oninput = () => { state.q = $("q").value.trim(); showSuggest(); update(); };
   $("q").onkeydown = e => {
     const opts = $("suggest").querySelectorAll(".sopt");

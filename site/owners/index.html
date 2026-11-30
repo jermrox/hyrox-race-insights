@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
-<script>window.SITE = {"brand": "HYROX RDU", "tagline": "Find your HYROX club in the Triangle", "domain": "hyroxrdu.com", "supabaseUrl": "", "supabaseAnonKey": "", "tiles": true, "raceUrl": "race/"};</script>
+<script>window.SITE = {"brand": "HYROX RDU", "tagline": "Find your HYROX club in the Triangle", "domain": "hyroxrdu.com", "supabaseUrl": "", "supabaseAnonKey": "", "tiles": true, "raceUrl": "race/", "pageSuffix": ""};</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="../assets/rdu.js"></script>
 
@@ -133,7 +133,7 @@
   $("eHours").innerHTML = DAYS.map(d => `<span class="note" style="text-transform:capitalize">${d}</span><input id="h_${d}" placeholder="05:00-21:00" maxlength="40" aria-label="${d} hours">`).join("");
   function openEditor(gymId) {
     const g = gyms.find(x => x.id === gymId); if (!g) return;
-    editing = g; $("editor").hidden = false; $("eTitle").textContent = `Edit ${g.name}`; $("viewLive").href = "../#" + slug(g.name);
+    editing = g; $("editor").hidden = false; $("eTitle").textContent = `Edit ${g.name}`; $("viewLive").href = "../clubs/" + slug(g.name) + "/";
     $("eDesc").value = g.description || ""; $("ePhone").value = g.phone || ""; $("eInsta").value = g.instagram ? "@" + g.instagram : "";
     $("eWeb").value = g.website || ""; $("eBook").value = g.bookingUrl || "";
     $("eDeals").value = (g.deals || []).map(d => d.text).join("\n"); $("ePrices").value = (g.prices || []).map(p => p.text).join("\n");

@@ -79,7 +79,7 @@
     $("races").innerHTML = races.length ? races.map(r => `<li><span><span class="t">${esc(r.athlete_name)}</span><br><span class="s">${esc(r.race_label || r.race_id)} · ${esc(r.category || "")}</span></span><span class="row"><b class="num" style="font-family:var(--font-display);font-size:26px;font-weight:400">${fmt(r.total_seconds)}</b><button class="pillbtn small ghost" data-del="${r.id}" type="button" aria-label="Remove ${esc(r.athlete_name)} ${esc(r.race_label || "")}">Remove</button></span></li>`).join("")
       : `<li class="empty">No saved races yet. Open the race analyser, find your result and tap “Save to my account”.</li>`;
     const byId = Object.fromEntries(all.map(g => [g.id, g]));
-    $("favs").innerHTML = favs.length ? favs.map(id => byId[id]).filter(Boolean).map(g => `<li><span><a class="t" href="../#${slug(g.name)}">${esc(g.name)}</a><br><span class="s">${esc(g.city)} · ${esc(g.county)} County</span></span><span class="s">${g.deals.length ? "Intro deal" : ""}</span></li>`).join("")
+    $("favs").innerHTML = favs.length ? favs.map(id => byId[id]).filter(Boolean).map(g => `<li><span><a class="t" href="../clubs/${slug(g.name)}/">${esc(g.name)}</a><br><span class="s">${esc(g.city)} · ${esc(g.county)} County</span></span><span class="s">${g.deals.length ? "Intro deal" : ""}</span></li>`).join("")
       : `<li class="empty">No saved clubs yet. Open any club and tap “Save club”.</li>`;
   }
   $("races").onclick = async e => { const b = e.target.closest("[data-del]"); if (!b) return; await RDU.deleteRace(b.dataset.del); toast("Removed"); RDU.user().then(render); };

@@ -19,6 +19,7 @@ SITE = {
     "supabaseAnonKey": os.environ.get("SUPABASE_ANON_KEY", ""),
     "tiles": True,          # real street map tiles (Esri gray canvas, OpenStreetMap data) on the public site
     "raceUrl": "race/",
+    "pageSuffix": "",       # club page links end in a folder on the public site
 }
 
 HEAD = """<!doctype html>
@@ -69,6 +70,10 @@ if SITE.get("domain"):
 for name in ("account", "owners", "privacy"):
     sub = read(f"{name}.tpl.html").replace("<!--SITE_CONFIG-->", CONFIG_TAG)
     write(os.path.join(SITE_DIR, name, "index.html"), HEAD + sub + FOOT)
+
+# One page per club
+import build_clubs
+print("club pages:", build_clubs.build(SITE_DIR, HEAD))
 
 # Club finder (home page)
 page = read("gyms_page.tpl.html")

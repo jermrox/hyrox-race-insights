@@ -80,6 +80,8 @@
 .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .ccard { display: grid; gap: 8px; align-content: start; padding: 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
 .ccard:hover { border-color: var(--accent); transform: translateY(-3px); }
+.ccard { position: relative; } .ccard .cover { position: absolute; inset: 0; z-index: 1; border-radius: 18px; } .ccard .cmpbtn, .ccard a.pillbtn { position: relative; z-index: 2; }
+.ccard .cmpbtn { color: var(--fg); border-color: var(--line); }
 .ccard h3 { font-size: 28px; } .ccard .a { color: var(--muted); font-size: 14px; }
 .ccard .d { color: var(--accent); font-weight: 700; font-size: 14px; }
 .ccard .more { font-weight: 800; font-size: 14px; margin-top: 4px; }
@@ -91,7 +93,7 @@
 .dirlist a { display: grid; gap: 2px; padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; }
 .dirlist a:hover { border-color: var(--accent); } .dirlist b { font-weight: 700; } .dirlist span { color: var(--muted); font-size: 13px; } .dirlist .d { color: var(--accent); }
 .clubhero > .acts, .clubhero > .lede + .btnrow { max-width: none; }
-@media (max-width: 760px) { .navpill { flex-wrap: wrap; row-gap: 4px; } .navpill .navlinks { margin-left: auto; } .navlinks a { padding: 8px 6px; font-size: 13px; } .navlinks a:first-child { display: none; } .clubhero h1 { font-size: clamp(40px, 12vw, 64px); } .where { font-size: 15px; } .lede { font-size: 16px; } .sitesearch { order: 3; flex-basis: 100%; max-width: none; margin: 4px 0 2px; } .hxband { grid-template-columns: minmax(0, 1fr); } .ask .row2 { grid-template-columns: minmax(0, 1fr); } .cgrid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .navpill { flex-wrap: wrap; row-gap: 4px; } .navpill .navlinks { margin-left: auto; } .navlinks a { padding: 8px 6px; font-size: 13px; } .navlinks a:nth-child(2), .navlinks a:last-child { display: none; } .clubhero h1 { font-size: clamp(40px, 12vw, 64px); } .where { font-size: 15px; } .lede { font-size: 16px; } .sitesearch { order: 3; flex-basis: 100%; max-width: none; margin: 4px 0 2px; } .hxband { grid-template-columns: minmax(0, 1fr); } .ask .row2 { grid-template-columns: minmax(0, 1fr); } .cgrid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .clubhero { padding: 22px; } .clubhero::after { width: 70px; height: 70px; right: -30px; top: -30px; } .acts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .act { padding: 14px; font-size: 14px; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "HYROX gyms in Holly Springs, NC", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://hyroxrdu.com/clubs/d1-training-holly-springs/", "name": "D1 Training Holly Springs"}, {"@type": "ListItem", "position": 2, "url": "https://hyroxrdu.com/clubs/orangetheory-holly-springs/", "name": "Orangetheory Holly Springs"}]}</script>
@@ -99,7 +101,7 @@
 <header class="topnav gut"><nav class="navpill wrap" aria-label="Main">
   <a class="brand" href="../../"><img src="../../brand/hyroxrdu-wordmark-on-light-800.png" alt="HYROX RDU home" width="800" height="95" style="height:28px;width:auto;display:block"></a>
   <form class="sitesearch" role="search" data-base="../../" data-suffix=""><input type="search" placeholder="Search clubs or cities" aria-label="Search clubs or cities" autocomplete="off" aria-expanded="false"><div class="sresults" role="listbox" hidden></div></form>
-  <div class="navlinks"><a href="../../#clubs">Map</a><a href="../../clubs/">All clubs</a><a href="../../blog/">Blog</a><a href="../../account/">Account</a></div>
+  <div class="navlinks"><a href="../../start/">New to HYROX</a><a href="../../#clubs">Map</a><a href="../../clubs/">All clubs</a><a href="../../blog/">Blog</a><a href="../../account/">Account</a></div>
 </nav></header>
 
 <main class="gut"><div class="wrap" style="display:grid;gap:26px">
@@ -110,13 +112,15 @@
     <p class="lede">2 official HYROX Training Clubs in Holly Springs, 2 with an intro deal and 1 with a dedicated HYROX class page. Compare offers, prices and hours, then go straight to the club to book.</p>
     <div class="btnrow"><a class="pillbtn accent" href="../../#city-holly-springs">See them on the map</a><a class="pillbtn ghost" href="../../clubs/">Every NC club</a></div>
   </section>
-  <div class="cgrid"><a class="ccard" href="../../clubs/d1-training-holly-springs/"><h3>D1 Training Holly Springs</h3><span class="a">250 Premier Drive, Holly Springs</span><span class="d">Start a trial</span><span class="tags"><span class="tag">Independent</span></span><span class="more">View club →</span></a><a class="ccard" href="../../clubs/orangetheory-holly-springs/"><h3>Orangetheory Holly Springs</h3><span class="a">141 Grand Hill Pl, Holly Springs</span><span class="d">Happening right now: Up to 20% off class packs.++</span><span class="tags"><span class="tag">HYROX classes</span><span class="tag">Free trial</span><span class="tag">Prices online</span><span class="tag">Orangetheory studio</span></span><span class="more">View club →</span></a></div>
+  <div class="cgrid"><div class="ccard"><a class="cover" href="../../clubs/d1-training-holly-springs/" aria-label="D1 Training Holly Springs"></a><h3>D1 Training Holly Springs</h3><span class="a">250 Premier Drive, Holly Springs</span><span class="d">Start a trial</span><span class="tags"><span class="tag">Independent</span></span><span class="row" style="justify-content:space-between"><span class="more">View club →</span><button class="pillbtn ghost small cmpbtn" type="button" data-compare="HGY_whsSwQmAshGiNz8RYKAwO8s9A" data-name="D1 Training Holly Springs">+ Compare</button></span></div><div class="ccard"><a class="cover" href="../../clubs/orangetheory-holly-springs/" aria-label="Orangetheory Holly Springs"></a><h3>Orangetheory Holly Springs</h3><span class="a">141 Grand Hill Pl, Holly Springs</span><span class="d">Happening right now: Up to 20% off class packs.++</span><span class="tags"><span class="tag">HYROX classes</span><span class="tag">Free trial</span><span class="tag">Prices online</span><span class="tag">Orangetheory studio</span></span><span class="row" style="justify-content:space-between"><span class="more">View club →</span><button class="pillbtn ghost small cmpbtn" type="button" data-compare="HGY_fvI6awXVBlrHRhhtvO7M9eOrD" data-name="Orangetheory Holly Springs">+ Compare</button></span></div></div>
   <section style="display:grid;gap:12px"><h2>Nearby cities</h2><div class="chips"><a class="chip" href="../../cities/fuquay-varina/">Fuquay-Varina<span>1</span></a><a class="chip" href="../../cities/apex/">Apex<span>4</span></a><a class="chip" href="../../cities/cary/">Cary<span>2</span></a><a class="chip" href="../../cities/raleigh/">Raleigh<span>11</span></a><a class="chip" href="../../cities/chapel-hill/">Chapel Hill<span>5</span></a><a class="chip" href="../../cities/durham/">Durham<span>4</span></a><a class="chip" href="../../cities/wake-forest/">Wake Forest<span>5</span></a><a class="chip" href="../../cities/youngsville/">Youngsville<span>1</span></a><a class="chip" href="../../cities/fayetteville/">Fayetteville<span>3</span></a><a class="chip" href="../../cities/greensboro/">Greensboro<span>3</span></a></div></section>
 </div></main>
 
 <footer class="gut"><div class="wrap">HYROX RDU is an independent community guide and is not affiliated with HYROX. Club details come from the official HYROX finder and each club's own website.</div></footer>
 <div class="toast" id="toast" role="status" hidden></div>
+<script>window.RDU_ROOT = "../../"; window.RDU_SUFFIX = "";</script>
 <script src="../../assets/search.js"></script>
+<script src="../../assets/compare.js"></script>
 
 </body>
 </html>

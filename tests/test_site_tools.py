@@ -58,3 +58,20 @@ def test_built_pages_exist_for_every_club_and_city():
         assert os.path.exists(os.path.join(site, "cities", build_clubs.slug(c), "index.html"))
     sm = open(os.path.join(site, "sitemap.xml")).read()
     assert sm.count("<loc>") >= len(gyms) + 3 and "/blog/" in sm
+
+
+def test_landing_pages_built_and_in_sitemap():
+    site = os.path.join(os.path.dirname(__file__), "..", "site")
+    for k in ("start", "free-trials", "calculator", "for-gyms", "compare"):
+        assert os.path.exists(os.path.join(site, k, "index.html")), k
+    sm = open(os.path.join(site, "sitemap.xml")).read()
+    assert "/start/" in sm and "/calculator/" in sm and "/free-trials/" in sm
+
+
+def test_race_benchmarks_are_sane():
+    b = json.load(open(os.path.join(os.path.dirname(__file__), "..", "content", "race_benchmarks.json")))
+    for cat in ("male|open", "female|open"):
+        assert b[cat]["n"] > 1000 and len(b[cat]["pct"]) == 51
+        assert b[cat]["pct"] == sorted(b[cat]["pct"])
+        assert b[cat]["fast"]["total"] < b[cat]["mid"]["total"] < b[cat]["steady"]["total"]
+        assert len(b[cat]["mid"]["stations"]) == 8

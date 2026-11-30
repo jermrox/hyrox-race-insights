@@ -119,6 +119,8 @@ CSS = """
 .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .ccard { display: grid; gap: 8px; align-content: start; padding: 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
 .ccard:hover { border-color: var(--accent); transform: translateY(-3px); }
+.ccard { position: relative; } .ccard .cover { position: absolute; inset: 0; z-index: 1; border-radius: 18px; } .ccard .cmpbtn, .ccard a.pillbtn { position: relative; z-index: 2; }
+.ccard .cmpbtn { color: var(--fg); border-color: var(--line); }
 .ccard h3 { font-size: 28px; } .ccard .a { color: var(--muted); font-size: 14px; }
 .ccard .d { color: var(--accent); font-weight: 700; font-size: 14px; }
 .ccard .more { font-weight: 800; font-size: 14px; margin-top: 4px; }
@@ -130,7 +132,7 @@ CSS = """
 .dirlist a { display: grid; gap: 2px; padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; }
 .dirlist a:hover { border-color: var(--accent); } .dirlist b { font-weight: 700; } .dirlist span { color: var(--muted); font-size: 13px; } .dirlist .d { color: var(--accent); }
 .clubhero > .acts, .clubhero > .lede + .btnrow { max-width: none; }
-@media (max-width: 760px) { .navpill { flex-wrap: wrap; row-gap: 4px; } .navpill .navlinks { margin-left: auto; } .navlinks a { padding: 8px 6px; font-size: 13px; } .navlinks a:first-child { display: none; } .clubhero h1 { font-size: clamp(40px, 12vw, 64px); } .where { font-size: 15px; } .lede { font-size: 16px; } .sitesearch { order: 3; flex-basis: 100%; max-width: none; margin: 4px 0 2px; } .hxband { grid-template-columns: minmax(0, 1fr); } .ask .row2 { grid-template-columns: minmax(0, 1fr); } .cgrid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .navpill { flex-wrap: wrap; row-gap: 4px; } .navpill .navlinks { margin-left: auto; } .navlinks a { padding: 8px 6px; font-size: 13px; } .navlinks a:nth-child(2), .navlinks a:last-child { display: none; } .clubhero h1 { font-size: clamp(40px, 12vw, 64px); } .where { font-size: 15px; } .lede { font-size: 16px; } .sitesearch { order: 3; flex-basis: 100%; max-width: none; margin: 4px 0 2px; } .hxband { grid-template-columns: minmax(0, 1fr); } .ask .row2 { grid-template-columns: minmax(0, 1fr); } .cgrid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .clubhero { padding: 22px; } .clubhero::after { width: 70px; height: 70px; right: -30px; top: -30px; } .acts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .act { padding: 14px; font-size: 14px; } }
 """
 
@@ -171,7 +173,7 @@ def nav(root, suffix, current=""):
     return f"""<header class="topnav gut"><nav class="navpill wrap" aria-label="Main">
   <a class="brand" href="{root}"><img src="{root}brand/hyroxrdu-wordmark-on-light-800.png" alt="HYROX RDU home" width="800" height="95" style="height:28px;width:auto;display:block"></a>
   <form class="sitesearch" role="search" data-base="{root}" data-suffix="{suffix}"><input type="search" placeholder="Search clubs or cities" aria-label="Search clubs or cities" autocomplete="off" aria-expanded="false"><div class="sresults" role="listbox" hidden></div></form>
-  <div class="navlinks"><a href="{root}#clubs">Map</a><a href="{root}clubs/{suffix}"{cur("dir")}>All clubs</a><a href="{root}blog/{suffix}"{cur("blog")}>Blog</a><a href="{root}account/{suffix}">Account</a></div>
+  <div class="navlinks"><a href="{root}start/{suffix}"{cur("start")}>New to HYROX</a><a href="{root}#clubs">Map</a><a href="{root}clubs/{suffix}"{cur("dir")}>All clubs</a><a href="{root}blog/{suffix}"{cur("blog")}>Blog</a><a href="{root}account/{suffix}">Account</a></div>
 </nav></header>"""
 
 
@@ -209,6 +211,7 @@ def club_page(g, gyms, asof, root, suffix, config):
     if g.get("finderUrl"):
         acts.append(act(g["finderUrl"], "hx", "HYROX listing", "Official finder"))
     acts.append(f'<button class="act" type="button" id="save" aria-pressed="false" data-account="{root}account/{suffix}">{ICON["save"]}<span><span id="saveT">Save club</span><small>To your account</small></span></button>')
+    acts.append(f'<button class="act cmpbtn" type="button" data-compare="{e(g["id"])}" data-name="{e(g["name"])}">+ Compare</button>')
     acts.append(f'<button class="act" type="button" id="share">{ICON["share"]}<span>Share<small>Copy the link</small></span></button>')
 
     hx = (f'<a class="hxband" href="{e(L["hyrox"])}" target="_blank" rel="noopener"><b>HYROX at {e(g["name"])}</b>'
@@ -310,7 +313,9 @@ def club_page(g, gyms, asof, root, suffix, config):
 </div></main>
 
 {FOOTER}
+<script>window.RDU_ROOT = {json.dumps(root)}; window.RDU_SUFFIX = {json.dumps(suffix)};</script>
 <script src="{root}assets/search.js"></script>
+<script src="{root}assets/compare.js"></script>
 <script src="{root}assets/club.js"></script>
 """
 
@@ -318,9 +323,10 @@ def club_page(g, gyms, asof, root, suffix, config):
 def club_card(x, root, suffix):
     L = x.get("links") or {}
     tags = (["HYROX classes"] if L.get("hyrox") else []) + (["Free trial"] if L.get("trial") else []) + (["Prices online"] if x["prices"] else []) + [type_label(x["type"])]
-    return (f'<a class="ccard" href="{root}clubs/{slug(x["name"])}/{suffix}"><h3>{e(x["name"])}</h3><span class="a">{e(x["street"])}, {e(x["city"])}</span>'
+    return (f'<div class="ccard"><a class="cover" href="{root}clubs/{slug(x["name"])}/{suffix}" aria-label="{e(x["name"])}"></a><h3>{e(x["name"])}</h3><span class="a">{e(x["street"])}, {e(x["city"])}</span>'
             + (f'<span class="d">{e(x["deals"][0]["text"][:110])}</span>' if x["deals"] else "")
-            + '<span class="tags">' + "".join(f'<span class="tag">{e(t)}</span>' for t in tags) + '</span><span class="more">View club →</span></a>')
+            + '<span class="tags">' + "".join(f'<span class="tag">{e(t)}</span>' for t in tags) + '</span>'
+            + f'<span class="row" style="justify-content:space-between"><span class="more">View club →</span><button class="pillbtn ghost small cmpbtn" type="button" data-compare="{e(x["id"])}" data-name="{e(x["name"])}">+ Compare</button></span></div>')
 
 
 def city_page(city, gyms, root, suffix, config):
@@ -360,7 +366,9 @@ def city_page(city, gyms, root, suffix, config):
 </div></main>
 
 {FOOTER}
+<script>window.RDU_ROOT = {json.dumps(root)}; window.RDU_SUFFIX = {json.dumps(suffix)};</script>
 <script src="{root}assets/search.js"></script>
+<script src="{root}assets/compare.js"></script>
 """
 
 
@@ -578,7 +586,9 @@ def blog_index(posts, news, gyms, root, suffix):
 </div></main>
 
 {FOOTER}
+<script>window.RDU_ROOT = {json.dumps(root)}; window.RDU_SUFFIX = {json.dumps(suffix)};</script>
 <script src="{root}assets/search.js"></script>
+<script src="{root}assets/compare.js"></script>
 """
 
 
@@ -607,7 +617,9 @@ def blog_post(p, news, gyms, root, suffix):
 </div></main>
 
 {FOOTER}
+<script>window.RDU_ROOT = {json.dumps(root)}; window.RDU_SUFFIX = {json.dumps(suffix)};</script>
 <script src="{root}assets/search.js"></script>
+<script src="{root}assets/compare.js"></script>
 """
 
 

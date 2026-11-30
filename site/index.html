@@ -395,6 +395,21 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 
 .faq { padding-block: 80px 24px; }
 .cities { padding-block: 72px 8px; }
+.hub { padding-block: 80px 0; }
+.hub h2 { font-size: clamp(40px, 5vw, 64px); margin-bottom: 22px; }
+.hubgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hubcard { position: relative; display: grid; gap: 10px; align-content: start; padding: 22px; min-height: 220px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; overflow: hidden; transition: transform 0.2s, border-color 0.2s; }
+.hubcard::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--turf); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.3s; }
+.hubcard:hover { transform: translateY(-4px); border-color: var(--turf); } .hubcard:hover::after { transform: scaleX(1); }
+.hubcard .k { font-family: var(--font-display); font-size: 18px; color: var(--muted); }
+.hubcard b { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1; }
+.hubcard span:not(.k) { color: var(--muted); font-size: 14px; } .hubcard i { font-style: normal; font-weight: 800; color: var(--turf); margin-top: auto; }
+.recent { display: grid; gap: 8px; margin-bottom: 36px; }
+.recentrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.recentrow a { padding: 9px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; font-weight: 700; font-size: 14px; }
+.recentrow a:hover { border-color: var(--turf); }
+@media (max-width: 1000px) { .hubgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .hubgrid { grid-template-columns: minmax(0, 1fr); } .hubcard { min-height: 0; } }
 .cityhead { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
 .cityhead h2 { font-size: clamp(40px, 5vw, 64px); }
 .dirall { font-weight: 800; color: var(--turf); text-decoration: none; }
@@ -754,6 +769,20 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 <div id="detail" class="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden></div>
 <div id="toast" class="toast" role="status" hidden></div>
 
+<section class="hub gut" aria-labelledby="hubTitle" data-reveal>
+  <div class="wrap">
+    <div class="recent" id="recent" hidden><span class="eyebrow">Recently viewed</span><div class="recentrow" id="recentRow"></div></div>
+    <div class="eyebrow">Start here</div>
+    <h2 id="hubTitle">Plan your HYROX</h2>
+    <div class="hubgrid">
+      <a class="hubcard" href="start/" data-pg="start"><span class="k">01</span><b>New to HYROX?</b><span>The race station by station, and a 3-question matcher that picks your first club.</span><i>Start here →</i></a>
+      <a class="hubcard" href="free-trials/" data-pg="free-trials"><span class="k">02</span><b>Free classes</b><span>Every club with a free class, trial, drop-in or intro offer, by city.</span><i>See offers →</i></a>
+      <a class="hubcard" href="calculator/" data-pg="calculator"><span class="k">03</span><b>Finish-time calculator</b><span>Set your run pace and station times and see where you'd place.</span><i>Calculate →</i></a>
+      <a class="hubcard" href="blog/" data-pg="blog"><span class="k">04</span><b>Races and news</b><span>Races you can drive to and what NC clubs are posting.</span><i>Read the blog →</i></a>
+    </div>
+  </div>
+</section>
+
 <section class="cities gut" id="cities" aria-labelledby="citiesTitle" data-reveal>
   <div class="wrap">
     <div class="cityhead"><div><div class="eyebrow">Browse by city</div><h2 id="citiesTitle">HYROX gyms near you</h2></div><a class="dirall" href="clubs/" data-dir>Every club, A to Z →</a></div>
@@ -837,8 +866,8 @@ footer .strip i:nth-child(even) { background: #ffffff; }
       <img class="footlogo" src="brand/hyroxrdu-wordmark-on-dark-800.png" alt="HYROX RDU" width="800" height="95">
       <p>The independent guide to HYROX training in Raleigh, Durham, Chapel Hill and across North Carolina.</p>
     </div>
-    <div><h4>Explore</h4><ul><li><a href="#clubs">Club finder</a></li><li><a id="raceLink3" href="#">Race analyser</a></li><li><a href="clubs/" data-dir>Every NC club</a></li><li><a href="#cities">Clubs by city</a></li><li><a href="blog/" data-blog>Blog and races</a></li><li><a href="#faq">FAQ</a></li><li><a href="account/">My account</a></li></ul></div>
-    <div><h4>For gyms</h4><ul><li><a href="owners/">Claim your club</a></li><li><a href="owners/">Update prices and offers</a></li><li><a href="https://hyrox-training-finder.hyrox.com/">HYROX finder profile</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="#clubs">Club finder</a></li><li><a id="raceLink3" href="#">Race analyser</a></li><li><a href="clubs/" data-dir>Every NC club</a></li><li><a href="#cities">Clubs by city</a></li><li><a href="start/" data-pg="start">New to HYROX</a></li><li><a href="free-trials/" data-pg="free-trials">Free classes</a></li><li><a href="calculator/" data-pg="calculator">Finish-time calculator</a></li><li><a href="blog/" data-blog>Blog and races</a></li><li><a href="#faq">FAQ</a></li><li><a href="account/">My account</a></li></ul></div>
+    <div><h4>For gyms</h4><ul><li><a href="for-gyms/" data-pg="for-gyms">Why list your club</a></li><li><a href="owners/">Claim your club</a></li><li><a href="owners/">Update prices and offers</a></li><li><a href="https://hyrox-training-finder.hyrox.com/">HYROX finder profile</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="privacy/">Privacy</a></li><li><button type="button" class="inlinelink" id="footAsk">Contact us</button></li></ul></div>
   </div>
   <div class="wrap footbottom">
@@ -1266,6 +1295,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
           ${g.finderUrl ? `<a class="act" href="${esc(g.finderUrl)}" target="_blank" rel="noopener"><span>HYROX listing<small>Official finder</small></span></a>` : ""}
           <button type="button" class="act favbtn" id="fav" style="cursor:pointer" aria-pressed="${favs.has(g.id)}"><span>${favs.has(g.id) ? "Saved" : "Save club"}<small>To your account</small></span></button>
           <button type="button" class="act" id="share" style="cursor:pointer"><span>Share<small>Copy the link</small></span></button>
+          <button type="button" class="act cmpbtn" data-compare="${g.id}" data-name="${esc(g.name)}" style="cursor:pointer"><span>+ Compare<small>Up to 3 clubs</small></span></button>
           <a class="act page" href="clubs/${slug(g)}/${SITE.pageSuffix || ""}"><span>Open the full club page →</span></a>
         </div>
         ${g.deals.length ? `<div class="sec"><h3>Intro deals</h3><ul class="offers">${g.deals.map(d => `<li>${esc(d.text)}<br><a href="${esc(d.source)}" target="_blank" rel="noopener">Source: ${esc(srcLabel(d.source))}</a></li>`).join("")}</ul></div>` : ""}
@@ -1290,6 +1320,8 @@ footer .strip i:nth-child(even) { background: #ffffff; }
         ${g.description ? `<div class="sec"><h3>About the club</h3><p class="desc">${esc(g.description)}</p></div>` : ""}
       </div>`;
     if (window.RDU) RDU.track(g.id, "view", null, "finder");
+    try { const R = (JSON.parse(localStorage.getItem("rdu:recent")) || []).filter(x => x.id !== g.id); R.unshift({ id: g.id, name: g.name, path: slug(g) + "/" }); localStorage.setItem("rdu:recent", JSON.stringify(R.slice(0, 6))); } catch {}
+    if (window.RDUCompare) RDUCompare.refresh();
     $("detail").hidden = false; $("scrim").hidden = false; $("detail").scrollTop = 0; document.documentElement.classList.add("locked");
     $("back").onclick = closeGym; $("dClose").onclick = closeGym; $("dClose").focus({ preventScroll: true });
     $("fav").onclick = async () => {
@@ -1433,6 +1465,11 @@ footer .strip i:nth-child(even) { background: #ffffff; }
     const sfx = SITE.pageSuffix || "";
     document.querySelectorAll("[data-dir]").forEach(a => a.href = "clubs/" + sfx);
     document.querySelectorAll("[data-blog]").forEach(a => a.href = "blog/" + sfx);
+    document.querySelectorAll("[data-pg]").forEach(a => a.href = a.dataset.pg + "/" + sfx);
+    try {
+      const R = JSON.parse(localStorage.getItem("rdu:recent")) || [];
+      if (R.length) { $("recent").hidden = false; $("recentRow").innerHTML = R.map(r => `<a href="clubs/${esc(r.path.replace(/index\.html$/, ""))}${sfx}">${esc(r.name)}</a>`).join(""); }
+    } catch {}
     if (!$("cityGrid").querySelector("a")) {
       const cc = {}; gyms.forEach(g => cc[g.city] = (cc[g.city] || 0) + 1);
       $("cityGrid").innerHTML = Object.entries(cc).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([c, n]) => `<a class="citychip" href="cities/${slug({ name: c })}/${sfx}">${esc(c)}<span>${n}</span></a>`).join("");
@@ -1453,6 +1490,8 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   }).catch(() => { $("count").textContent = "Couldn't load clubs"; $("scope").textContent = "Reload the page to try again."; });
 })();
 </script>
+<script>window.RDU_ROOT = ""; window.RDU_SUFFIX = (window.SITE || {}).pageSuffix || "";</script>
+<script src="assets/compare.js"></script>
 
 </body>
 </html>

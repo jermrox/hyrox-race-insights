@@ -27,11 +27,24 @@ HEAD = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Cg fill='%23ffed00'%3E%3Crect x='5' y='8' width='3' height='16'/%3E%3Crect x='13' y='8' width='3' height='16'/%3E%3Crect x='21' y='8' width='3' height='16'/%3E%3C/g%3E%3Cg fill='%23f4f6f2'%3E%3Crect x='9' y='8' width='3' height='16'/%3E%3Crect x='17' y='8' width='3' height='16'/%3E%3Crect x='25' y='8' width='2' height='16'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="__FAVICON__">
+<link rel="apple-touch-icon" href="__TOUCH__">
+<meta property="og:title" content="HYROX RDU">
+<meta property="og:description" content="Every official HYROX Training Club in Raleigh, Durham and Chapel Hill, with intro offers, prices and a race analyser.">
+<meta property="og:image" content="https://hyroxrdu.com/brand/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 """
 FOOT = "\n</body>\n</html>\n"
+
+
+import base64
+def _data_uri(path, mime):
+    return f"data:{mime};base64," + base64.b64encode(open(path, "rb").read()).decode()
+HEAD = HEAD.replace("__FAVICON__", _data_uri(os.path.join(HERE, "brand", "hyroxrdu-favicon.svg"), "image/svg+xml")) \
+           .replace("__TOUCH__", _data_uri(os.path.join(HERE, "brand", "hyroxrdu-icon-180.png"), "image/png"))
 
 
 def read(name):
@@ -48,6 +61,7 @@ CONFIG_TAG = f"<script>window.SITE = {json.dumps(SITE)};</script>"
 # Shared assets and custom domain
 shutil.copytree(os.path.join(HERE, "assets"), os.path.join(SITE_DIR, "assets"), dirs_exist_ok=True)
 shutil.copytree(os.path.join(HERE, "img"), os.path.join(SITE_DIR, "img"), dirs_exist_ok=True)
+shutil.copytree(os.path.join(HERE, "brand"), os.path.join(SITE_DIR, "brand"), dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.py"))
 if SITE.get("domain"):
     write(os.path.join(SITE_DIR, "CNAME"), SITE["domain"] + "\n")
 
@@ -68,8 +82,9 @@ write(os.path.join(SITE_DIR, "index.html"), HEAD + page + FOOT)
 race = read("race_page.tpl.html")
 race = race.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
 race = race.replace("<title>Hyrox Race Insights</title>", f"<title>Race analyser · {SITE['brand']}</title>")
-race = race.replace("family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700", "family=Inter:wght@400;500;600;700&family=Archivo:wght@700;800;900")
-race = race.replace('--font-display: "Space Grotesk", "Inter", system-ui, sans-serif;', '--font-display: "Archivo", "Arial Black", system-ui, sans-serif;')
+race = race.replace("family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700", "family=Hanken+Grotesk:wght@400;500;600;700&family=Bebas+Neue")
+race = race.replace('--font-display: "Space Grotesk", "Inter", system-ui, sans-serif;', '--font-display: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;')
+race = race.replace('--font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;', '--font-body: "Hanken Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;')
 # Race-day theme: one committed dark look with race yellow, matching the club finder.
 RACE_THEME = """
 :root:root, :root:root[data-theme] {
@@ -77,7 +92,7 @@ RACE_THEME = """
   --ink: #ffed00; --ink-fg: #000000; --faster: #338ced; --slower: #eb6263; --neutral: #6b6b6b; --mark: #ffed00;
   color-scheme: dark;
 }
-h1, h2, h3 { font-weight: 900; }
+h1, h2, h3 { font-weight: 400; letter-spacing: 0.01em; } h1 { font-size: clamp(44px, 6vw, 72px); } .kpi .v, .split .v { font-weight: 400; font-size: 34px; }
 .panel { border-radius: 6px; }
 .sitebar { border-bottom-color: #ffed00 !important; }
 .sitebar .s i { background: #ffed00 !important; } .sitebar .s i:nth-child(even) { background: #ffffff !important; }
@@ -110,12 +125,12 @@ race = race.replace("h1, h2, h3 { font-family: var(--font-display); text-wrap: b
                     "h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: 0.005em; text-transform: uppercase; }\n"
                     ".sitebar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 3px solid var(--fg); }\n"
                     ".sitebar a { color: inherit; text-decoration: none; font-weight: 600; font-size: 14px; }\n"
-                    ".sitebar .b { font-family: var(--font-display); font-size: 19px; font-weight: 900; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }\n"
+                    ".sitebar .b { font-family: var(--font-display); font-size: 26px; font-weight: 400; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }\n"
                     ".sitebar .s { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; width: 48px; height: 16px; }\n"
                     ".sitebar .s i { background: #0b7a55; border-radius: 1px; } .sitebar .s i:nth-child(even) { background: var(--fg); }\n"
                     ".sitebar nav { margin-left: auto; display: flex; gap: 14px; }")
 race = race.replace('<div class="wrap">\n  <header>',
-                    f'<div class="wrap">\n  <div class="sitebar"><a class="b" href="../"><span class="s" aria-hidden="true">{"<i></i>" * 16}</span>{SITE["brand"]}</a>'
+                    f'<div class="wrap">\n  <div class="sitebar"><a class="b" href="../"><img src="../brand/hyroxrdu-mark-dark.svg" alt="" width="44" height="31" style="height:28px;width:auto">{SITE["brand"]}</a>'
                     '<nav><a href="../">Club finder</a><a href="./" aria-current="page">Race analyser</a></nav></div>\n  <header>', 1)
 race = race.replace("Analysis from <a href=\"https://github.com/jermrox/hyrox-race-insights\">Hyrox Race Insights</a>.",
                     "Analysis from <a href=\"https://github.com/jermrox/hyrox-race-insights\">Hyrox Race Insights</a>; results refresh weekly.")

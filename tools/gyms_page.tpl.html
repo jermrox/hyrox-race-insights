@@ -240,7 +240,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 .topnav { position: sticky; z-index: 1000; top: calc(10px + env(safe-area-inset-top, 0px)); padding-top: 10px; }
 .navpill { display: flex; align-items: center; gap: 16px; background: #ffffff; color: #0d0c11; border-radius: 12px; padding: 6px 6px 6px 16px; box-shadow: 0 1px 0 rgb(0 0 0 / 0.06), 0 12px 32px rgb(0 0 0 / 0.28); }
 .navpill .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.navpill .brand .strip { width: 44px; height: 16px; }
+.navpill .brand .mark { height: 30px; width: auto; display: block; }
+.footlogo { height: 44px; width: auto; display: block; margin-bottom: 12px; }
 .navpill .brand b { font-family: var(--font-display); font-size: 27px; font-weight: 400; letter-spacing: 0.02em; color: #0d0c11; white-space: nowrap; line-height: 1; padding-top: 3px; }
 .navpill .brand .strip i { background: #0d0c11; } .navpill .brand .strip i:nth-child(even) { background: #e3cf00; }
 .navlinks { margin-left: auto; display: flex; align-items: center; gap: 2px; }
@@ -400,7 +401,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 @media (max-width: 560px) {
   .announce { font-size: 13px; }
   .navpill { gap: 6px; padding-left: 10px; }
-  .navpill .brand .strip { width: 30px; height: 14px; gap: 1px; }
+  .navpill .brand .mark { height: 24px; }
   .navpill .brand b { font-size: 22px; }
   .navlinks a { padding: 8px 6px; font-size: 14px; }
   .navlinks .navcta { padding: 10px 12px; font-size: 13px; margin-left: 2px; }
@@ -467,7 +468,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 <div class="announce gut"><div class="wrap"><span>New: save your race results and favourite clubs.</span> <a href="account/">Create a free account <span aria-hidden="true">→</span></a></div></div>
 <header class="topnav gut">
   <nav class="navpill wrap" aria-label="Main">
-    <a class="brand" href="#top" aria-label="HYROX RDU home"><span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b id="brandName">HYROX RDU</b></a>
+    <a class="brand" href="#top" aria-label="HYROX RDU home"><img class="mark" src="brand/hyroxrdu-mark-light.svg" alt="" width="44" height="31"><b id="brandName">HYROX RDU</b></a>
     <div class="navlinks">
       <a href="#clubs">Clubs</a>
       <a id="raceLink" href="#" target="_blank" rel="noopener">Race<span class="long"> analyser</span></a>
@@ -678,8 +679,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 <footer class="gut" id="about">
   <div class="wrap footgrid">
     <div class="footbrand">
-      <span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      <h3 id="footBrand">HYROX RDU</h3>
+      <img class="footlogo" src="brand/hyroxrdu-logo-dark.svg" alt="HYROX RDU" width="236" height="44">
       <p>The independent guide to HYROX training in Raleigh, Durham, Chapel Hill and across North Carolina.</p>
     </div>
     <div><h4>Explore</h4><ul><li><a href="#clubs">Club finder</a></li><li><a id="raceLink3" href="#">Race analyser</a></li><li><a href="#faq">FAQ</a></li><li><a href="account/">My account</a></li></ul></div>
@@ -705,7 +705,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   const CITIES = [["Charlotte",35.2271,-80.8431],["Raleigh",35.7796,-78.6382],["Durham",35.994,-78.8986],["Greensboro",36.0726,-79.792],["Winston-Salem",36.0999,-80.2442],["Wilmington",34.2104,-77.8868],["Asheville",35.5951,-82.5515],["Fayetteville",35.0527,-78.8784],["Greenville",35.6127,-77.3664],["Hickory",35.7332,-81.3412],["Boone",36.2168,-81.6746],["Jacksonville",34.7541,-77.4302],["Chapel Hill",35.9132,-79.0558],["Cary",35.7915,-78.7811],["Concord",35.4088,-80.5795],["Gastonia",35.2621,-81.1873],["Outer Banks",35.95,-75.62],["Rocky Mount",35.9382,-77.7905]];
 
   document.title = SITE.brand;
-  $("brandName").textContent = SITE.brand; $("footBrand").textContent = SITE.brand;
+  $("brandName").textContent = SITE.brand; if ($("footBrand")) $("footBrand").textContent = SITE.brand;
   ["raceLink", "raceLink3"].forEach(id => { const el = $(id); if (!el) return; if (SITE.raceUrl) el.href = SITE.raceUrl; else el.hidden = true; });
   if (!/^https?:/.test(SITE.raceUrl || "")) ["raceLink"].forEach(id => { const el = $(id); if (el) el.removeAttribute("target"); });
   if (window.RDU) RDU.mountAccountLink($("acctLink"), "");

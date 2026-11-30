@@ -14,4 +14,5 @@ python3 "$ROOT/tools/enrich_gyms.py" nc_list.json enriched.json
 python3 "$ROOT/tools/make_official_todo.py"
 python3 "$ROOT/tools/enrich_gyms.py" official_todo.json enriched_official.json
 python3 "$ROOT/tools/build_gyms.py" "$ROOT/site/data"
+python3 "$ROOT/tools/link_gyms.py" "$ROOT/site/data/gyms.json"
 echo "Club data refreshed: $COUNT clubs collected."

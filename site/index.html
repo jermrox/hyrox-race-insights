@@ -14,6 +14,7 @@
 </head>
 <body>
 <title>HYROX RDU</title>
+<link rel="canonical" href="https://hyroxrdu.com/">
 <meta name="description" content="Find your HYROX club in Raleigh, Durham and across North Carolina: map, intro deals, prices, hours and a race analyser. Independent community guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
@@ -393,6 +394,16 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 .rclist b { font-weight: 700; font-variant-numeric: tabular-nums; color: #ffffff; white-space: nowrap; }
 
 .faq { padding-block: 80px 24px; }
+.cities { padding-block: 72px 8px; }
+.cityhead { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.cityhead h2 { font-size: clamp(40px, 5vw, 64px); }
+.dirall { font-weight: 800; color: var(--turf); text-decoration: none; }
+.citygrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.citychip { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; font-weight: 700; transition: border-color 0.15s, transform 0.15s; }
+.citychip:hover { border-color: var(--turf); transform: translateY(-2px); }
+.citychip span { font-family: var(--font-display); font-size: 22px; font-weight: 400; color: var(--turf); }
+.inwords { margin: 0; border-left: 4px solid var(--turf); padding-left: 14px; font-size: 15px; line-height: 1.5; }
+.act.hx { background: #ffffff; color: #0d0c11 !important; border-color: #ffffff; }
 .faqgrid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
 .faqlist { border-top: 1px solid var(--line); }
 .faqlist details { border-bottom: 1px solid var(--line); }
@@ -606,7 +617,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
     <div class="navlinks">
       <a href="#clubs">Clubs</a>
       <a id="raceLink" href="#" target="_blank" rel="noopener">Race<span class="long"> analyser</span></a>
-      <a href="#faq" class="hidephone">FAQ</a>
+      <a href="clubs/" class="hidephone" data-dir>All clubs</a>
       <a id="acctLink" href="account/" hidden>Sign in</a>
       <a class="navcta" href="#clubs" id="navFind">Find a club</a>
     </div>
@@ -742,6 +753,13 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 <div id="detail" class="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden></div>
 <div id="toast" class="toast" role="status" hidden></div>
 
+<section class="cities gut" id="cities" aria-labelledby="citiesTitle" data-reveal>
+  <div class="wrap">
+    <div class="cityhead"><div><div class="eyebrow">Browse by city</div><h2 id="citiesTitle">HYROX gyms near you</h2></div><a class="dirall" href="clubs/" data-dir>Every club, A to Z →</a></div>
+    <div class="citygrid" id="cityGrid"><a class="citychip" href="cities/charlotte/">Charlotte<span>24</span></a><a class="citychip" href="cities/raleigh/">Raleigh<span>11</span></a><a class="citychip" href="cities/wilmington/">Wilmington<span>8</span></a><a class="citychip" href="cities/chapel-hill/">Chapel Hill<span>5</span></a><a class="citychip" href="cities/wake-forest/">Wake Forest<span>5</span></a><a class="citychip" href="cities/apex/">Apex<span>4</span></a><a class="citychip" href="cities/durham/">Durham<span>4</span></a><a class="citychip" href="cities/greenville/">Greenville<span>4</span></a><a class="citychip" href="cities/fayetteville/">Fayetteville<span>3</span></a><a class="citychip" href="cities/greensboro/">Greensboro<span>3</span></a><a class="citychip" href="cities/huntersville/">Huntersville<span>3</span></a><a class="citychip" href="cities/mooresville/">Mooresville<span>3</span></a><a class="citychip" href="cities/winston-salem/">Winston-Salem<span>3</span></a><a class="citychip" href="cities/cary/">Cary<span>2</span></a><a class="citychip" href="cities/cornelius/">Cornelius<span>2</span></a><a class="citychip" href="cities/denver/">Denver<span>2</span></a><a class="citychip" href="cities/holly-springs/">Holly Springs<span>2</span></a><a class="citychip" href="cities/indian-trail/">Indian Trail<span>2</span></a><a class="citychip" href="cities/jacksonville/">Jacksonville<span>2</span></a><a class="citychip" href="cities/matthews/">Matthews<span>2</span></a><a class="citychip" href="cities/arden/">Arden<span>1</span></a><a class="citychip" href="cities/boone/">Boone<span>1</span></a><a class="citychip" href="cities/concord/">Concord<span>1</span></a><a class="citychip" href="cities/cramerton/">Cramerton<span>1</span></a><a class="citychip" href="cities/fuquay-varina/">Fuquay-Varina<span>1</span></a><a class="citychip" href="cities/harrisburg/">Harrisburg<span>1</span></a><a class="citychip" href="cities/hendersonville/">Hendersonville<span>1</span></a><a class="citychip" href="cities/hickory/">Hickory<span>1</span></a><a class="citychip" href="cities/high-point/">High Point<span>1</span></a><a class="citychip" href="cities/kannapolis/">Kannapolis<span>1</span></a><a class="citychip" href="cities/mint-hill/">Mint Hill<span>1</span></a><a class="citychip" href="cities/pineville/">Pineville<span>1</span></a><a class="citychip" href="cities/youngsville/">Youngsville<span>1</span></a></div>
+  </div>
+</section>
+
 <section class="story gut" aria-labelledby="storyTitle" data-reveal>
   <div class="wrap storygrid">
     <figure class="storyphoto"><img src="img/skierg.jpg" width="1023" height="576" alt="An athlete pulling on a SkiErg" loading="lazy"></figure>
@@ -818,7 +836,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
       <img class="footlogo" src="brand/hyroxrdu-wordmark-on-dark-800.png" alt="HYROX RDU" width="800" height="95">
       <p>The independent guide to HYROX training in Raleigh, Durham, Chapel Hill and across North Carolina.</p>
     </div>
-    <div><h4>Explore</h4><ul><li><a href="#clubs">Club finder</a></li><li><a id="raceLink3" href="#">Race analyser</a></li><li><a href="#faq">FAQ</a></li><li><a href="account/">My account</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="#clubs">Club finder</a></li><li><a id="raceLink3" href="#">Race analyser</a></li><li><a href="clubs/" data-dir>Every NC club</a></li><li><a href="#cities">Clubs by city</a></li><li><a href="#faq">FAQ</a></li><li><a href="account/">My account</a></li></ul></div>
     <div><h4>For gyms</h4><ul><li><a href="owners/">Claim your club</a></li><li><a href="owners/">Update prices and offers</a></li><li><a href="https://hyrox-training-finder.hyrox.com/">HYROX finder profile</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="privacy/">Privacy</a></li><li><button type="button" class="inlinelink" id="footAsk">Contact us</button></li></ul></div>
   </div>
@@ -1196,7 +1214,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
           <span class="addr" style="display:block">${esc(g.street)}${g.zip ? ", " + esc(g.zip) : ""}</span>
           ${(st => st ? `<span class="status ${st.open ? "open" : "closed"}" style="display:block;margin-top:2px">${esc(st.text)}</span>` : "")(statusText(g))}
           ${g.deals.length ? `<span class="offer">${esc(g.deals[0].text)}</span>` : ""}
-          <span class="tags"><span class="tag official">HYROX Training Club</span>${g.htcx ? `<span class="tag htcx">HTCx</span>` : ""}${g.type !== "Independent HYROX gym" ? `<span class="tag">${esc(typeLabel(g.type))}</span>` : ""}${g.prices.length ? `<span class="tag price">Prices</span>` : ""}</span>
+          <span class="tags"><span class="tag official">HYROX Training Club</span>${g.links && g.links.hyrox ? `<span class="tag htcx">HYROX classes</span>` : ""}${g.htcx ? `<span class="tag htcx">HTCx</span>` : ""}${g.type !== "Independent HYROX gym" ? `<span class="tag">${esc(typeLabel(g.type))}</span>` : ""}${g.prices.length ? `<span class="tag price">Prices</span>` : ""}</span>
         </span>
       </button>`).join("") : `<div class="empty">No clubs match these filters. <button type="button" class="linkbtn" id="reset2">Clear all filters</button></div>`;
     const r2 = $("reset2"); if (r2) r2.onclick = resetAll;
@@ -1220,6 +1238,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
     const today = DAYS[new Date().getDay()];
     const amen = Object.entries(g.amenities).filter(([, v]) => v).map(([k]) => AMEN[k] || k);
     const social = [["instagram", "Instagram", h => `https://www.instagram.com/${h}/`], ["facebook", "Facebook", h => `https://www.facebook.com/${h}`], ["tiktok", "TikTok", h => `https://www.tiktok.com/@${h}`], ["youtube", "YouTube", h => `https://www.youtube.com/@${h}`]].filter(([k]) => g[k]);
+    const L = g.links || {};
     const offNote = k => g.official && g.official[k] ? ` <span class="note">from their HYROX profile</span>` : "";
     const on = openNow(g); const st = statusText(g);
     try { history.replaceState(null, "", "#" + slug(g)); } catch {}
@@ -1236,7 +1255,10 @@ footer .strip i:nth-child(even) { background: #ffffff; }
       <div class="dbody">
         <div class="bigacts">
           ${g.website ? `<a class="act primary" href="${esc(g.website)}" target="_blank" rel="noopener"><span>Learn more<small>${esc(srcLabel(g.website).split("/")[0])}</small></span></a>` : ""}
-          ${g.bookingUrl ? `<a class="act" href="${esc(g.bookingUrl)}" target="_blank" rel="noopener"><span>Book a class<small>Club booking page</small></span></a>` : ""}
+          ${L.hyrox ? `<a class="act hx" href="${esc(L.hyrox)}" target="_blank" rel="noopener"><span>HYROX classes<small>On their website</small></span></a>` : ""}
+          ${L.trial ? `<a class="act" href="${esc(L.trial)}" target="_blank" rel="noopener"><span>Try a class<small>Intro, trial or drop-in</small></span></a>` : ""}
+          ${g.bookingUrl || L.book ? `<a class="act" href="${esc(g.bookingUrl || L.book)}" target="_blank" rel="noopener"><span>${!g.bookingUrl && /pric|rate|member|join|plan/i.test(L.book) ? "Memberships" : "Book a class"}<small>${!g.bookingUrl && /pric|rate|member|join|plan/i.test(L.book) ? "Prices and plans" : "Their booking page"}</small></span></a>` : ""}
+          ${L.schedule ? `<a class="act" href="${esc(L.schedule)}" target="_blank" rel="noopener"><span>Class schedule<small>Times and classes</small></span></a>` : ""}
           ${g.phone ? `<a class="act" href="tel:+1${esc(g.phone)}"><span>Call<small>${esc(fmtPhone(g.phone))}</small></span></a>` : ""}
           <a class="act" href="https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lng}" target="_blank" rel="noopener"><span>Directions<small>${esc(g.city)}</small></span></a>
           ${social.map(([k, l, u]) => `<a class="act" href="${esc(u(g[k]))}" target="_blank" rel="noopener"><span>${l}<small>${k === "facebook" ? "" : "@"}${esc(g[k])}</small></span></a>`).join("")}
@@ -1263,6 +1285,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
         ${g.hours ? `<div class="sec"><h3>Opening hours</h3><div class="hours">${["monday","tuesday","wednesday","thursday","friday","saturday","sunday"].map(d => `<span class="${d === today ? "today" : ""}">${d[0].toUpperCase() + d.slice(1)}</span><span class="${d === today ? "today" : ""}">${(g.hours[d] || []).join(", ") || "Closed"}</span>`).join("")}</div></div>` : ""}
         ${g.specialities.length ? `<div class="sec"><h3>Good for</h3><div class="tags">${g.specialities.map(k => `<span class="tag">${esc(SPEC[k] || k)}</span>`).join("")}</div></div>` : ""}
         ${amen.length ? `<div class="sec"><h3>Amenities</h3><div class="tags">${amen.map(a => `<span class="tag">${esc(a)}</span>`).join("")}</div></div>` : ""}
+        ${g.siteBlurb && g.website ? `<div class="sec"><h3>In their words</h3><blockquote class="inwords">${esc(g.siteBlurb)}</blockquote><a class="note" href="${esc(g.website)}" target="_blank" rel="noopener">From ${esc(srcLabel(g.website).split("/")[0])} →</a></div>` : ""}
         ${g.description ? `<div class="sec"><h3>About the club</h3><p class="desc">${esc(g.description)}</p></div>` : ""}
       </div>`;
     $("detail").hidden = false; $("scrim").hidden = false; $("detail").scrollTop = 0; document.documentElement.classList.add("locked");
@@ -1365,7 +1388,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   $("navFind").onclick = e => { e.preventDefault(); $("clubs").scrollIntoView({ behavior: "smooth" }); };
   $("goList").onclick = () => {
     $("suggest").hidden = true;
-    const vis = visible();
+    const vis = gyms.filter(g => passes(g, "view"));
     if (vis.length && vis.length < gyms.length) fit(L.latLngBounds(vis.map(g => [g.lat, g.lng])).pad(0.3), { maxZoom: 13 });
     $("clubs").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
@@ -1398,9 +1421,21 @@ footer .strip i:nth-child(even) { background: #ffffff; }
     $("sClubs").textContent = gyms.length; $("sDeals").textContent = gyms.filter(g => g.deals.length).length;
     const areas = [...new Set(gyms.map(g => g.county))].sort();
     $("area").innerHTML = `<option value="">All counties</option>` + areas.map(a => `<option value="${esc(a)}">${esc(a)} County · ${gyms.filter(g => g.county === a).length}</option>`).join("");
+    const sfx = SITE.pageSuffix || "";
+    document.querySelectorAll("[data-dir]").forEach(a => a.href = "clubs/" + sfx);
+    if (!$("cityGrid").querySelector("a")) {
+      const cc = {}; gyms.forEach(g => cc[g.city] = (cc[g.city] || 0) + 1);
+      $("cityGrid").innerHTML = Object.entries(cc).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([c, n]) => `<a class="citychip" href="cities/${slug({ name: c })}/${sfx}">${esc(c)}<span>${n}</span></a>`).join("");
+    }
     buildPills(); drawRamp(); renderDeals(); initMap(); update(); setupReveals();
     const openFromHash = () => {
       const h = decodeURIComponent(location.hash.slice(1));
+      if (h.startsWith("search=")) { const q = h.slice(7); $("q").value = q; state.q = q; update(); $("goList").click(); try { history.replaceState(null, "", location.pathname + location.search); } catch {} return; }
+      if (h.startsWith("city-")) {
+        const gs = gyms.filter(g => slug({ name: g.city }) === h.slice(5));
+        if (gs.length) { $("clubs").scrollIntoView(); pickSuggest({ kind: "City", name: gs[0].city, lat: gs.reduce((a, g) => a + g.lat, 0) / gs.length, lng: gs.reduce((a, g) => a + g.lng, 0) / gs.length }); }
+        return;
+      }
       const hit = h && gyms.find(g => slug(g) === h);
       if (hit && (hit.id !== selected || $("detail").hidden)) { $("clubs").scrollIntoView(); openGym(hit.id, true); }
     };

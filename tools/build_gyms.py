@@ -44,6 +44,14 @@ def gym_type(name):
     return "Independent HYROX gym"
 
 
+CITY_FIX = {"wakeforest": "Wake Forest", "cotswold": "Charlotte", "south park": "Charlotte", "southpark": "Charlotte", "ballantyne": "Charlotte"}
+
+
+def fix_city(c):
+    c = re.sub(r"\s+", " ", c or "").strip()
+    return CITY_FIX.get(c.lower(), " ".join(w[:1].upper() + w[1:] for w in c.split(" ")) if c.islower() else c)
+
+
 def phone(p):
     d = re.sub(r"\D", "", p or "")
     if len(d) == 11 and d[0] == "1":
@@ -181,7 +189,7 @@ for g in base:
     contact = addr.get("contactDetails") or g["address"].get("contactDetails") or {}
     out.append({
         "id": gid, "name": g["gymName"].strip(), "type": gym_type(g["gymName"]),
-        "street": addr.get("street", ""), "city": addr.get("city", "").strip(),  "zip": addr.get("postalCode", ""), "county": county,
+        "street": addr.get("street", ""), "city": fix_city(addr.get("city", "")),  "zip": addr.get("postalCode", ""), "county": county,
         "lat": lat, "lng": lng,
         "phone": phone(contact.get("phone")) or phone(e.get("phone")), "email": contact.get("email"),
         "website": e.get("website"), "instagram": e.get("instagram"), "facebook": e.get("facebook"), "tiktok": e.get("tiktok"),

@@ -1,4 +1,5 @@
-"""One static page per club at site/clubs/<slug>/index.html.
+"""Static pages for search: one per club (/clubs/<name>/), one per city (/cities/<city>/),
+a directory of every club (/clubs/), plus sitemap.xml and robots.txt.
 
 Called from build_site.py. Each page carries everything the club finder knows about the club,
 with big links to the club's own website, phone, directions, socials and booking page, so a
@@ -89,6 +90,47 @@ CSS = """
 .near a:hover { border-color: var(--accent); }
 .near b { font-weight: 700; } .near span { color: var(--muted); font-size: 13px; white-space: nowrap; }
 .desc { white-space: pre-line; color: #d8d8de; }
+
+
+.sitesearch { position: relative; flex: 1 1 220px; max-width: 360px; margin-left: 8px; }
+.sitesearch input { background: #f1f1f4; color: #0d0c11; border: 1px solid transparent; border-radius: 999px; padding: 10px 14px 10px 38px; font-size: 14px; }
+.sitesearch input:focus { outline: none; border-color: #0d0c11; background: #fff; }
+.sitesearch::before { content: ""; position: absolute; left: 14px; top: 50%; width: 13px; height: 13px; border: 2px solid #6b6b75; border-radius: 50%; transform: translateY(-62%); pointer-events: none; }
+.sitesearch::after { content: ""; position: absolute; left: 26px; top: 58%; width: 6px; height: 2px; background: #6b6b75; transform: rotate(45deg); pointer-events: none; }
+.sresults { position: absolute; z-index: 300; top: calc(100% + 8px); left: 0; right: 0; min-width: 280px; background: #fff; color: #0d0c11; border-radius: 14px; box-shadow: 0 20px 50px rgb(0 0 0 / 0.45); padding: 6px; max-height: 380px; overflow-y: auto; }
+.sresults a { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 9px 10px; border-radius: 10px; text-decoration: none; color: inherit; font-size: 14px; }
+.sresults a:hover, .sresults a[aria-selected=true] { background: #f1f1f4; }
+.sresults .k { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #6b6b75; }
+.sresults .n { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sresults .m { font-size: 12px; color: #6b6b75; white-space: nowrap; }
+.sresults a.all { display: block; font-weight: 700; border-top: 1px solid #ececf1; margin-top: 4px; }
+.hxband { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 16px; background: var(--accent); color: var(--accent-fg); text-decoration: none; }
+.hxband b { font-family: var(--font-display); font-size: 30px; font-weight: 400; line-height: 1; }
+.hxband span { font-weight: 600; } .hxband .go { font-weight: 800; white-space: nowrap; }
+.quote { border-left: 4px solid var(--accent); padding: 4px 0 4px 16px; font-size: 18px; line-height: 1.5; margin: 0; }
+.ask { display: grid; gap: 10px; }
+.ask .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.status { display: inline-block; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--raised); justify-self: start; font-size: 14px; }
+.status.open { color: #0d0c11; background: var(--ok); }
+.ownernote { font-size: 13px; font-weight: 700; color: var(--ok); }
+.act[aria-pressed=true] { border-color: var(--accent); }
+.lede { font-size: 19px; color: #d8d8de; max-width: 680px; margin: 0; }
+.btnrow { display: flex; gap: 10px; flex-wrap: wrap; }
+.cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.ccard { display: grid; gap: 8px; align-content: start; padding: 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
+.ccard:hover { border-color: var(--accent); transform: translateY(-3px); }
+.ccard h3 { font-size: 28px; } .ccard .a { color: var(--muted); font-size: 14px; }
+.ccard .d { color: var(--accent); font-weight: 700; font-size: 14px; }
+.ccard .more { font-weight: 800; font-size: 14px; margin-top: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 8px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; font-weight: 700; font-size: 14px; }
+.chip:hover { border-color: var(--accent); } .chip span { color: var(--muted); font-weight: 500; margin-left: 4px; }
+.dir h2 { font-size: 40px; margin-top: 10px; scroll-margin-top: 110px; }
+.dirlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+.dirlist a { display: grid; gap: 2px; padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; }
+.dirlist a:hover { border-color: var(--accent); } .dirlist b { font-weight: 700; } .dirlist span { color: var(--muted); font-size: 13px; } .dirlist .d { color: var(--accent); }
+.clubhero > .acts, .clubhero > .lede + .btnrow { max-width: none; }
+@media (max-width: 760px) { .navpill { flex-wrap: wrap; row-gap: 4px; } .navpill .navlinks { margin-left: auto; } .navlinks a { padding: 8px 6px; font-size: 13px; } .navlinks a:first-child { display: none; } .clubhero h1 { font-size: clamp(40px, 12vw, 64px); } .where { font-size: 15px; } .lede { font-size: 16px; } .sitesearch { order: 3; flex-basis: 100%; max-width: none; margin: 4px 0 2px; } .hxband { grid-template-columns: minmax(0, 1fr); } .ask .row2 { grid-template-columns: minmax(0, 1fr); } .cgrid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .clubhero { padding: 22px; } .clubhero::after { width: 70px; height: 70px; right: -30px; top: -30px; } .acts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .act { padding: 14px; font-size: 14px; } }
 """
 
@@ -101,75 +143,124 @@ ICON = {
     "social": '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
     "map": '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
     "hx": '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 10 4h4l-6 16zM14 20l6-16"/></svg>',
+    "hyrox": '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 4l14 16M19 4 5 20"/></svg>',
+    "trial": '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7S9 2 6.5 3.5 8 7 12 7zm0 0s3-5 5.5-3.5S16 7 12 7z"/></svg>',
+    "clock": '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    "save": '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
     "share": '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
 }
 
 
-def act(href, icon, label, sub="", primary=False, ext=True):
+
+
+def act(href, icon, label, sub="", primary=False, ext=True, attrs=""):
     target = ' target="_blank" rel="noopener"' if ext else ""
-    return f'<a class="act{" primary" if primary else ""}" href="{e(href)}"{target}>{ICON[icon]}<span>{e(label)}{f"<small>{e(sub)}</small>" if sub else ""}</span></a>'
+    return f'<a class="act{" primary" if primary else ""}" href="{e(href)}"{target}{attrs}>{ICON[icon]}<span>{e(label)}{f"<small>{e(sub)}</small>" if sub else ""}</span></a>'
 
 
-def page(g, gyms, asof, home, suffix):
+def book_label(u):
+    return ("Memberships & pricing", "Their membership page") if re.search(r"(pric|rate|member|join|plan)", u, re.I) else ("Book a class", "Their booking page")
+
+
+FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">"""
+
+
+def nav(root, suffix, current=""):
+    cur = lambda k: ' aria-current="page"' if k == current else ""
+    return f"""<header class="topnav gut"><nav class="navpill wrap" aria-label="Main">
+  <a class="brand" href="{root}"><img src="{root}brand/hyroxrdu-wordmark-on-light-800.png" alt="HYROX RDU home" width="800" height="95" style="height:28px;width:auto;display:block"></a>
+  <form class="sitesearch" role="search" data-base="{root}" data-suffix="{suffix}"><input type="search" placeholder="Search clubs or cities" aria-label="Search clubs or cities" autocomplete="off" aria-expanded="false"><div class="sresults" role="listbox" hidden></div></form>
+  <div class="navlinks"><a href="{root}#clubs">Map</a><a href="{root}clubs/{suffix}"{cur("dir")}>All clubs</a><a href="{root}account/{suffix}">Account</a></div>
+</nav></header>"""
+
+
+FOOTER = """<footer class="gut"><div class="wrap">HYROX RDU is an independent community guide and is not affiliated with HYROX. Club details come from the official HYROX finder and each club's own website.</div></footer>
+<div class="toast" id="toast" role="status" hidden></div>"""
+
+
+def club_page(g, gyms, asof, root, suffix, config):
     s = slug(g["name"])
+    L = g.get("links") or {}
     addr = f'{g["street"]}, {g["city"]}, NC {g.get("zip") or ""}'.strip()
     dirs = f'https://www.google.com/maps/dir/?api=1&destination={g["lat"]},{g["lng"]}'
     acts = []
     if g.get("website"):
-        acts.append(act(g["website"], "web", "Learn more", src_label(g["website"]).split("/")[0], primary=True))
-    if g.get("bookingUrl"):
-        acts.append(act(g["bookingUrl"], "book", "Book a class", "Club's booking page"))
+        acts.append(act(g["website"], "web", "Visit their website", src_label(g["website"]).split("/")[0], primary=True, attrs=" data-website"))
+    if L.get("trial"):
+        acts.append(act(L["trial"], "trial", "Try a class", "Intro, trial or drop-in"))
+    if g.get("bookingUrl") and not L.get("book"):
+        acts.append(act(g["bookingUrl"], "book", "Book a class", "Their booking page", attrs=" data-book"))
+    if L.get("book"):
+        acts.append(act(L["book"], "book", *book_label(L["book"]), attrs=" data-book"))
+    if L.get("schedule"):
+        acts.append(act(L["schedule"], "clock", "Class schedule", "Times and classes"))
     if g.get("phone"):
-        acts.append(act(f'tel:+1{g["phone"]}', "call", "Call", fmt_phone(g["phone"]), ext=False))
+        acts.append(act(f'tel:+1{g["phone"]}', "call", "Call", fmt_phone(g["phone"]), ext=False, attrs=" data-phone"))
     acts.append(act(dirs, "dir", "Directions", g["city"]))
     for k, label, url in SOCIAL:
         if g.get(k):
             acts.append(act(url.format(g[k]), "social", label, ("@" if k != "facebook" else "") + g[k]))
     if g.get("email"):
         acts.append(act(f'mailto:{g["email"]}', "mail", "Email", g["email"], ext=False))
-    acts.append(act(f"{home}#{s}", "map", "See on the map", "Club finder", ext=False))
+    if L.get("contact"):
+        acts.append(act(L["contact"], "mail", "Contact page", "On their website"))
+    acts.append(act(f"{root}#{s}", "map", "See on the map", "Club finder", ext=False))
     if g.get("finderUrl"):
         acts.append(act(g["finderUrl"], "hx", "HYROX listing", "Official finder"))
+    acts.append(f'<button class="act" type="button" id="save" aria-pressed="false" data-account="{root}account/{suffix}">{ICON["save"]}<span><span id="saveT">Save club</span><small>To your account</small></span></button>')
     acts.append(f'<button class="act" type="button" id="share">{ICON["share"]}<span>Share<small>Copy the link</small></span></button>')
 
+    hx = (f'<a class="hxband" href="{e(L["hyrox"])}" target="_blank" rel="noopener"><b>HYROX at {e(g["name"])}</b>'
+          f'<span>Their HYROX classes, programming and race prep, on their own website.</span><span class="go">Open their HYROX page →</span></a>') if L.get("hyrox") else ""
+
     sec = []
-    if g["deals"]:
-        sec.append('<section class="card"><h2>Intro deals</h2><ul class="offers">' + "".join(
-            f'<li>{e(d["text"])}<br><a href="{e(d["source"])}" target="_blank" rel="noopener">Source: {e(src_label(d["source"]))}</a></li>' for d in g["deals"]) + "</ul></section>")
+    sec.append(f'<section class="card" id="dealsSec"{"" if g["deals"] else " hidden"}><h2>Intro deals</h2><ul class="offers" id="deals">' + "".join(
+        f'<li>{e(d["text"])}<br><a href="{e(d["source"])}" target="_blank" rel="noopener">Source: {e(src_label(d["source"]))}</a></li>' for d in g["deals"]) + "</ul></section>")
     pr = ('<ul class="offers p">' + "".join(f'<li>{e(p["text"])}<br><a href="{e(p["source"])}" target="_blank" rel="noopener">Source: {e(src_label(p["source"]))}</a></li>' for p in g["prices"]) + "</ul>"
-          if g["prices"] else f'<p class="muted">{"This club does not publish prices online. Call or message them for membership rates." if g.get("website") else "No website found for this club yet."}</p>')
-    sec.append(f'<section class="card"><h2>Prices and packages</h2>{pr}<p class="note">From the club\'s own website, checked {e(asof)}. Prices change, so confirm with the club.</p></section>')
+          if g["prices"] else f'<p class="muted">{"This club does not publish prices online." if g.get("website") else "No website found for this club yet."} {"Their membership page has the details." if L.get("book") else "Call or message them for membership rates."}</p>')
+    sec.append(f'<section class="card"><h2>Prices and packages</h2><div id="prices">{pr}</div><p class="note">From the club\'s own website, checked {e(asof)}. Prices change, so confirm with the club.</p></section>')
 
     kv = [f'<dt>Address</dt><dd>{e(addr)}<br><a href="{e(dirs)}" target="_blank" rel="noopener">Get directions</a></dd>']
     if g.get("phone"):
-        kv.append(f'<dt>Phone</dt><dd><a href="tel:+1{e(g["phone"])}">{e(fmt_phone(g["phone"]))}</a></dd>')
+        kv.append(f'<dt>Phone</dt><dd><a href="tel:+1{e(g["phone"])}" data-phone>{e(fmt_phone(g["phone"]))}</a></dd>')
     if g.get("email"):
         kv.append(f'<dt>Email</dt><dd><a href="mailto:{e(g["email"])}">{e(g["email"])}</a></dd>')
     if g.get("website"):
-        kv.append(f'<dt>Website</dt><dd><a href="{e(g["website"])}" target="_blank" rel="noopener">{e(src_label(g["website"]))}</a></dd>')
+        kv.append(f'<dt>Website</dt><dd><a href="{e(g["website"])}" target="_blank" rel="noopener" data-website>{e(src_label(g["website"]))}</a></dd>')
     for k, label, url in SOCIAL:
         if g.get(k):
             kv.append(f'<dt>{label}</dt><dd><a href="{e(url.format(g[k]))}" target="_blank" rel="noopener">{"@" if k != "facebook" else ""}{e(g[k])}</a></dd>')
     sec.append(f'<section class="card"><h2>Contact</h2><dl class="kv">{"".join(kv)}</dl></section>')
 
-    if g.get("hours"):
-        rows = "".join(f'<span data-day="{d}">{d.capitalize()}</span><span data-day="{d}">{", ".join(fmt_slot(x) for x in g["hours"].get(d, [])) or "Closed"}</span>' for d in DAYS)
-        sec.append(f'<section class="card"><h2>Opening hours</h2><div class="hours">{rows}</div></section>')
+    rows = "".join(f'<span data-day="{d}">{d.capitalize()}</span><span data-day="{d}">{", ".join(fmt_slot(x) for x in (g.get("hours") or {}).get(d, [])) or "Closed"}</span>' for d in DAYS)
+    sec.append(f'<section class="card"{"" if g.get("hours") else " hidden"}><h2>Opening hours</h2><div class="hours" id="hours">{rows}</div></section>')
+
+    blurb = g.get("siteBlurb")
+    if blurb and g.get("website"):
+        sec.append(f'<section class="card"><h2>In their words</h2><blockquote class="quote">{e(blurb)}</blockquote><a class="note" href="{e(g["website"])}" target="_blank" rel="noopener">From {e(src_label(g["website"]).split("/")[0])} →</a></section>')
+    sec.append(f'<section class="card" id="aboutSec"{"" if g.get("description") else " hidden"}><h2>About the club</h2><p class="desc" id="about">{e(g.get("description") or "")}</p></section>')
     if g.get("specialities"):
         sec.append('<section class="card"><h2>Good for</h2><div class="tags">' + "".join(f'<span class="tag">{e(SPEC.get(k, k))}</span>' for k in g["specialities"]) + "</div></section>")
     amen = [AMEN.get(k, k) for k, v in (g.get("amenities") or {}).items() if v]
     if amen:
         sec.append('<section class="card"><h2>Amenities</h2><div class="tags">' + "".join(f'<span class="tag">{e(a)}</span>' for a in amen) + "</div></section>")
-    if g.get("description"):
-        sec.append(f'<section class="card"><h2>About the club</h2><p class="desc">{e(g["description"])}</p></section>')
 
-    near = sorted((x for x in gyms if x["id"] != g["id"]), key=lambda x: miles((g["lat"], g["lng"]), (x["lat"], x["lng"])))[:5]
+    sec.append(f"""<section class="card"><h2>Ask {e(g["name"])}</h2><p class="note">Questions about classes, HYROX coaching or the intro offer? Send it here.</p>
+<form class="ask" id="askForm" novalidate>
+  <div class="row2"><input id="askName" placeholder="Your name" autocomplete="name" maxlength="120" aria-label="Your name"><input id="askEmail" type="email" required placeholder="you@example.com" autocomplete="email" aria-label="Your email"></div>
+  <textarea id="askMsg" rows="3" maxlength="1500" placeholder="Hi! Do you run HYROX classes for beginners?" aria-label="Your question"></textarea>
+  <div class="row"><button class="pillbtn accent" type="submit">Send question</button><span class="formnote" id="askNote" aria-live="polite"></span></div>
+</form></section>""")
+
+    near = sorted((x for x in gyms if x["id"] != g["id"]), key=lambda x: miles((g["lat"], g["lng"]), (x["lat"], x["lng"])))[:6]
     sec.append('<section class="card"><h2>Nearby clubs</h2><ul class="near">' + "".join(
-        f'<li><a href="../{slug(x["name"])}/{suffix}"><b>{e(x["name"])}</b><span>{miles((g["lat"], g["lng"]), (x["lat"], x["lng"])):.1f} mi · {e(x["city"])}</span></a></li>' for x in near) + "</ul></section>")
+        f'<li><a href="{root}clubs/{slug(x["name"])}/{suffix}"><b>{e(x["name"])}</b><span>{miles((g["lat"], g["lng"]), (x["lat"], x["lng"])):.1f} mi · {e(x["city"])}</span></a></li>' for x in near)
+        + f'</ul><a class="note" href="{root}cities/{slug(g["city"])}/{suffix}">All HYROX clubs in {e(g["city"])} →</a></section>')
 
     tags = '<span class="tag official">Official HYROX Training Club</span>' + ('<span class="tag">HTCx certified</span>' if g.get("htcx") else "") + f'<span class="tag">{e(type_label(g["type"]))}</span>'
     ld = {"@context": "https://schema.org", "@type": "SportsActivityLocation", "name": g["name"],
-          "address": {"@type": "PostalAddress", "streetAddress": g["street"], "addressLocality": g["city"], "addressRegion": "NC", "postalCode": g.get("zip") or ""},
+          "address": {"@type": "PostalAddress", "streetAddress": g["street"], "addressLocality": g["city"], "addressRegion": "NC", "postalCode": g.get("zip") or "", "addressCountry": "US"},
           "geo": {"@type": "GeoCoordinates", "latitude": g["lat"], "longitude": g["lng"]}}
     if g.get("phone"):
         ld["telephone"] = "+1" + g["phone"]
@@ -178,67 +269,187 @@ def page(g, gyms, asof, home, suffix):
     same = [url.format(g[k]) for k, _, url in SOCIAL if g.get(k)]
     if same:
         ld["sameAs"] = same
+    if g.get("hours"):
+        ld["openingHoursSpecification"] = [{"@type": "OpeningHoursSpecification", "dayOfWeek": d.capitalize(), "opens": sl.split("-")[0], "closes": sl.split("-")[1]} for d in DAYS for sl in g["hours"].get(d, [])]
+    crumbs_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "HYROX clubs", "item": f"https://{DOMAIN}/clubs/"},
+        {"@type": "ListItem", "position": 2, "name": g["city"], "item": f"https://{DOMAIN}/cities/{slug(g['city'])}/"},
+        {"@type": "ListItem", "position": 3, "name": g["name"], "item": f"https://{DOMAIN}/clubs/{s}/"}]}
     deal = f' Intro offer: {g["deals"][0]["text"]}.' if g["deals"] else ""
-    meta = f'{g["name"]} is an official HYROX Training Club in {g["city"]}, NC. Address, phone, hours, prices and links.{deal}'
+    meta = f'{g["name"]} is an official HYROX Training Club in {g["city"]}, NC. Address, phone, hours, prices, HYROX classes and links.{deal}'
+    data = {k: g.get(k) for k in ("id", "name", "phone", "email", "website", "bookingUrl", "hours", "deals", "prices", "description", "instagram", "links")}
 
-    return f"""<title>{e(g["name"])} · HYROX club in {e(g["city"])}, NC · HYROX RDU</title>
+    return f"""<title>{e(g["name"])} · HYROX gym in {e(g["city"])}, NC · HYROX RDU</title>
 <meta name="description" content="{e(meta[:300])}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="../../assets/site.css">
+<link rel="canonical" href="https://{DOMAIN}/clubs/{s}/">
+{FONTS}
+<link rel="stylesheet" href="{root}assets/site.css">
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(ld).replace("</", "<\\/")}</script>
+<script type="application/ld+json">{json.dumps(crumbs_ld).replace("</", "<\\/")}</script>
+<script type="application/json" id="gymdata">{json.dumps(data).replace("</", "<\\/")}</script>
+{config}
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="{root}assets/rdu.js"></script>
 
-<header class="topnav gut"><nav class="navpill wrap" aria-label="Main">
-  <a class="brand" href="{home}"><img src="../../brand/hyroxrdu-wordmark-on-light-800.png" alt="HYROX RDU" width="800" height="95" style="height:28px;width:auto;display:block"></a>
-  <div class="navlinks"><a href="{home}#clubs">All clubs</a><a href="{home}account/{suffix}">Account</a></div>
-</nav></header>
+{nav(root, suffix)}
 
 <main class="gut"><div class="wrap" style="display:grid;gap:22px">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="{home}#clubs">All clubs</a><span aria-hidden="true">/</span><span>{e(g["county"])} County</span><span aria-hidden="true">/</span><span aria-current="page">{e(g["name"])}</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{root}clubs/{suffix}">All clubs</a><span aria-hidden="true">/</span><a href="{root}cities/{slug(g["city"])}/{suffix}">{e(g["city"])}</a><span aria-hidden="true">/</span><span aria-current="page">{e(g["name"])}</span></nav>
   <section class="clubhero">
     <div class="tags">{tags}</div>
     <h1>{e(g["name"])}</h1>
     <div class="where">{e(addr)} · {e(g["county"])} County</div>
     <div class="status" id="status" hidden></div>
+    <div class="ownernote" id="ownerNote" hidden>✓ Updated by the club</div>
     <div class="acts">{"".join(acts)}</div>
   </section>
+  {hx}
   <div class="grid2">{"".join(sec)}</div>
-  <p class="note">Own this club? <a href="{home}owners/{suffix}">Claim your listing</a> to update prices, offers and hours.</p>
+  <p class="note">Own this club? <a href="{root}owners/{suffix}">Claim your listing</a> to update prices, offers and hours.</p>
 </div></main>
 
-<footer class="gut"><div class="wrap">HYROX RDU is an independent community guide and is not affiliated with HYROX. Club details come from the official HYROX finder and each club's own website.</div></footer>
-<div class="toast" id="toast" role="status" hidden></div>
+{FOOTER}
+<script src="{root}assets/search.js"></script>
+<script src="{root}assets/club.js"></script>
+"""
+
+
+def club_card(x, root, suffix):
+    L = x.get("links") or {}
+    tags = (["HYROX classes"] if L.get("hyrox") else []) + (["Free trial"] if L.get("trial") else []) + (["Prices online"] if x["prices"] else []) + [type_label(x["type"])]
+    return (f'<a class="ccard" href="{root}clubs/{slug(x["name"])}/{suffix}"><h3>{e(x["name"])}</h3><span class="a">{e(x["street"])}, {e(x["city"])}</span>'
+            + (f'<span class="d">{e(x["deals"][0]["text"][:110])}</span>' if x["deals"] else "")
+            + '<span class="tags">' + "".join(f'<span class="tag">{e(t)}</span>' for t in tags) + '</span><span class="more">View club →</span></a>')
+
+
+def city_page(city, gyms, root, suffix, config):
+    here = sorted([g for g in gyms if g["city"] == city], key=lambda g: (-len(g["deals"]), g["name"]))
+    lat = sum(g["lat"] for g in here) / len(here); lng = sum(g["lng"] for g in here) / len(here)
+    cities = {}
+    for g in gyms:
+        cities.setdefault(g["city"], []).append(g)
+    near = sorted((c for c in cities if c != city), key=lambda c: miles((lat, lng), (cities[c][0]["lat"], cities[c][0]["lng"])))[:10]
+    deals = sum(1 for g in here if g["deals"]); hx = sum(1 for g in here if (g.get("links") or {}).get("hyrox"))
+    n = len(here); s = slug(city)
+    lede = (f'{n} official HYROX Training Club{"s" if n != 1 else ""} in {e(city)}'
+            + (f', {deals} with an intro deal' if deals else "") + (f' and {hx} with a dedicated HYROX class page' if hx else "")
+            + ". Compare offers, prices and hours, then go straight to the club to book.")
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": f"HYROX gyms in {city}, NC",
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"https://{DOMAIN}/clubs/{slug(g['name'])}/", "name": g["name"]} for i, g in enumerate(here)]}
+    return f"""<title>HYROX gyms in {e(city)}, NC · {n} official clubs · HYROX RDU</title>
+<meta name="description" content="Every official HYROX Training Club in {e(city)}, NC: {n} club{"s" if n != 1 else ""} with intro deals, prices, hours, HYROX classes and links to book.">
+<link rel="canonical" href="https://{DOMAIN}/cities/{s}/">
+{FONTS}
+<link rel="stylesheet" href="{root}assets/site.css">
+<style>{CSS}</style>
+<script type="application/ld+json">{json.dumps(ld).replace("</", "<\\/")}</script>
+
+{nav(root, suffix)}
+
+<main class="gut"><div class="wrap" style="display:grid;gap:26px">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{root}clubs/{suffix}">All clubs</a><span aria-hidden="true">/</span><span aria-current="page">{e(city)}</span></nav>
+  <section class="clubhero">
+    <div class="eyebrow">{e(here[0]["county"])} County · North Carolina</div>
+    <h1>HYROX gyms in {e(city)}</h1>
+    <p class="lede">{lede}</p>
+    <div class="btnrow"><a class="pillbtn accent" href="{root}#city-{s}">See them on the map</a><a class="pillbtn ghost" href="{root}clubs/{suffix}">Every NC club</a></div>
+  </section>
+  <div class="cgrid">{"".join(club_card(g, root, suffix) for g in here)}</div>
+  <section style="display:grid;gap:12px"><h2>Nearby cities</h2><div class="chips">{"".join(f'<a class="chip" href="{root}cities/{slug(c)}/{suffix}">{e(c)}<span>{len(cities[c])}</span></a>' for c in near)}</div></section>
+</div></main>
+
+{FOOTER}
+<script src="{root}assets/search.js"></script>
+"""
+
+
+def directory_page(gyms, root, suffix, config):
+    cities = {}
+    for g in sorted(gyms, key=lambda g: g["name"].lower()):
+        cities.setdefault(g["city"], []).append(g)
+    order = sorted(cities, key=lambda c: (-len(cities[c]), c))
+    groups = "".join(
+        f'<section class="dir" data-city="{e(c.lower())}"><h2 id="{slug(c)}"><a href="{root}cities/{slug(c)}/{suffix}" style="text-decoration:none">{e(c)}</a> <span class="muted" style="font-size:22px">{len(cities[c])}</span></h2><ul class="dirlist">'
+        + "".join(f'<li data-q="{e((x["name"] + " " + x["city"] + " " + (x.get("zip") or "") + " " + x["county"]).lower())}"><a href="{root}clubs/{slug(x["name"])}/{suffix}"><b>{e(x["name"])}</b><span>{e(x["street"])}</span>{f"<span class=d>{e(x['deals'][0]['text'][:80])}</span>" if x["deals"] else ""}</a></li>' for x in cities[c])
+        + "</ul></section>" for c in order)
+    return f"""<title>Every HYROX gym in North Carolina · {len(gyms)} official clubs · HYROX RDU</title>
+<meta name="description" content="The full list of {len(gyms)} official HYROX Training Clubs in North Carolina, by city: Raleigh, Durham, Chapel Hill, Charlotte, Wilmington and more.">
+<link rel="canonical" href="https://{DOMAIN}/clubs/">
+{FONTS}
+<link rel="stylesheet" href="{root}assets/site.css">
+<style>{CSS}</style>
+
+{nav(root, suffix, "dir")}
+
+<main class="gut"><div class="wrap" style="display:grid;gap:24px">
+  <section class="clubhero">
+    <div class="eyebrow">Directory</div>
+    <h1>Every HYROX gym in North Carolina</h1>
+    <p class="lede">{len(gyms)} official HYROX Training Clubs across {len(cities)} cities. Filter the list, open a city, or jump to a club page.</p>
+    <input id="filter" type="search" placeholder="Filter by club, city, county or ZIP" aria-label="Filter clubs" style="max-width:520px">
+  </section>
+  <div class="chips">{"".join(f'<a class="chip" href="#{slug(c)}">{e(c)}<span>{len(cities[c])}</span></a>' for c in order)}</div>
+  <p class="note" id="none" hidden>No clubs match. Try a city name or ZIP.</p>
+  {groups}
+</div></main>
+
+{FOOTER}
+<script src="{root}assets/search.js"></script>
 <script>
 (() => {{
-  const H = {json.dumps(g.get("hours") or None)};
-  const D = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
-  const now = new Date(), today = D[now.getDay()], mins = now.getHours() * 60 + now.getMinutes();
-  document.querySelectorAll(`[data-day="${{today}}"]`).forEach(x => x.classList.add("today"));
-  if (H) {{
-    const toM = t => {{ const [a, b] = t.split(":").map(Number); return a * 60 + b; }};
-    const open = (H[today] || []).some(s => {{ const [a, b] = s.split("-"); return mins >= toM(a) && mins < (toM(b) || 1440); }});
-    const st = document.getElementById("status"); st.hidden = false; st.className = "status" + (open ? " open" : "");
-    st.textContent = open ? "Open now" : "Closed right now";
-  }}
-  const toast = m => {{ const t = document.getElementById("toast"); t.textContent = m; t.hidden = false; setTimeout(() => t.hidden = true, 2200); }};
-  document.getElementById("share").onclick = async () => {{
-    try {{ if (navigator.share) {{ await navigator.share({{ title: {json.dumps(g["name"])}, url: location.href }}); return; }} }} catch {{}}
-    try {{ await navigator.clipboard.writeText(location.href); toast("Link copied"); }} catch {{ toast(location.href); }}
+  const f = document.getElementById("filter");
+  f.oninput = () => {{
+    const w = f.value.trim().toLowerCase().split(/\\s+/).filter(Boolean); let any = false;
+    document.querySelectorAll(".dir").forEach(sec => {{
+      let n = 0;
+      sec.querySelectorAll("li").forEach(li => {{ const ok = w.every(x => li.dataset.q.includes(x)); li.hidden = !ok; n += ok; }});
+      sec.hidden = !n; any = any || n > 0;
+    }});
+    document.getElementById("none").hidden = any;
   }};
 }})();
 </script>
 """
 
 
-def build(site_dir, head, home="../../", suffix=""):
+def city_links(gyms, root="", suffix=""):
+    """Static 'browse by city' links for the home page."""
+    cities = {}
+    for g in gyms:
+        cities[g["city"]] = cities.get(g["city"], 0) + 1
+    return "".join(f'<a class="citychip" href="{root}cities/{slug(c)}/{suffix}">{e(c)}<span>{n}</span></a>' for c, n in sorted(cities.items(), key=lambda kv: (-kv[1], kv[0])))
+
+
+DOMAIN = "hyroxrdu.com"
+
+
+def build(site_dir, head, config="", root="../../", suffix="", domain="hyroxrdu.com"):
+    global DOMAIN
+    DOMAIN = domain
     data = json.load(open(os.path.join(site_dir, "data", "gyms.json"), encoding="utf-8"))
     gyms = data["gyms"]
     slugs = [slug(g["name"]) for g in gyms]
     assert len(set(slugs)) == len(slugs), "two clubs share a page address"
+
+    def out(rel, text, title=None):
+        h = head
+        if title:
+            h = h.replace('<meta property="og:title" content="HYROX RDU">', f'<meta property="og:title" content="{e(title)}">')
+        path = os.path.join(site_dir, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        open(path, "w", encoding="utf-8").write(h + text + "\n</body>\n</html>\n")
+
     for g in gyms:
-        h = head.replace('<meta property="og:title" content="HYROX RDU">', f'<meta property="og:title" content="{e(g["name"])} · HYROX RDU">')
-        out = os.path.join(site_dir, "clubs", slug(g["name"]), "index.html")
-        os.makedirs(os.path.dirname(out), exist_ok=True)
-        open(out, "w", encoding="utf-8").write(h + page(g, gyms, data["asOf"], home, suffix) + "\n</body>\n</html>\n")
-    return len(gyms)
+        out(f"clubs/{slug(g['name'])}/index.html", club_page(g, gyms, data["asOf"], root, suffix, config), f"{g['name']} · HYROX RDU")
+    cities = sorted({g["city"] for g in gyms})
+    for c in cities:
+        out(f"cities/{slug(c)}/index.html", city_page(c, gyms, root, suffix, config), f"HYROX gyms in {c}, NC")
+    out("clubs/index.html", directory_page(gyms, root[3:] if root.startswith("../") else root, suffix, config), "Every HYROX gym in North Carolina")
+
+    urls = [f"https://{DOMAIN}/", f"https://{DOMAIN}/clubs/", f"https://{DOMAIN}/race/"]
+    urls += [f"https://{DOMAIN}/cities/{slug(c)}/" for c in cities] + [f"https://{DOMAIN}/clubs/{s}/" for s in slugs]
+    open(os.path.join(site_dir, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                                       + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    open(os.path.join(site_dir, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /account/\nDisallow: /owners/\nSitemap: https://{DOMAIN}/sitemap.xml\n")
+    return len(gyms), len(cities)

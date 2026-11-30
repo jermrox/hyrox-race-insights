@@ -73,12 +73,13 @@ for name in ("account", "owners", "privacy"):
 
 # One page per club
 import build_clubs
-print("club pages:", build_clubs.build(SITE_DIR, HEAD))
+print("club and city pages:", build_clubs.build(SITE_DIR, HEAD, CONFIG_TAG, domain=SITE["domain"]))
+CITY_LINKS = build_clubs.city_links(json.load(open(os.path.join(SITE_DIR, "data", "gyms.json")))["gyms"])
 
 # Club finder (home page)
 page = read("gyms_page.tpl.html")
 page = page.replace("/*LEAFLET_CSS*/", read("leaflet.css") + "\n" + read("mc.css"))
-page = page.replace("<!--SITE_CONFIG-->", "")
+page = page.replace("<!--SITE_CONFIG-->", "").replace("<!--CITY_LINKS-->", CITY_LINKS)
 page = page.replace("<script>window.SITE = Object.assign(", f"<script>window.SITE = {json.dumps(SITE)}; window.SITE = Object.assign(", 1)
 page = page.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
 write(os.path.join(SITE_DIR, "index.html"), HEAD + page + FOOT)

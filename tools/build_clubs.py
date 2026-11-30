@@ -171,7 +171,7 @@ def nav(root, suffix, current=""):
     return f"""<header class="topnav gut"><nav class="navpill wrap" aria-label="Main">
   <a class="brand" href="{root}"><img src="{root}brand/hyroxrdu-wordmark-on-light-800.png" alt="HYROX RDU home" width="800" height="95" style="height:28px;width:auto;display:block"></a>
   <form class="sitesearch" role="search" data-base="{root}" data-suffix="{suffix}"><input type="search" placeholder="Search clubs or cities" aria-label="Search clubs or cities" autocomplete="off" aria-expanded="false"><div class="sresults" role="listbox" hidden></div></form>
-  <div class="navlinks"><a href="{root}#clubs">Map</a><a href="{root}clubs/{suffix}"{cur("dir")}>All clubs</a><a href="{root}account/{suffix}">Account</a></div>
+  <div class="navlinks"><a href="{root}#clubs">Map</a><a href="{root}clubs/{suffix}"{cur("dir")}>All clubs</a><a href="{root}blog/{suffix}"{cur("blog")}>Blog</a><a href="{root}account/{suffix}">Account</a></div>
 </nav></header>"""
 
 
@@ -453,3 +453,183 @@ def build(site_dir, head, config="", root="../../", suffix="", domain="hyroxrdu.
                                                        + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     open(os.path.join(site_dir, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /account/\nDisallow: /owners/\nSitemap: https://{DOMAIN}/sitemap.xml\n")
     return len(gyms), len(cities)
+
+
+# ---------------------------------------------------------------- blog
+BLOG_CSS = """
+.post { max-width: 760px; display: grid; gap: 16px; font-size: 18px; line-height: 1.65; color: #e4e4ea; }
+.post h2 { font-size: 40px; margin-top: 18px; color: #fff; } .post h3 { font-size: 28px; color: #fff; }
+.post a { color: var(--accent); } .post ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.post p { margin: 0; } .post strong { color: #fff; }
+.meta { color: var(--muted); font-size: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.pcard { display: grid; gap: 10px; align-content: start; padding: 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
+.pcard:hover { border-color: var(--accent); transform: translateY(-3px); }
+.pcard h3 { font-size: 30px; } .pcard p { margin: 0; color: #cfcfd6; }
+.races { display: grid; gap: 8px; }
+.race { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.race .dt { font-family: var(--font-display); font-size: 26px; line-height: 0.95; color: var(--accent); }
+.race .dt small { display: block; font-family: var(--font-body); font-size: 12px; color: var(--muted); }
+.race b { font-weight: 700; } .race .s { color: var(--muted); font-size: 13px; }
+.race a { white-space: nowrap; font-weight: 800; font-size: 14px; }
+.band { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 999px; background: var(--raised); color: var(--muted); margin-left: 6px; }
+.band.drive { background: var(--accent); color: var(--accent-fg); }
+.feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.feed li { padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 4px; }
+.feed .t { font-weight: 700; } .feed .s { color: var(--muted); font-size: 13px; } .feed .x { color: #cfcfd6; font-size: 14px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); } .race { grid-template-columns: 70px minmax(0, 1fr); } .race > a { grid-column: 2; } }
+"""
+
+
+def md_to_html(md):
+    def inline(t):
+        t = e(t)
+        t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+        t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}"{" target=_blank rel=noopener" if m.group(2).startswith("http") else ""}>{m.group(1)}</a>', t)
+        return t
+    out, lst = [], []
+    for block in re.split(r"\n\s*\n", md.strip()):
+        lines = block.strip().splitlines()
+        if all(re.match(r"\s*[-*] ", l) for l in lines):
+            out.append("<ul>" + "".join(f"<li>{inline(re.sub(r'^\s*[-*] ', '', l))}</li>" for l in lines) + "</ul>")
+        elif lines[0].startswith("### "):
+            out.append(f"<h3>{inline(lines[0][4:])}</h3>" + (f"<p>{inline(' '.join(lines[1:]))}</p>" if lines[1:] else ""))
+        elif lines[0].startswith("## "):
+            out.append(f"<h2>{inline(lines[0][3:])}</h2>" + (f"<p>{inline(' '.join(lines[1:]))}</p>" if lines[1:] else ""))
+        else:
+            out.append(f"<p>{inline(' '.join(lines))}</p>")
+    return "\n".join(out)
+
+
+def load_posts(content_dir):
+    posts = []
+    if not os.path.isdir(content_dir):
+        return posts
+    for f in sorted(os.listdir(content_dir)):
+        if not f.endswith(".md"):
+            continue
+        raw = open(os.path.join(content_dir, f), encoding="utf-8").read()
+        m = re.match(r"---\n(.*?)\n---\n(.*)", raw, re.S)
+        if not m:
+            continue
+        meta = dict(re.findall(r"^(\w+):\s*(.+)$", m.group(1), re.M))
+        meta["slug"] = f[:-3]
+        meta["body"] = m.group(2)
+        if meta.get("draft", "").lower() != "true":
+            posts.append(meta)
+    return sorted(posts, key=lambda p: p.get("date", ""), reverse=True)
+
+
+def fmt_day(iso):
+    d = __import__("datetime").date.fromisoformat(iso)
+    return d.strftime("%-d %b %Y")
+
+
+def race_rows(races, root, limit=None):
+    rows = []
+    for r in races[:limit]:
+        d = __import__("datetime").date.fromisoformat(r["start"])
+        rows.append(f'<div class="race"><div class="dt">{d.strftime("%-d %b")}<small>{d.year}</small></div><div><b>{e(r["name"])}</b>'
+                    f'<span class="band {"drive" if r["band"] == "drive" else ""}">{e(r["band"])}</span><div class="s">{e(r["city"])} · about {r["miles"]:,} mi from Raleigh</div></div>'
+                    f'<a href="{e(r["url"])}" target="_blank" rel="noopener">Tickets →</a></div>')
+    return '<div class="races">' + "".join(rows) + "</div>"
+
+
+def feed_rows(items, gyms_by_id, root, suffix, limit=12):
+    li = []
+    for p in items[:limit]:
+        g = gyms_by_id.get(p["clubId"])
+        club = f'<a href="{root}clubs/{slug(g["name"])}/{suffix}">{e(p["club"])}</a>' if g else e(p["club"])
+        li.append(f'<li><a class="t" href="{e(p["url"])}" target="_blank" rel="noopener">{e(p["title"])}</a>'
+                  f'<span class="s">{club} · {e(p["city"])}{" · " + fmt_day(p["date"]) if p.get("date") else ""}</span>'
+                  + (f'<span class="x">{e(p["excerpt"])}</span>' if p.get("excerpt") else "") + "</li>")
+    return '<ul class="feed">' + "".join(li) + "</ul>" if li else '<p class="muted">No club posts found this week.</p>'
+
+
+def blog_index(posts, news, gyms, root, suffix):
+    by_id = {g["id"]: g for g in gyms}
+    drive = [r for r in news.get("races", []) if r["band"] == "drive"]
+    other = [r for r in news.get("races", []) if r["band"] != "drive"]
+    cards = "".join(f'<a class="pcard" href="{root}blog/{p["slug"]}/{suffix}"><span class="meta">{fmt_day(p["date"])}{" · " + e(p["tag"]) if p.get("tag") else ""}</span><h3>{e(p["title"])}</h3><p>{e(p.get("summary", ""))}</p><span class="more" style="font-weight:800">Read →</span></a>' for p in posts)
+    return f"""<title>HYROX RDU Blog · HYROX news, races and club updates for North Carolina</title>
+<meta name="description" content="HYROX news for Raleigh, Durham and North Carolina: races you can drive to, new club deals, and HYROX posts from NC clubs.">
+<link rel="canonical" href="https://{DOMAIN}/blog/">
+{FONTS}
+<link rel="stylesheet" href="{root}assets/site.css">
+<style>{CSS}{BLOG_CSS}</style>
+
+{nav(root, suffix, "blog")}
+
+<main class="gut"><div class="wrap" style="display:grid;gap:30px">
+  <section class="clubhero">
+    <div class="eyebrow">The HYROX RDU blog</div>
+    <h1>HYROX news for North Carolina</h1>
+    <p class="lede">Races you can drive to, new deals at Triangle clubs, and what NC HYROX clubs are posting. Updated every week{f" · last crawl {fmt_day(news['asOf'])}" if news.get("asOf") else ""}.</p>
+  </section>
+  {f'<div class="pgrid">{cards}</div>' if cards else ""}
+  <div class="cols">
+    <section style="display:grid;gap:12px"><h2>Races you can drive to</h2>{race_rows(drive, root) if drive else '<p class="muted">No races within driving distance on the calendar right now.</p>'}
+      {f'<h2 style="margin-top:14px">More North American races</h2>{race_rows(other, root, 10)}' if other else ""}
+      <p class="note">Race list from the official HYROX calendar. Tickets and dates are on hyrox.com.</p></section>
+    <section style="display:grid;gap:12px"><h2>From NC clubs</h2>{feed_rows(news.get("clubPosts", []), by_id, root, suffix)}
+      <p class="note">HYROX posts and pages from North Carolina clubs' own websites. Headlines link to the club.</p></section>
+  </div>
+</div></main>
+
+{FOOTER}
+<script src="{root}assets/search.js"></script>
+"""
+
+
+def blog_post(p, news, gyms, root, suffix):
+    drive = [r for r in news.get("races", []) if r["band"] == "drive"][:4]
+    ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": p["date"],
+          "description": p.get("summary", ""), "publisher": {"@type": "Organization", "name": "HYROX RDU"}, "mainEntityOfPage": f"https://{DOMAIN}/blog/{p['slug']}/"}
+    body = md_to_html(p["body"].replace("{root}", root).replace("{suffix}", suffix))
+    return f"""<title>{e(p["title"])} · HYROX RDU</title>
+<meta name="description" content="{e(p.get("summary", "")[:300])}">
+<link rel="canonical" href="https://{DOMAIN}/blog/{p["slug"]}/">
+{FONTS}
+<link rel="stylesheet" href="{root}assets/site.css">
+<style>{CSS}{BLOG_CSS}</style>
+<script type="application/ld+json">{json.dumps(ld).replace("</", "<\\/")}</script>
+
+{nav(root, suffix, "blog")}
+
+<main class="gut"><div class="wrap" style="display:grid;gap:24px">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{root}blog/{suffix}">Blog</a><span aria-hidden="true">/</span><span aria-current="page">{e(p["title"])}</span></nav>
+  <div class="cols">
+    <article class="post"><span class="meta">{fmt_day(p["date"])}{" · " + e(p["tag"]) if p.get("tag") else ""}</span><h1 style="font-size:clamp(44px,6vw,76px)">{e(p["title"])}</h1>{body}</article>
+    <aside style="display:grid;gap:12px"><h2>Races you can drive to</h2>{race_rows(drive, root) if drive else '<p class="muted">None on the calendar right now.</p>'}
+      <a class="pillbtn accent" href="{root}#clubs" style="justify-self:start">Find a club to train at</a></aside>
+  </div>
+</div></main>
+
+{FOOTER}
+<script src="{root}assets/search.js"></script>
+"""
+
+
+def build_blog(site_dir, head, content_dir, root="../", suffix=""):
+    gyms = json.load(open(os.path.join(site_dir, "data", "gyms.json"), encoding="utf-8"))["gyms"]
+    np = os.path.join(site_dir, "data", "news.json")
+    news = json.load(open(np, encoding="utf-8")) if os.path.exists(np) else {}
+    posts = load_posts(content_dir)
+
+    def out(rel, text, title):
+        path = os.path.join(site_dir, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        h = head.replace('<meta property="og:title" content="HYROX RDU">', f'<meta property="og:title" content="{e(title)}">')
+        open(path, "w", encoding="utf-8").write(h + text + "\n</body>\n</html>\n")
+
+    out("blog/index.html", blog_index(posts, news, gyms, root, suffix), "HYROX RDU Blog")
+    sub = "../" + root
+    for p in posts:
+        out(f"blog/{p['slug']}/index.html", blog_post(p, news, gyms, sub, suffix), p["title"])
+    sm = os.path.join(site_dir, "sitemap.xml")
+    if os.path.exists(sm):
+        x = open(sm).read()
+        extra = f"  <url><loc>https://{DOMAIN}/blog/</loc></url>\n" + "".join(f"  <url><loc>https://{DOMAIN}/blog/{p['slug']}/</loc></url>\n" for p in posts)
+        open(sm, "w").write(x.replace("</urlset>", extra + "</urlset>"))
+    return len(posts)

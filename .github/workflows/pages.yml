@@ -49,6 +49,15 @@ jobs:
           npx playwright install --with-deps chromium
           bash tools/refresh_gyms.sh
 
+      - name: Crawl HYROX news for the blog (weekly, or when asked)
+        if: (github.event_name == 'schedule' || inputs.refresh_clubs) && env.BRIGHTDATA_API_KEY != ''
+        continue-on-error: true # a failed crawl keeps last week's news
+        timeout-minutes: 30
+        env:
+          BRIGHTDATA_API_KEY: ${{ secrets.BRIGHTDATA_API_KEY }}
+          BRIGHTDATA_ZONE: ${{ vars.BRIGHTDATA_ZONE || 'web_unlocker1' }}
+        run: python tools/crawl_news.py site/data
+
       - name: Build pages
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}

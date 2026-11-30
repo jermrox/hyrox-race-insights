@@ -603,6 +603,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
       <a href="#clubs">Clubs</a>
       <a id="raceLink" href="#" target="_blank" rel="noopener">Race<span class="long"> analyser</span></a>
       <a href="clubs/" class="hidephone" data-dir>All clubs</a>
+      <a href="blog/" data-blog>Blog</a>
       <a id="acctLink" href="account/" hidden>Sign in</a>
       <a class="navcta" href="#clubs" id="navFind">Find a club</a>
     </div>
@@ -821,7 +822,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
       <img class="footlogo" src="brand/hyroxrdu-wordmark-on-dark-800.png" alt="HYROX RDU" width="800" height="95">
       <p>The independent guide to HYROX training in Raleigh, Durham, Chapel Hill and across North Carolina.</p>
     </div>
-    <div><h4>Explore</h4><ul><li><a href="#clubs">Club finder</a></li><li><a id="raceLink3" href="#">Race analyser</a></li><li><a href="clubs/" data-dir>Every NC club</a></li><li><a href="#cities">Clubs by city</a></li><li><a href="#faq">FAQ</a></li><li><a href="account/">My account</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="#clubs">Club finder</a></li><li><a id="raceLink3" href="#">Race analyser</a></li><li><a href="clubs/" data-dir>Every NC club</a></li><li><a href="#cities">Clubs by city</a></li><li><a href="blog/" data-blog>Blog and races</a></li><li><a href="#faq">FAQ</a></li><li><a href="account/">My account</a></li></ul></div>
     <div><h4>For gyms</h4><ul><li><a href="owners/">Claim your club</a></li><li><a href="owners/">Update prices and offers</a></li><li><a href="https://hyrox-training-finder.hyrox.com/">HYROX finder profile</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="privacy/">Privacy</a></li><li><button type="button" class="inlinelink" id="footAsk">Contact us</button></li></ul></div>
   </div>
@@ -1408,6 +1409,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
     $("area").innerHTML = `<option value="">All counties</option>` + areas.map(a => `<option value="${esc(a)}">${esc(a)} County · ${gyms.filter(g => g.county === a).length}</option>`).join("");
     const sfx = SITE.pageSuffix || "";
     document.querySelectorAll("[data-dir]").forEach(a => a.href = "clubs/" + sfx);
+    document.querySelectorAll("[data-blog]").forEach(a => a.href = "blog/" + sfx);
     if (!$("cityGrid").querySelector("a")) {
       const cc = {}; gyms.forEach(g => cc[g.city] = (cc[g.city] || 0) + 1);
       $("cityGrid").innerHTML = Object.entries(cc).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([c, n]) => `<a class="citychip" href="cities/${slug({ name: c })}/${sfx}">${esc(c)}<span>${n}</span></a>`).join("");

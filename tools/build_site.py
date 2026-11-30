@@ -74,6 +74,7 @@ for name in ("account", "owners", "privacy"):
 # One page per club
 import build_clubs
 print("club and city pages:", build_clubs.build(SITE_DIR, HEAD, CONFIG_TAG, domain=SITE["domain"]))
+print("blog posts:", build_clubs.build_blog(SITE_DIR, HEAD, os.path.join(HERE, "..", "content", "blog")))
 CITY_LINKS = build_clubs.city_links(json.load(open(os.path.join(SITE_DIR, "data", "gyms.json")))["gyms"])
 
 # Club finder (home page)

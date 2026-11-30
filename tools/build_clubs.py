@@ -80,6 +80,10 @@ CSS = """
 .offers { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .offers li { padding: 14px 16px; border-radius: 12px; background: var(--raised); border-left: 4px solid var(--accent); font-weight: 600; }
 .offers.p li { border-left-color: #8ab4ff; }
+.plans { width: 100%; border-collapse: collapse; }
+.plans th, .plans td { padding: 12px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 600; vertical-align: top; }
+.plans td { text-align: right; white-space: nowrap; font-family: var(--font-display); font-weight: 400; font-size: 24px; color: var(--accent); padding-left: 14px; }
+.plans tr:last-child th, .plans tr:last-child td { border-bottom: 0; }
 .offers a { font-size: 12px; font-weight: 500; color: var(--muted); }
 .kv { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px 14px; margin: 0; }
 .kv dt { color: var(--muted); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 2px; }
@@ -220,9 +224,19 @@ def club_page(g, gyms, asof, root, suffix, config):
     sec = []
     sec.append(f'<section class="card" id="dealsSec"{"" if g["deals"] else " hidden"}><h2>Intro deals</h2><ul class="offers" id="deals">' + "".join(
         f'<li>{e(d["text"])}<br><a href="{e(d["source"])}" target="_blank" rel="noopener">Source: {e(src_label(d["source"]))}</a></li>' for d in g["deals"]) + "</ul></section>")
-    pr = ('<ul class="offers p">' + "".join(f'<li>{e(p["text"])}<br><a href="{e(p["source"])}" target="_blank" rel="noopener">Source: {e(src_label(p["source"]))}</a></li>' for p in g["prices"]) + "</ul>"
-          if g["prices"] else f'<p class="muted">{"This club does not publish prices online." if g.get("website") else "No website found for this club yet."} {"Their membership page has the details." if L.get("book") else "Call or message them for membership rates."}</p>')
-    sec.append(f'<section class="card"><h2>Prices and packages</h2><div id="prices">{pr}</div><p class="note">From the club\'s own website, checked {e(asof)}. Prices change, so confirm with the club.</p></section>')
+    st = g.get("plansStatus", "unreviewed")
+    memb = f' <a href="{e(L["book"])}" target="_blank" rel="noopener">Their membership page →</a>' if L.get("book") else ""
+    if st == "verified" and g.get("plans"):
+        pr = ('<table class="plans"><tbody>' + "".join(f'<tr><th scope="row">{e(p["name"])}</th><td>{e(p["label"])}</td></tr>' for p in g["plans"]) + "</tbody></table>"
+              f'<p class="note">✓ Checked {e(g.get("plansChecked", asof))} against <a href="{e(g["plansSource"])}" target="_blank" rel="noopener">{e(src_label(g["plansSource"]))}</a>. Prices change, so confirm with the club before you sign up. <a href="#askForm">Spot a wrong price?</a></p>')
+    else:
+        msg = {"chain": "Pricing is set by each studio. The brand's website shows national offers that may not match this location, so we don't list them. Ask the studio for its rates.",
+               "held": "We found prices on their website but couldn't confirm they're current, so we're not showing them yet.",
+               "none-published": "This club doesn't publish membership prices online. Call or message them for rates.",
+               "no-website": "No website found for this club yet. Call them for membership rates.",
+               "unreachable": "We couldn't reach this club's website to check prices. Call or message them for rates."}.get(st, "We haven't verified this club's prices yet. Call or message them for rates.")
+        pr = f'<p class="muted">{msg}{memb}</p>'
+    sec.append(f'<section class="card"><h2>Membership prices</h2><div id="prices">{pr}</div></section>')
 
     kv = [f'<dt>Address</dt><dd>{e(addr)}<br><a href="{e(dirs)}" target="_blank" rel="noopener">Get directions</a></dd>']
     if g.get("phone"):
@@ -322,7 +336,7 @@ def club_page(g, gyms, asof, root, suffix, config):
 
 def club_card(x, root, suffix):
     L = x.get("links") or {}
-    tags = (["HYROX classes"] if L.get("hyrox") else []) + (["Free trial"] if L.get("trial") else []) + (["Prices online"] if x["prices"] else []) + [type_label(x["type"])]
+    tags = (["HYROX classes"] if L.get("hyrox") else []) + (["Free trial"] if L.get("trial") else []) + (["Verified prices"] if x["prices"] else []) + [type_label(x["type"])]
     return (f'<div class="ccard"><a class="cover" href="{root}clubs/{slug(x["name"])}/{suffix}" aria-label="{e(x["name"])}"></a><h3>{e(x["name"])}</h3><span class="a">{e(x["street"])}, {e(x["city"])}</span>'
             + (f'<span class="d">{e(x["deals"][0]["text"][:110])}</span>' if x["deals"] else "")
             + '<span class="tags">' + "".join(f'<span class="tag">{e(t)}</span>' for t in tags) + '</span>'

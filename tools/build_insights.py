@@ -59,7 +59,7 @@ def metrics(gyms):
     online = [("Website", sum(1 for g in gyms if g.get("website"))), ("Phone", sum(1 for g in gyms if g.get("phone"))),
               ("Instagram", sum(1 for g in gyms if g.get("instagram"))), ("Booking or membership page", sum(1 for g in gyms if g.get("bookingUrl") or L(g, "book"))),
               ("HYROX class page", sum(1 for g in gyms if L(g, "hyrox"))), ("Intro offer", sum(1 for g in gyms if g["deals"])),
-              ("Free trial or drop-in", sum(1 for g in gyms if L(g, "trial"))), ("Prices published", sum(1 for g in gyms if g["prices"])),
+              ("Free trial or drop-in", sum(1 for g in gyms if L(g, "trial"))), ("Verified prices", sum(1 for g in gyms if g["prices"])),
               ("Opening hours", len(hours)), ("Class schedule", sum(1 for g in gyms if L(g, "schedule")))]
     rows = []
     for c, gs in cities.items():
@@ -126,7 +126,7 @@ def page(gyms, asof, root, suffix, domain):
   <h2 id="c5">Every city</h2>
   <p class="muted" style="margin:0">Sort by any column. Offers counts clubs with an intro offer or a free trial or drop-in page.</p>
   <div class="tablewrap"><table class="ttable" id="ctab">
-    <thead><tr><th scope="col"><button type="button" data-k="0">City</button></th><th scope="col" aria-sort="descending"><button type="button" data-k="1">Clubs</button></th><th scope="col"><button type="button" data-k="2">Offers</button></th><th scope="col"><button type="button" data-k="3">HYROX pages</button></th><th scope="col"><button type="button" data-k="4">Prices online</button></th><th scope="col"><button type="button" data-k="5">Independent</button></th></tr></thead>
+    <thead><tr><th scope="col"><button type="button" data-k="0">City</button></th><th scope="col" aria-sort="descending"><button type="button" data-k="1">Clubs</button></th><th scope="col"><button type="button" data-k="2">Offers</button></th><th scope="col"><button type="button" data-k="3">HYROX pages</button></th><th scope="col"><button type="button" data-k="4">Verified prices</button></th><th scope="col"><button type="button" data-k="5">Independent</button></th></tr></thead>
     <tbody>{table}</tbody></table></div>
 </section>
 <p class="note">Counts come from the club data behind this site: the public HYROX Training Club finder for locations, types and hours, and each club's own website for offers, prices and links. Checked {e(asof)}.</p>
@@ -152,7 +152,7 @@ def page(gyms, asof, root, suffix, domain):
 })();
 </script>"""
     return f"""<title>HYROX in North Carolina by the numbers · {n} clubs, {M["cities"]} cities · HYROX RDU</title>
-<meta name="description" content="The NC HYROX index: {n} official HYROX Training Clubs in {M['cities']} cities. Clubs by city and type, intro offers, HYROX class pages, prices online and opening hours.">
+<meta name="description" content="The NC HYROX index: {n} official HYROX Training Clubs in {M['cities']} cities. Clubs by city and type, intro offers, HYROX class pages, verified membership prices and opening hours.">
 <link rel="canonical" href="https://{domain}/insights/">
 {FONTS}
 <link rel="stylesheet" href="{root}assets/site.css">

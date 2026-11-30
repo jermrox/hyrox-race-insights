@@ -86,3 +86,38 @@ def test_insights_metrics_add_up():
     assert sum(v for _, v in M["types"]) == len(gyms)
     assert all(0 <= v <= len(gyms) for _, v in M["online"])
     assert os.path.exists(os.path.join(site, "insights", "index.html"))
+
+
+def test_verified_prices_are_well_formed_and_applied():
+    root = os.path.join(os.path.dirname(__file__), "..")
+    ver = json.load(open(os.path.join(root, "content", "pricing", "verified.json")))
+    gyms = {g["id"]: g for g in json.load(open(os.path.join(root, "site", "data", "gyms.json")))["gyms"]}
+    for gid, v in ver["clubs"].items():
+        assert gid in gyms and v["source"].startswith("http") and v["checked"]
+        for p in v["plans"]:
+            assert p["period"] in ("month", "week", "year", "class", "day", "pack", "once") and 0 < p["price"] < 5000
+        assert gyms[gid]["plansStatus"] == "verified" and len(gyms[gid]["plans"]) == len(v["plans"])
+    # nothing unreviewed is shown
+    for gid, g in gyms.items():
+        if gid not in ver["clubs"]:
+            assert not g.get("plans") and not g.get("prices")
+
+
+def test_price_extractor_reads_names_on_the_same_line():
+    import price_plans
+    md = "### Unlimited\n$169 / month\n\nDrop-in: $20 a class\n\nKids class $65/month\n\n$125/month for 2x a week"
+    plans = price_plans.extract(md, "https://x.com/pricing")
+    names = {(p["name"], p["price"]) for p in plans}
+    assert ("Unlimited", 169.0) in names and ("Drop-in", 20.0) in names
+    assert not any(p["price"] == 65 for p in plans)          # kids pricing is dropped
+    assert ("2x a week", 125.0) in names                      # name after the price
+
+
+def test_club_diff_flags_unofficial():
+    import club_diff, tempfile
+    d = tempfile.mkdtemp()
+    a, b = os.path.join(d, "a.json"), os.path.join(d, "b.json")
+    json.dump({"gyms": [{"id": "1", "name": "A", "city": "X", "finderUrl": "https://hyrox-training-finder.hyrox.com/a"}]}, open(a, "w"))
+    json.dump({"gyms": [{"id": "1", "name": "A", "city": "X", "finderUrl": "https://hyrox-training-finder.hyrox.com/a"}, {"id": "2", "name": "B", "city": "Y", "finderUrl": ""}]}, open(b, "w"))
+    out = club_diff.main(a, b)
+    assert out["added"] == ["B (Y)"] and out["unofficial"] == ["B"]

@@ -1,0 +1,541 @@
+{
+ "_about": "Hand-reviewed membership prices. Each plan was checked against the club's own page on 'checked'. tools/price_plans.py proposes candidates; only clubs listed under 'clubs' show prices on the site.",
+ "clubs": {
+  "HGY_fQLR3JgXhqVpjVVcVdpWMaVof": {
+   "club": "12th State CrossFit",
+   "checked": "2026-11-30",
+   "source": "https://12thstatecrossfit.com/membership-rates/",
+   "plans": [
+    {
+     "name": "Membership, month to month",
+     "price": 215,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "10-class pack",
+     "price": 215,
+     "period": "pack",
+     "note": ""
+    },
+    {
+     "name": "Open gym only (weekdays 10 am–3:15 pm)",
+     "price": 120,
+     "period": "month",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_5JEZ5yizBPdy395Nw8rFhi68w": {
+   "club": "336 CrossFit",
+   "checked": "2026-11-30",
+   "source": "http://336crossfit.com/pricing",
+   "plans": [
+    {
+     "name": "Unlimited",
+     "price": 165,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "10-class punch card",
+     "price": 165,
+     "period": "pack",
+     "note": ""
+    },
+    {
+     "name": "Drop-in",
+     "price": 20,
+     "period": "class",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_2Huswzs9NyZchmCebGoKI6IhV": {
+   "club": "CCL Coastal Performance",
+   "checked": "2026-11-30",
+   "source": "https://coastalfitnesscenternc.com/membership",
+   "plans": [
+    {
+     "name": "Basic membership",
+     "price": 35,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Premium membership",
+     "price": 55,
+     "period": "month",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_vs49rTscMsmVLCBkEneGrS4Cs": {
+   "club": "Courage Fitness Durham",
+   "checked": "2026-11-30",
+   "source": "https://couragefitnessdurham.com/drop-in/",
+   "plans": [
+    {
+     "name": "Drop-in",
+     "price": 25,
+     "period": "class",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_z42zeAMJnx089UrzwG6jjzUJM": {
+   "club": "CrossFit Greenville",
+   "checked": "2026-11-30",
+   "source": "https://www.crossfitgreenville.com/pricing",
+   "plans": [
+    {
+     "name": "HYROX membership",
+     "price": 139,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Month-to-month membership",
+     "price": 189,
+     "period": "month",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_smXDuecZC5CSC1ZmE1ZZUgwzo": {
+   "club": "CrossFit Pineville",
+   "checked": "2026-11-30",
+   "source": "https://www.pinevillecrossfit.com/pricing",
+   "plans": [
+    {
+     "name": "Unlimited",
+     "price": 50,
+     "period": "week",
+     "note": "from"
+    },
+    {
+     "name": "12 classes a month",
+     "price": 155,
+     "period": "month",
+     "note": "from"
+    },
+    {
+     "name": "Open gym",
+     "price": 105,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Drop-in",
+     "price": 20,
+     "period": "class",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_Uh5tDaBfXozZswkWvRddMgyXC": {
+   "club": "CrossFit RDU",
+   "checked": "2026-11-30",
+   "source": "https://crossfitrdu.com/pricing/",
+   "plans": [
+    {
+     "name": "Unlimited",
+     "price": 169,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "3x per week",
+     "price": 149,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "2x per week",
+     "price": 129,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Couples membership",
+     "price": 319,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Beginners (first 3 months)",
+     "price": 199,
+     "period": "month",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_JrJHiHQpuclIRAdwDdI7kmRJf": {
+   "club": "CrossFit Versatile",
+   "checked": "2026-11-30",
+   "source": "https://www.crossfitversatile.com/membership",
+   "plans": [
+    {
+     "name": "Unlimited (CrossFit, HYROX, yoga)",
+     "price": 150,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Couples (two members)",
+     "price": 250,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Each additional family member",
+     "price": 100,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "EMS, firefighters and police",
+     "price": 135,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "10-session punch card (expires after 4 months)",
+     "price": 170,
+     "period": "pack",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_tmxHU8YEcu6kHvncd1Cpu8ElF": {
+   "club": "CrossFit Wreckage",
+   "checked": "2026-11-30",
+   "source": "https://crossfitwreckage.com",
+   "plans": [
+    {
+     "name": "Drop-in",
+     "price": 15,
+     "period": "class",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_uYblWYis0YGbraR87cRF6lKWA": {
+   "club": "Crossfit Carolina Beach",
+   "checked": "2026-11-30",
+   "source": "https://www.crossfitcb.com/memberships",
+   "plans": [
+    {
+     "name": "Open gym",
+     "price": 100,
+     "period": "month",
+     "note": "from"
+    },
+    {
+     "name": "HYROX unlimited",
+     "price": 139,
+     "period": "month",
+     "note": "from"
+    },
+    {
+     "name": "Unlimited",
+     "price": 179,
+     "period": "month",
+     "note": "from"
+    },
+    {
+     "name": "Couples unlimited",
+     "price": 299,
+     "period": "month",
+     "note": "from"
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_7PRxpKxXvS37Lw395T4U6GxjZ": {
+   "club": "Deep Well Athletics",
+   "checked": "2026-11-30",
+   "source": "https://deepwellathletics.com/pricing/",
+   "plans": [
+    {
+     "name": "8x group membership",
+     "price": 139,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "12x group membership",
+     "price": 159,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Unlimited group membership",
+     "price": 179,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Strong60 only",
+     "price": 159,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Small group training",
+     "price": 75,
+     "period": "week",
+     "note": "from"
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_faJBcxk2K1NMMWqcKWgsPZIOM": {
+   "club": "Denver Health and Fitness",
+   "checked": "2026-11-30",
+   "source": "https://denverhealthfitness.com/join-now/",
+   "plans": [
+    {
+     "name": "Memberships",
+     "price": 17,
+     "period": "week",
+     "note": "from"
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_P3WP2IKQDh5nTfiOilhDHurCX": {
+   "club": "E•MOTION Fitness",
+   "checked": "2026-11-30",
+   "source": "https://Www.emotionfitnessandstudio.com",
+   "plans": [
+    {
+     "name": "Intro offer: 15 days unlimited classes",
+     "price": 40,
+     "period": "once",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_BixpFDyHId6iPxxNnwurmn9OH": {
+   "club": "Fitness Destinations",
+   "checked": "2026-11-30",
+   "source": "https://www.fdcharlit.com/pricing",
+   "plans": [
+    {
+     "name": "Month to month",
+     "price": 139,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "6-month agreement (auto-pay)",
+     "price": 119,
+     "period": "month",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_1zihk5Wz1DFr0EA07ams8zAMo": {
+   "club": "HWSP South",
+   "checked": "2026-11-30",
+   "source": "https://www.hwposc.com/memberships",
+   "plans": [
+    {
+     "name": "Standard, one location",
+     "price": 85,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Standard, both locations",
+     "price": 105,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Military, first responder, student (one location)",
+     "price": 65,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Recovery add-on",
+     "price": 10,
+     "period": "month",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_75PsWrtvNbke4fNhcOw524Kiq": {
+   "club": "HYROX Tier 1",
+   "checked": "2026-11-30",
+   "source": "https://crossfittier1.net",
+   "plans": [
+    {
+     "name": "Drop-in",
+     "price": 20,
+     "period": "day",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_JXz6kavtnMWySehnDvnSdU8SV": {
+   "club": "Motion",
+   "checked": "2026-11-30",
+   "source": "https://themotionfitness.com/membership",
+   "plans": [
+    {
+     "name": "Myers Park all-inclusive",
+     "price": 149,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "SouthPark gym + recovery",
+     "price": 189,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "SouthPark all-inclusive",
+     "price": 249,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Both locations, all-inclusive",
+     "price": 289,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Family add-on",
+     "price": 99,
+     "period": "month",
+     "note": "from"
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_YWVjTvg16vV5vK16sLDrMNguR": {
+   "club": "Oro Athletic",
+   "checked": "2026-11-30",
+   "source": "https://www.oroathletic.com",
+   "plans": [
+    {
+     "name": "Standard membership, month to month",
+     "price": 135,
+     "period": "month",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_GtQNGLzDHkIjZXA8NM4gGYRNa": {
+   "club": "QC FIT WEST",
+   "checked": "2026-11-30",
+   "source": "https://qcfitwest.com",
+   "plans": [
+    {
+     "name": "Out-of-town drop-in",
+     "price": 25,
+     "period": "class",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_FuGbfrHnGWcNkxhbj4Ws69B2W": {
+   "club": "SERVE Strength & Conditioning",
+   "checked": "2026-11-30",
+   "source": "https://www.servestrengthandconditioning.com/pricing",
+   "plans": [
+    {
+     "name": "Unlimited",
+     "price": 149,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Family",
+     "price": 249,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Drop-in",
+     "price": 30,
+     "period": "class",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_Gj8iBl7Ca3kzPp8UhO45vANfw": {
+   "club": "The Grit Haus",
+   "checked": "2026-11-30",
+   "source": "https://thegrithaus.com/pricing",
+   "plans": [
+    {
+     "name": "Unlimited, month to month",
+     "price": 188,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Unlimited, paid up front (3/6/12-month commitment)",
+     "price": 180,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "12-class punch card",
+     "price": 156,
+     "period": "month",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  }
+ },
+ "held_back": {
+  "HGY_YdZJ05ySjCqqwm6lPsXtpUJ6M": {
+   "club": "Charlotte Strength",
+   "reason": "Pricing page appears to be website-template placeholder text; not published until confirmed by the club."
+  },
+  "HGY_CMX1iuVDl6gKj5CHoTcEFK1Mb": {
+   "club": "CrossFit Huntersville",
+   "reason": "Pricing page appears to be website-template placeholder text (mentions another gym); not published until confirmed."
+  },
+  "HGY_5hdz2XMK1yT3e3hU70fs1hGrW": {
+   "club": "Dowd YMCA",
+   "reason": "Only recovery add-ons found; YMCA membership pricing is household-based."
+  },
+  "HGY_dMncTZexAuykruK2qq6HaRu7c": {
+   "club": "Duke Rec & PE",
+   "reason": "University recreation fees for students and affiliates, not public memberships."
+  },
+  "HGY_u15xVQyt1rSu1C7IkniDo5Efl": {
+   "club": "Hustle House Fitness Uptown Charlotte",
+   "reason": "Prices found without plan names; not published."
+  },
+  "HGY_D13y0fmkIDmpR3bE9adEwTk0f": {
+   "club": "SWEAT440 NODA",
+   "reason": "Only a national Black Friday promotion ending 30 Nov 2026."
+  }
+ }
+}

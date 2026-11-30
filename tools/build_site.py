@@ -31,7 +31,7 @@ HEAD = """<!doctype html>
 <link rel="icon" href="__FAVICON__">
 <link rel="apple-touch-icon" href="__TOUCH__">
 <meta property="og:title" content="HYROX RDU">
-<meta property="og:description" content="Every official HYROX Training Club in Raleigh, Durham and Chapel Hill, with intro offers, prices and a race analyser.">
+<meta property="og:description" content="The North Carolina HYROX club index: every official HYROX Training Club with verified membership prices, intro offers, hours and booking links.">
 <meta property="og:image" content="https://hyroxrdu.com/brand/og-image.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -69,6 +69,10 @@ if SITE.get("domain"):
 for name in ("account", "owners", "privacy"):
     sub = read(f"{name}.tpl.html").replace("<!--SITE_CONFIG-->", CONFIG_TAG)
     write(os.path.join(SITE_DIR, name, "index.html"), HEAD + sub + FOOT)
+
+# Apply hand-reviewed membership prices before anything is built from the club data
+import pricing
+print("clubs with verified prices:", pricing.apply(os.path.join(SITE_DIR, "data", "gyms.json"), os.path.join(HERE, "..", "content", "pricing", "verified.json")))
 
 # One page per club
 import build_clubs

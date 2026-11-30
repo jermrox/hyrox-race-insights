@@ -424,6 +424,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 .citychip { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; font-weight: 700; transition: border-color 0.15s, transform 0.15s; }
 .citychip:hover { border-color: var(--turf); transform: translateY(-2px); }
 .citychip span { font-family: var(--font-display); font-size: 22px; font-weight: 400; color: var(--turf); }
+.plans { width: 100%; border-collapse: collapse; font-size: 14px; }
+.plans th, .plans td { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 600; vertical-align: top; }
+.plans td { text-align: right; white-space: nowrap; font-family: var(--font-display); font-weight: 400; font-size: 20px; color: var(--turf); padding-left: 12px; }
 .inwords { margin: 0; border-left: 4px solid var(--turf); padding-left: 14px; font-size: 15px; line-height: 1.5; }
 .act.hx { background: #ffffff; color: #0d0c11 !important; border-color: #ffffff; }
 .faqgrid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
@@ -692,7 +695,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   <div class="wrap proofrow">
     <div><b id="sTri">–</b><span>clubs in the Triangle</span></div>
     <div><b id="sClubs">–</b><span>independent HYROX gyms</span></div>
-    <div><b id="sDeals">–</b><span>publish their prices</span></div>
+    <div><b id="sDeals">–</b><span>with verified prices</span></div>
     <div><b id="sHx">–</b><span>with a HYROX class page</span></div>
   </div>
 </section>
@@ -996,7 +999,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 
   const FEATS = [
     ["deals", "Intro deal", g => g.deals.length > 0],
-    ["prices", "Prices online", g => g.prices.length > 0],
+    ["prices", "Verified prices", g => g.prices.length > 0],
     ["open", "Open now", g => openNow(g) === true],
     ["beginner", "Beginner friendly", g => g.specialities.includes("beginnerFriendly")],
     ["instagram", "Instagram", g => !!g.instagram],
@@ -1224,7 +1227,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
           <span class="addr" style="display:block">${esc(g.street)}${g.zip ? ", " + esc(g.zip) : ""}</span>
           ${(st => st ? `<span class="status ${st.open ? "open" : "closed"}" style="display:block;margin-top:2px">${esc(st.text)}</span>` : "")(statusText(g))}
           ${g.deals.length ? `<span class="offer">${esc(g.deals[0].text)}</span>` : ""}
-          <span class="tags">${g.featured ? `<span class="tag htcx">★ Featured</span>` : ""}<span class="tag official">HYROX Training Club</span>${g.links && g.links.hyrox ? `<span class="tag htcx">HYROX classes</span>` : ""}${g.htcx ? `<span class="tag htcx">HTCx</span>` : ""}${g.type !== "Independent HYROX gym" ? `<span class="tag">${esc(typeLabel(g.type))}</span>` : ""}${g.prices.length ? `<span class="tag price">Prices</span>` : ""}</span>
+          <span class="tags">${g.featured ? `<span class="tag htcx">★ Featured</span>` : ""}<span class="tag official">HYROX Training Club</span>${g.links && g.links.hyrox ? `<span class="tag htcx">HYROX classes</span>` : ""}${g.htcx ? `<span class="tag htcx">HTCx</span>` : ""}${g.type !== "Independent HYROX gym" ? `<span class="tag">${esc(typeLabel(g.type))}</span>` : ""}${g.prices.length ? `<span class="tag price">Prices ✓</span>` : ""}</span>
         </span>
       </button>`).join("") : `<div class="empty">No clubs match these filters. <button type="button" class="linkbtn" id="reset2">Clear all filters</button></div>`;
     const r2 = $("reset2"); if (r2) r2.onclick = resetAll;
@@ -1279,10 +1282,10 @@ footer .strip i:nth-child(even) { background: #ffffff; }
           <a class="act page" href="clubs/${slug(g)}/${SITE.pageSuffix || ""}"><span>Open the full club page →</span></a>
         </div>
         ${g.deals.length ? `<div class="sec"><h3>Intro deals</h3><ul class="offers">${g.deals.map(d => `<li>${esc(d.text)}<br><a href="${esc(d.source)}" target="_blank" rel="noopener">Source: ${esc(srcLabel(d.source))}</a></li>`).join("")}</ul></div>` : ""}
-        <div class="sec"><h3>Prices and packages</h3>
-          ${g.prices.length ? `<ul class="offers p">${g.prices.map(p => `<li>${esc(p.text)}<br><a href="${esc(p.source)}" target="_blank" rel="noopener">Source: ${esc(srcLabel(p.source))}</a></li>`).join("")}</ul>`
-            : `<p class="note" style="font-size:14px;margin:0">${g.website ? "This club doesn't publish prices online. Call or message them for membership rates." : "No website found for this club yet."}</p>`}
-          <p class="note" style="margin:0">${g.ownerEdited ? `<span class="ownerbadge">Updated by the club</span> ` : `From the club's own website, checked ${esc(window.ASOF)}. `}Prices change, so confirm with the club.</p>
+        <div class="sec"><h3>Membership prices</h3>
+          ${g.ownerEdited && g.prices.length ? `<ul class="offers p">${g.prices.map(p => `<li>${esc(p.text)}</li>`).join("")}</ul><p class="note" style="margin:0"><span class="ownerbadge">Updated by the club</span></p>`
+            : g.plansStatus === "verified" && (g.plans || []).length ? `<table class="plans"><tbody>${g.plans.map(p => `<tr><th scope="row">${esc(p.name)}</th><td>${esc(p.label)}</td></tr>`).join("")}</tbody></table><p class="note" style="margin:0">✓ Checked ${esc(g.plansChecked || "")} against <a href="${esc(g.plansSource)}" target="_blank" rel="noopener">${esc(srcLabel(g.plansSource))}</a>. Confirm with the club before you sign up.</p>`
+            : `<p class="note" style="font-size:14px;margin:0">${({ chain: "Pricing is set by each studio; the brand's national offers may not match this location. Ask the studio for its rates.", held: "Prices found on their site couldn't be confirmed as current, so they're not shown yet.", "none-published": "This club doesn't publish membership prices online. Call or message them for rates.", "no-website": "No website found yet. Call them for rates." })[g.plansStatus] || "We haven't verified this club's prices yet. Call or message them for rates."}</p>`}
         </div>
         <div class="sec"><h3>Contact</h3>
           <dl class="kv">
@@ -1464,7 +1467,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
       $("lpDate").textContent = "Checked " + data.asOf;
       $("lpBars").innerHTML = top.map(([c, v]) => `<a href="cities/${slug({ name: c })}/${sfx}"><span>${esc(c)}</span><i style="width:${v / mx * 100}%"></i><b>${v}</b></a>`).join("");
       $("sHx").textContent = gyms.filter(g => L(g, "hyrox")).length;
-      const G = [["Website", g => !!g.website], ["HYROX class page", g => L(g, "hyrox")], ["Free trial or offer", g => g.deals.length || L(g, "trial")], ["Prices online", g => g.prices.length], ["Opening hours", g => !!g.hours]];
+      const G = [["Website", g => !!g.website], ["HYROX class page", g => L(g, "hyrox")], ["Free trial or offer", g => g.deals.length || L(g, "trial")], ["Verified prices", g => g.prices.length], ["Opening hours", g => !!g.hours]];
       $("glance").innerHTML = G.map(([l, f]) => { const v = gyms.filter(f).length; return `<div class="gl"><b>${Math.round(v / n * 100)}%</b><span>${l} · ${v} of ${n}</span><div class="m"><i style="width:${v / n * 100}%"></i></div></div>`; }).join("");
     })();
     buildPills(); drawRamp(); renderDeals(); initMap(); update(); setupReveals();

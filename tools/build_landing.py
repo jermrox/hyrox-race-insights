@@ -104,7 +104,7 @@ def start_page(gyms, bench, root, suffix):
   <div class="qstep" data-q="city"><h3><span class="n">1.</span> Where will you train?</h3><div class="opts">{"".join(f'<button class="opt" type="button" data-v="{e(c)}">{e(c)}</button>' for c in cities)}<button class="opt" type="button" data-v="near">Near me</button></div></div>
   <div class="qstep" data-q="want"><h3><span class="n">2.</span> What matters most?</h3><div class="opts">
     <button class="opt" type="button" data-v="trial">A free first class</button><button class="opt" type="button" data-v="hyrox">Dedicated HYROX classes</button>
-    <button class="opt" type="button" data-v="beginner">Beginner friendly</button><button class="opt" type="button" data-v="price">Prices published</button></div></div>
+    <button class="opt" type="button" data-v="beginner">Beginner friendly</button><button class="opt" type="button" data-v="price">Verified prices</button></div></div>
   <div class="qstep" data-q="when"><h3><span class="n">3.</span> When do you like to train?</h3><div class="opts">
     <button class="opt" type="button" data-v="early">Before 7 am</button><button class="opt" type="button" data-v="evening">After 6 pm</button>
     <button class="opt" type="button" data-v="weekend">Weekends</button><button class="opt" type="button" data-v="any">Any time</button></div></div>
@@ -133,7 +133,7 @@ def start_page(gyms, bench, root, suffix):
     if (ans.want === "trial") { if (L.trial || g.deals.length) { s += 3; why.push(L.trial ? "Free trial or drop-in" : "Intro offer"); } }
     if (ans.want === "hyrox") { if (L.hyrox) { s += 3; why.push("HYROX class page"); } }
     if (ans.want === "beginner") { if ((g.specialities || []).includes("beginnerFriendly")) { s += 3; why.push("Beginner friendly"); } }
-    if (ans.want === "price") { if (g.prices.length) { s += 3; why.push("Prices online"); } }
+    if (ans.want === "price") { if (g.prices.length) { s += 3; why.push("Verified prices"); } }
     const f = fits(g, ans.when); if (f) { s += 2; why.push({ early: "Opens early", evening: "Open late", weekend: "Open weekends" }[ans.when]); } else if (f === false) s -= 1;
     if (L.hyrox && ans.want !== "hyrox") { s += 0.5; why.push("HYROX classes"); }
     if (g.deals.length && ans.want !== "trial") { s += 0.5; }
@@ -328,7 +328,7 @@ def compare_page(root, suffix):
       ["Area", g => `${esc(g.city)} · ${esc(g.county)} County`],
       ["Type", g => esc(g.type.replace(/^Also (a|an) /, "").replace("Independent HYROX gym", "Independent"))],
       ["Intro offer", g => g.deals.length ? esc(g.deals[0].text.slice(0, 140)) : `<span class="no">None listed</span>`],
-      ["Prices online", g => g.prices.length ? esc(g.prices.slice(0, 2).map(p => p.text.slice(0, 70)).join(" · ")) : `<span class="no">Not published</span>`],
+      ["Membership prices", g => (g.plans || []).length ? g.plans.slice(0, 4).map(p => `${esc(p.name)} <b>${esc(p.label)}</b>`).join("<br>") : `<span class="no">${g.plansStatus === "chain" ? "Set by the studio" : "Not verified"}</span>`],
       ["HYROX classes", g => link((g.links || {}).hyrox, "Their HYROX page")],
       ["Free trial", g => link((g.links || {}).trial, "Trial or drop-in")],
       ["Booking", g => link(g.bookingUrl || (g.links || {}).book, "Book or join")],

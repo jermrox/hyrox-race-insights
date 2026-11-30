@@ -61,7 +61,6 @@ CONFIG_TAG = f"<script>window.SITE = {json.dumps(SITE)};</script>"
 
 # Shared assets and custom domain
 shutil.copytree(os.path.join(HERE, "assets"), os.path.join(SITE_DIR, "assets"), dirs_exist_ok=True)
-shutil.copytree(os.path.join(HERE, "img"), os.path.join(SITE_DIR, "img"), dirs_exist_ok=True)
 shutil.copytree(os.path.join(HERE, "brand"), os.path.join(SITE_DIR, "brand"), dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.py"))
 if SITE.get("domain"):
     write(os.path.join(SITE_DIR, "CNAME"), SITE["domain"] + "\n")
@@ -75,7 +74,8 @@ for name in ("account", "owners", "privacy"):
 import build_clubs
 print("club and city pages:", build_clubs.build(SITE_DIR, HEAD, CONFIG_TAG, domain=SITE["domain"]))
 print("blog posts:", build_clubs.build_blog(SITE_DIR, HEAD, os.path.join(HERE, "..", "content", "blog")))
-import build_landing
+import build_landing, build_insights
+print("insights:", build_insights.build(SITE_DIR, HEAD, domain=SITE["domain"])["n"], "clubs")
 print("landing pages:", build_landing.build(SITE_DIR, HEAD, os.path.join(HERE, "..", "content", "race_benchmarks.json"), domain=SITE["domain"]))
 CITY_LINKS = build_clubs.city_links(json.load(open(os.path.join(SITE_DIR, "data", "gyms.json")))["gyms"])
 

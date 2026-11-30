@@ -173,7 +173,7 @@ def nav(root, suffix, current=""):
     return f"""<header class="topnav gut"><nav class="navpill wrap" aria-label="Main">
   <a class="brand" href="{root}"><img src="{root}brand/hyroxrdu-wordmark-on-light-800.png" alt="HYROX RDU home" width="800" height="95" style="height:28px;width:auto;display:block"></a>
   <form class="sitesearch" role="search" data-base="{root}" data-suffix="{suffix}"><input type="search" placeholder="Search clubs or cities" aria-label="Search clubs or cities" autocomplete="off" aria-expanded="false"><div class="sresults" role="listbox" hidden></div></form>
-  <div class="navlinks"><a href="{root}start/{suffix}"{cur("start")}>New to HYROX</a><a href="{root}#clubs">Map</a><a href="{root}clubs/{suffix}"{cur("dir")}>All clubs</a><a href="{root}blog/{suffix}"{cur("blog")}>Blog</a><a href="{root}account/{suffix}">Account</a></div>
+  <div class="navlinks"><a href="{root}insights/{suffix}"{cur("insights")}>Index</a><a href="{root}#clubs">Map</a><a href="{root}clubs/{suffix}"{cur("dir")}>All clubs</a><a href="{root}blog/{suffix}"{cur("blog")}>Blog</a><a href="{root}account/{suffix}">Account</a></div>
 </nav></header>"""
 
 

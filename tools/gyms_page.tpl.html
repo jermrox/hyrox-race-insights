@@ -381,6 +381,28 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 .faq { padding-block: 80px 24px; }
 .cities { padding-block: 72px 8px; }
 .hub { padding-block: 80px 0; }
+.livepanel { display: grid; gap: 18px; align-content: start; padding: 24px; border-radius: 22px; background: linear-gradient(160deg, #1b1a22, #121117); border: 1px solid #2a2933; box-shadow: 0 30px 80px rgb(0 0 0 / 0.45); }
+.lphead { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.live { display: inline-flex; align-items: center; gap: 8px; color: #eafb04; } .live i { width: 8px; height: 8px; border-radius: 50%; background: #eafb04; box-shadow: 0 0 0 0 rgb(234 251 4 / 0.6); }
+@media (prefers-reduced-motion: no-preference) { .live i { animation: pulse 1.8s ease-out infinite; } @keyframes pulse { to { box-shadow: 0 0 0 10px rgb(234 251 4 / 0); } } }
+.lpgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #2a2933; border-radius: 14px; overflow: hidden; }
+.lpgrid > div { background: #16151c; padding: 16px; display: grid; gap: 2px; }
+.lpgrid b { font-family: var(--font-display); font-weight: 400; font-size: 48px; line-height: 0.9; color: #fff; } .lpgrid > div:nth-child(3) b { color: #eafb04; }
+.lpgrid span { font-size: 12px; color: var(--muted); }
+.lpbars { display: grid; gap: 6px; }
+.lpbars a { display: grid; grid-template-columns: 96px minmax(0, 1fr) 26px; gap: 10px; align-items: center; font-size: 13px; font-weight: 600; text-decoration: none; color: #d8d8de; }
+.lpbars a:hover { color: #fff; } .lpbars a:hover i { background: #fff; }
+.lpbars i { display: block; height: 10px; border-radius: 0 4px 4px 0; background: #eafb04; transform-origin: 0 50%; transition: background 0.15s; }
+.lpbars b { text-align: right; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) { .lpbars i { animation: grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; } @keyframes grow { from { transform: scaleX(0); } } }
+.lplink { font-weight: 800; color: #eafb04; text-decoration: none; font-size: 14px; }
+.glance { padding-block: 72px 8px; }
+.glancegrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.gl { padding: 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 10px; }
+.gl b { font-family: var(--font-display); font-weight: 400; font-size: 44px; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.gl span { font-size: 13px; color: var(--muted); }
+.gl .m { height: 6px; border-radius: 999px; background: var(--raised); overflow: hidden; } .gl .m i { display: block; height: 100%; background: var(--turf); border-radius: 999px; }
+@media (max-width: 1000px) { .glancegrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .hub h2 { font-size: clamp(40px, 5vw, 64px); margin-bottom: 22px; }
 .hubgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .hubcard { position: relative; display: grid; gap: 10px; align-content: start; padding: 22px; min-height: 220px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; overflow: hidden; transition: transform 0.2s, border-color 0.2s; }
@@ -615,8 +637,9 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   <nav class="navpill wrap" aria-label="Main">
     <a class="brand" href="#top" aria-label="HYROX RDU home"><img class="wordmark" src="brand/hyroxrdu-wordmark-on-light-800.png" alt="HYROX RDU" width="800" height="95"></a>
     <div class="navlinks">
-      <a href="#clubs">Clubs</a>
+      <a href="#clubs">Map</a>
       <a id="raceLink" href="#" target="_blank" rel="noopener">Race<span class="long"> analyser</span></a>
+      <a href="insights/" data-pg="insights">Index</a>
       <a href="clubs/" class="hidephone" data-dir>All clubs</a>
       <a href="blog/" data-blog>Blog</a>
       <a id="acctLink" href="account/" hidden>Sign in</a>
@@ -628,9 +651,9 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 <section class="hero gut" id="top" aria-label="Introduction">
   <div class="wrap herogrid">
     <div class="herotext">
-      <p class="crumb"><span class="dot" aria-hidden="true"></span>Raleigh–Durham HYROX training guide</p>
-      <h1>Find your HYROX club in<br><span class="typed" id="typed">Raleigh</span><span class="caret" aria-hidden="true"></span></h1>
-      <p class="lede">Every official HYROX Training Club from Raleigh to Chapel Hill, with intro offers, prices, hours and the quickest way to book a first session.</p>
+      <p class="crumb"><span class="dot" aria-hidden="true"></span>The North Carolina HYROX club index</p>
+      <h1>Search every HYROX club in<br><span class="typed" id="typed">Raleigh</span><span class="caret" aria-hidden="true"></span></h1>
+      <p class="lede">One searchable index of every official HYROX Training Club in North Carolina: offers, prices, hours, HYROX class pages and booking links, compared side by side and re-checked every week.</p>
       <div class="searchbig">
         <div class="searchwrap">
           <label class="box" for="q">
@@ -651,43 +674,35 @@ footer .strip i:nth-child(even) { background: #ffffff; }
         <button type="button" id="nearMe">Near me</button>
       </div>
     </div>
-    <figure class="herophoto">
-      <img src="img/hero-wallballs.jpg" width="562" height="520" alt="Athletes doing wall balls at a HYROX competition">
-      <figcaption class="photocard"><b>Station 8 · Wall balls</b><span>100 reps to the finish line</span></figcaption>
-    </figure>
+    <aside class="livepanel" aria-label="Live index">
+      <div class="lphead"><span class="live"><i aria-hidden="true"></i>Live index</span><span class="lpdate" id="lpDate"></span></div>
+      <div class="lpgrid">
+        <div><b id="lpClubs" class="num">–</b><span>clubs tracked</span></div>
+        <div><b id="lpCities" class="num">–</b><span>cities</span></div>
+        <div><b id="lpOpen" class="num">–</b><span>open right now</span></div>
+        <div><b id="lpOffers" class="num">–</b><span>free trials or offers</span></div>
+      </div>
+      <div class="lpbars" id="lpBars" aria-label="Clubs by city"></div>
+      <a class="lplink" href="insights/" data-pg="insights">Open the full index →</a>
+    </aside>
   </div>
 </section>
 
 <section class="proof gut" aria-label="At a glance" data-reveal>
   <div class="wrap proofrow">
     <div><b id="sTri">–</b><span>clubs in the Triangle</span></div>
-    <div><b id="sClubs">–</b><span>across North Carolina</span></div>
-    <div><b id="sDeals">–</b><span>with intro offers right now</span></div>
-    <div><b>Weekly</b><span>prices and deals re-checked</span></div>
+    <div><b id="sClubs">–</b><span>independent HYROX gyms</span></div>
+    <div><b id="sDeals">–</b><span>publish their prices</span></div>
+    <div><b id="sHx">–</b><span>with a HYROX class page</span></div>
   </div>
 </section>
 
-<div class="marquee" aria-label="The eight HYROX stations">
-  <div class="track"><span>SkiErg</span><span>Sled Push</span><span>Sled Pull</span><span>Burpee Broad Jumps</span><span>Rowing</span><span>Farmers Carry</span><span>Sandbag Lunges</span><span>Wall Balls</span><span aria-hidden="true">SkiErg</span><span aria-hidden="true">Sled Push</span><span aria-hidden="true">Sled Pull</span><span aria-hidden="true">Burpee Broad Jumps</span><span aria-hidden="true">Rowing</span><span aria-hidden="true">Farmers Carry</span><span aria-hidden="true">Sandbag Lunges</span><span aria-hidden="true">Wall Balls</span></div>
-</div>
 
-<section class="ways gut" aria-labelledby="waysTitle" data-reveal>
+
+<section class="glance gut" aria-labelledby="glanceTitle" data-reveal>
   <div class="wrap">
-    <div class="sechead"><h2 id="waysTitle">Start here</h2><p>Three ways to use HYROX RDU, whether you're booking a first class or chasing a PR.</p></div>
-    <div class="waygrid">
-      <a class="way" href="#clubs">
-        <img src="img/rowing-room.jpg" width="1024" height="768" alt="An athlete on a rowing machine in a dim training room" loading="lazy">
-        <span class="wayt"><b>Find a club</b><span>Map every HYROX Training Club near you, with hours, intro offers and prices.</span><em>Open the club finder →</em></span>
-      </a>
-      <a class="way" id="wayRace" href="#" target="_blank" rel="noopener">
-        <img src="img/ergs.jpg" width="1024" height="683" alt="A row of rowing machines in black and white" loading="lazy">
-        <span class="wayt"><b>Analyse your race</b><span>See where you gained and lost time against everyone in your category.</span><em>Open the race analyser →</em></span>
-      </a>
-      <a class="way" href="account/">
-        <img src="img/rowers.jpg" width="1023" height="768" alt="Two athletes training side by side on rowing machines" loading="lazy">
-        <span class="wayt"><b>Track your progress</b><span>Save race results and favourite clubs to a free account.</span><em>Create an account →</em></span>
-      </a>
-    </div>
+    <div class="cityhead"><div><div class="eyebrow">The index at a glance</div><h2 id="glanceTitle">What NC clubs publish</h2></div><a class="dirall" href="insights/" data-pg="insights">All metrics →</a></div>
+    <div class="glancegrid" id="glance"></div>
   </div>
 </section>
 
@@ -757,13 +772,13 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 <section class="hub gut" aria-labelledby="hubTitle" data-reveal>
   <div class="wrap">
     <div class="recent" id="recent" hidden><span class="eyebrow">Recently viewed</span><div class="recentrow" id="recentRow"></div></div>
-    <div class="eyebrow">Start here</div>
-    <h2 id="hubTitle">Plan your HYROX</h2>
+    <div class="eyebrow">Tools</div>
+    <h2 id="hubTitle">Search, compare, measure</h2>
     <div class="hubgrid">
-      <a class="hubcard" href="start/" data-pg="start"><span class="k">01</span><b>New to HYROX?</b><span>The race station by station, and a 3-question matcher that picks your first club.</span><i>Start here →</i></a>
+      <a class="hubcard" href="insights/" data-pg="insights"><span class="k">01</span><b>The NC index</b><span>Clubs by city and type, offers, HYROX class pages and opening hours, counted.</span><i>See the numbers →</i></a>
       <a class="hubcard" href="free-trials/" data-pg="free-trials"><span class="k">02</span><b>Free classes</b><span>Every club with a free class, trial, drop-in or intro offer, by city.</span><i>See offers →</i></a>
-      <a class="hubcard" href="calculator/" data-pg="calculator"><span class="k">03</span><b>Finish-time calculator</b><span>Set your run pace and station times and see where you'd place.</span><i>Calculate →</i></a>
-      <a class="hubcard" href="blog/" data-pg="blog"><span class="k">04</span><b>Races and news</b><span>Races you can drive to and what NC clubs are posting.</span><i>Read the blog →</i></a>
+      <a class="hubcard" href="start/" data-pg="start"><span class="k">03</span><b>Club matcher</b><span>Three questions, three clubs that fit where and when you train.</span><i>Match me →</i></a>
+      <a class="hubcard" href="calculator/" data-pg="calculator"><span class="k">04</span><b>Race-time calculator</b><span>Your finish time and percentile, from 346,000 real race results.</span><i>Calculate →</i></a>
     </div>
   </div>
 </section>
@@ -775,26 +790,6 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   </div>
 </section>
 
-<section class="story gut" aria-labelledby="storyTitle" data-reveal>
-  <div class="wrap storygrid">
-    <figure class="storyphoto"><img src="img/skierg.jpg" width="1023" height="576" alt="An athlete pulling on a SkiErg" loading="lazy"></figure>
-    <div>
-      <h2 id="storyTitle">New to HYROX? Here's race day.</h2>
-      <p>You run 1 km, complete a station, and repeat eight times. Most first-timers finish in 75 to 105 minutes. The running is steady; the stations are where races are won and lost, which is why training at a club with sleds and ergs matters.</p>
-      <ol class="rclist">
-        <li><span>SkiErg</span><b>1,000 m</b></li>
-        <li><span>Sled Push</span><b>50 m</b></li>
-        <li><span>Sled Pull</span><b>50 m</b></li>
-        <li><span>Burpee Broad Jumps</span><b>80 m</b></li>
-        <li><span>Rowing</span><b>1,000 m</b></li>
-        <li><span>Farmers Carry</span><b>200 m</b></li>
-        <li><span>Sandbag Lunges</span><b>100 m</b></li>
-        <li><span>Wall Balls</span><b>100 reps</b></li>
-      </ol>
-      <p class="small">With a 1 km run before each station: 8 km of running in total.</p>
-    </div>
-  </div>
-</section>
 
 <section class="faq gut" id="faq" aria-labelledby="faqTitle" data-reveal>
   <div class="wrap faqgrid">
@@ -851,13 +846,13 @@ footer .strip i:nth-child(even) { background: #ffffff; }
       <img class="footlogo" src="brand/hyroxrdu-wordmark-on-dark-800.png" alt="HYROX RDU" width="800" height="95">
       <p>The independent guide to HYROX training in Raleigh, Durham, Chapel Hill and across North Carolina.</p>
     </div>
-    <div><h4>Explore</h4><ul><li><a href="#clubs">Club finder</a></li><li><a id="raceLink3" href="#">Race analyser</a></li><li><a href="clubs/" data-dir>Every NC club</a></li><li><a href="#cities">Clubs by city</a></li><li><a href="start/" data-pg="start">New to HYROX</a></li><li><a href="free-trials/" data-pg="free-trials">Free classes</a></li><li><a href="calculator/" data-pg="calculator">Finish-time calculator</a></li><li><a href="blog/" data-blog>Blog and races</a></li><li><a href="#faq">FAQ</a></li><li><a href="account/">My account</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="#clubs">Club finder</a></li><li><a id="raceLink3" href="#">Race analyser</a></li><li><a href="clubs/" data-dir>Every NC club</a></li><li><a href="#cities">Clubs by city</a></li><li><a href="insights/" data-pg="insights">NC HYROX index</a></li><li><a href="start/" data-pg="start">Club matcher</a></li><li><a href="free-trials/" data-pg="free-trials">Free classes</a></li><li><a href="calculator/" data-pg="calculator">Finish-time calculator</a></li><li><a href="blog/" data-blog>Blog and races</a></li><li><a href="#faq">FAQ</a></li><li><a href="account/">My account</a></li></ul></div>
     <div><h4>For gyms</h4><ul><li><a href="for-gyms/" data-pg="for-gyms">Why list your club</a></li><li><a href="owners/">Claim your club</a></li><li><a href="owners/">Update prices and offers</a></li><li><a href="https://hyrox-training-finder.hyrox.com/">HYROX finder profile</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="privacy/">Privacy</a></li><li><button type="button" class="inlinelink" id="footAsk">Contact us</button></li></ul></div>
   </div>
   <div class="wrap footbottom">
     <p>© 2026 HYROX RDU. Independent community guide; not affiliated with, endorsed by or sponsored by HYROX. Club details from the HYROX Training Club finder and each club's website, checked <span id="asof"></span>.</p>
-    <p class="credits">Photos: <a href="https://www.flickr.com/photos/63526116@N03/55042088722">wall balls</a> and <a href="https://www.flickr.com/photos/63526116@N03/55043243589">SkiErg</a> by Sgt. Justin Rachal, 3d U.S. Infantry Regiment (public domain; no endorsement implied). <a href="https://www.flickr.com/photos/31392863@N04/7158757302">Rowing room</a> and <a href="https://www.flickr.com/photos/31392863@N04/6370292937">rowers</a> by ednl, <a href="https://www.flickr.com/photos/79066400@N06/12136750386">ergometers</a> by Eigenberg Fotografie, all <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Images cropped and color-graded. Map data © OpenStreetMap contributors; counties: US Census Bureau.</p>
+    <p class="credits">Club data from the public HYROX Training Club finder and each club’s own website, re-checked weekly. Map data © OpenStreetMap contributors; counties: US Census Bureau.</p>
   </div>
 </footer>
 
@@ -1444,7 +1439,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
     gyms = data.gyms; window.ASOF = data.asOf; $("asof").textContent = data.asOf; counties = geo;
     const TRI = ["Wake", "Durham", "Orange", "Chatham", "Johnston"];
     $("sTri").textContent = gyms.filter(g => TRI.includes(g.county)).length;
-    $("sClubs").textContent = gyms.length; $("sDeals").textContent = gyms.filter(g => g.deals.length).length;
+    $("sClubs").textContent = gyms.filter(g => g.type === "Independent HYROX gym").length; $("sDeals").textContent = gyms.filter(g => g.prices.length).length;
     const areas = [...new Set(gyms.map(g => g.county))].sort();
     $("area").innerHTML = `<option value="">All counties</option>` + areas.map(a => `<option value="${esc(a)}">${esc(a)} County · ${gyms.filter(g => g.county === a).length}</option>`).join("");
     const sfx = SITE.pageSuffix || "";
@@ -1459,6 +1454,19 @@ footer .strip i:nth-child(even) { background: #ffffff; }
       const cc = {}; gyms.forEach(g => cc[g.city] = (cc[g.city] || 0) + 1);
       $("cityGrid").innerHTML = Object.entries(cc).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([c, n]) => `<a class="citychip" href="cities/${slug({ name: c })}/${sfx}">${esc(c)}<span>${n}</span></a>`).join("");
     }
+    (() => {
+      const L = (g, k) => !!(g.links || {})[k], n = gyms.length, cc = {};
+      gyms.forEach(g => cc[g.city] = (cc[g.city] || 0) + 1);
+      const top = Object.entries(cc).sort((a, b) => b[1] - a[1]).slice(0, 6), mx = top[0][1];
+      $("lpClubs").textContent = n; $("lpCities").textContent = Object.keys(cc).length;
+      $("lpOpen").textContent = gyms.filter(g => openNow(g) === true).length;
+      $("lpOffers").textContent = gyms.filter(g => g.deals.length || L(g, "trial")).length;
+      $("lpDate").textContent = "Checked " + data.asOf;
+      $("lpBars").innerHTML = top.map(([c, v]) => `<a href="cities/${slug({ name: c })}/${sfx}"><span>${esc(c)}</span><i style="width:${v / mx * 100}%"></i><b>${v}</b></a>`).join("");
+      $("sHx").textContent = gyms.filter(g => L(g, "hyrox")).length;
+      const G = [["Website", g => !!g.website], ["HYROX class page", g => L(g, "hyrox")], ["Free trial or offer", g => g.deals.length || L(g, "trial")], ["Prices online", g => g.prices.length], ["Opening hours", g => !!g.hours]];
+      $("glance").innerHTML = G.map(([l, f]) => { const v = gyms.filter(f).length; return `<div class="gl"><b>${Math.round(v / n * 100)}%</b><span>${l} · ${v} of ${n}</span><div class="m"><i style="width:${v / n * 100}%"></i></div></div>`; }).join("");
+    })();
     buildPills(); drawRamp(); renderDeals(); initMap(); update(); setupReveals();
     const openFromHash = () => {
       const h = decodeURIComponent(location.hash.slice(1));

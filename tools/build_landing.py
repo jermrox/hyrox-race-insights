@@ -1,6 +1,6 @@
 """Landing pages and shared interactions for HYROX RDU.
 
-  /start/        New to HYROX: the race explained station by station, plus a 3-question club matcher
+  /start/        club matcher: 3 questions, the 3 best-fitting clubs
   /free-trials/  every club with a free class, trial, drop-in or intro offer, filterable by city
   /calculator/   HYROX finish-time calculator built on real open-division splits (content/race_benchmarks.json)
   /for-gyms/     why a club should claim its listing (stats, questions, featured placement)
@@ -8,19 +8,6 @@
 """
 import json, os
 from build_clubs import CSS, FONTS, FOOTER, nav, slug, e, type_label, DAYS
-
-STATIONS = [
-    ("SkiErg", "1,000 m", "A full-body pull on the ski machine. Long, steady strokes beat frantic ones; it's the first station, so don't empty the tank."),
-    ("Sled Push", "50 m", "Four lengths pushing a loaded sled. Low hips, short fast steps, arms locked. Carpet friction makes this harder than in most gyms."),
-    ("Sled Pull", "50 m", "Hand-over-hand rope pull while you stay behind a line, then walk back and repeat. Use your legs and a wide stance."),
-    ("Burpee Broad Jumps", "80 m", "A burpee then a two-footed jump forward, over and over. Find a rhythm you can hold without stopping."),
-    ("Rowing", "1,000 m", "Legs, then body, then arms. A chance to settle your breathing before the hardest third of the race."),
-    ("Farmers Carry", "200 m", "Two kettlebells, walked as fast as your grip allows. Short quick steps; put them down before your grip fails, not after."),
-    ("Sandbag Lunges", "100 m", "Walking lunges with a sandbag on your shoulders, back knee touching the floor each rep."),
-    ("Wall Balls", "100 reps", "Squat and throw the ball to a target. Break the 100 into sets from the start, for example 25-20-20-15-10-10."),
-]
-
-SHORT = ["SkiErg", "Sled Push", "Sled Pull", "Burpees", "Rowing", "Farmers", "Lunges", "Wall Balls"]
 
 LANDING_CSS = """
 .hero2 { display: grid; gap: 16px; padding: 36px 32px; border-radius: 28px; background: radial-gradient(120% 140% at 100% 0%, rgb(234 251 4 / 0.18), transparent 55%), var(--surface); border: 1px solid var(--line); }
@@ -103,23 +90,13 @@ def fmt(sec):
 
 
 def start_page(gyms, bench, root, suffix):
-    mid = bench["male|open"]["mid"]["stations"]; fmid = bench["female|open"]["mid"]["stations"]
-    steps = "".join(f'<button class="stp" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" data-i="{i}"><small>Station {i + 1}</small><b>{e(SHORT[i])}</b><span>{e(d)}</span></button>' for i, (n, d, _) in enumerate(STATIONS))
     cities = sorted({g["city"] for g in gyms}, key=lambda c: -sum(1 for g in gyms if g["city"] == c))[:12]
-    data = {"stations": STATIONS, "male": mid, "female": fmid}
     body = f"""
 <section class="hero2">
-  <div class="eyebrow">New to HYROX</div>
-  <h1>Your first HYROX starts here</h1>
-  <p class="lede">HYROX is 8 km of running split into eight 1 km runs, with a workout station after each one. Anyone can enter; most people finish in 75 to 105 minutes. Here's the whole race in one minute, and the club near you that suits a beginner.</p>
-  <div class="btnrow"><a class="pillbtn accent" href="#match">Match me with a club</a><a class="pillbtn ghost" href="{root}calculator/{suffix}">Estimate my finish time</a></div>
-</section>
-<section style="display:grid;gap:14px" aria-labelledby="raceT">
-  <h2 id="raceT">The race, station by station</h2>
-  <p class="muted" style="margin:0">Every station comes after a 1 km run. Tap a station to see what it is and how long a typical open-division finisher takes.</p>
-  <div class="steps" role="tablist">{steps}</div>
-  <div class="stdetail" id="stdetail" role="tabpanel" aria-live="polite"></div>
-  <p class="note">Typical times are the middle of the open division (medians of the 45th to 55th percentile) across {bench["male|open"]["n"] + bench["female|open"]["n"]:,} finishes in our race analyser.</p>
+  <div class="eyebrow">Club matcher</div>
+  <h1>Three questions. Three clubs.</h1>
+  <p class="lede">Tell us where and when you train and what matters most. We rank all {len(gyms)} HYROX Training Clubs in North Carolina on their published offers, HYROX class pages, beginner listings, prices and opening hours.</p>
+  <div class="btnrow"><a class="pillbtn accent" href="#match">Start matching</a><a class="pillbtn ghost" href="{root}insights/{suffix}">See the NC index</a></div>
 </section>
 <section class="quiz" id="match" aria-labelledby="qT">
   <div class="progress2" aria-hidden="true"><i id="qbar"></i></div>
@@ -133,25 +110,11 @@ def start_page(gyms, bench, root, suffix):
     <button class="opt" type="button" data-v="weekend">Weekends</button><button class="opt" type="button" data-v="any">Any time</button></div></div>
   <div id="matches" style="display:grid;gap:10px"></div>
 </section>
-<script type="application/json" id="startdata">{json.dumps(data)}</script>"""
+"""
     script = """<script>
 (() => {
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const D = JSON.parse($("startdata").textContent);
-  const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
-  function showStation(i) {
-    document.querySelectorAll(".stp").forEach(b => b.setAttribute("aria-selected", +b.dataset.i === i));
-    const [n, d, tip] = D.stations[i];
-    $("stdetail").innerHTML = `<div><span class="eyebrow">Station ${i + 1} · after run ${i + 1}</span><h3>${esc(n)} · ${esc(d)}</h3><p>${esc(tip)}</p></div><div class="tm"><b>${mmss(D.male[i])}</b><span>typical men's open</span><br><b style="font-size:34px">${mmss(D.female[i])}</b><span>typical women's open</span></div>`;
-  }
-  document.querySelector(".steps").addEventListener("click", e => { const b = e.target.closest(".stp"); if (b) showStation(+b.dataset.i); });
-  document.querySelector(".steps").addEventListener("keydown", e => {
-    if (!/Arrow(Left|Right)/.test(e.key)) return; const cur = +document.querySelector(".stp[aria-selected=true]").dataset.i;
-    const n = (cur + (e.key === "ArrowRight" ? 1 : 7)) % 8; showStation(n); document.querySelector(`.stp[data-i="${n}"]`).focus();
-  });
-  showStation(0);
-
   const ans = {}; let gyms = null, me = null;
   const load = () => gyms ? Promise.resolve(gyms) : fetch(RDU_ROOT + "data/gyms.json").then(r => r.json()).then(d => gyms = d.gyms);
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -201,8 +164,8 @@ def start_page(gyms, bench, root, suffix):
   }));
 })();
 </script>"""
-    return page("New to HYROX? Start here · Find a beginner-friendly club in NC · HYROX RDU",
-                "What HYROX is, station by station, with typical times from real races, and a 3-question matcher that finds a beginner-friendly HYROX club near you in North Carolina.",
+    return page("HYROX club matcher · Find the right HYROX gym in NC in 3 questions · HYROX RDU",
+                "Answer three questions and get the three North Carolina HYROX Training Clubs that best match your city, schedule and what matters to you: free trials, HYROX classes, beginner-friendly or published prices.",
                 "start/", root, suffix, body, script, "start")
 
 
@@ -392,7 +355,7 @@ def build(site_dir, head, bench_path, root="../", suffix="", domain="hyroxrdu.co
     bench = json.load(open(bench_path, encoding="utf-8"))
     pages = {"start": start_page(gyms, bench, root, suffix), "free-trials": trials_page(gyms, root, suffix),
              "calculator": calculator_page(bench, root, suffix), "for-gyms": gyms_page(gyms, root, suffix), "compare": compare_page(root, suffix)}
-    titles = {"start": "New to HYROX? Start here", "free-trials": "Free HYROX classes in NC", "calculator": "HYROX finish-time calculator", "for-gyms": "For gym owners", "compare": "Compare HYROX clubs"}
+    titles = {"start": "HYROX club matcher", "free-trials": "Free HYROX classes in NC", "calculator": "HYROX finish-time calculator", "for-gyms": "For gym owners", "compare": "Compare HYROX clubs"}
     for k, html in pages.items():
         path = os.path.join(site_dir, k, "index.html")
         os.makedirs(os.path.dirname(path), exist_ok=True)

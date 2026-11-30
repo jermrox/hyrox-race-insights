@@ -75,3 +75,14 @@ def test_race_benchmarks_are_sane():
         assert b[cat]["pct"] == sorted(b[cat]["pct"])
         assert b[cat]["fast"]["total"] < b[cat]["mid"]["total"] < b[cat]["steady"]["total"]
         assert len(b[cat]["mid"]["stations"]) == 8
+
+
+def test_insights_metrics_add_up():
+    import build_insights
+    site = os.path.join(os.path.dirname(__file__), "..", "site")
+    gyms = json.load(open(os.path.join(site, "data", "gyms.json")))["gyms"]
+    M = build_insights.metrics(gyms)
+    assert sum(r["clubs"] for r in M["rows"]) == len(gyms) == M["n"]
+    assert sum(v for _, v in M["types"]) == len(gyms)
+    assert all(0 <= v <= len(gyms) for _, v in M["online"])
+    assert os.path.exists(os.path.join(site, "insights", "index.html"))

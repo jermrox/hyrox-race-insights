@@ -38,13 +38,13 @@
   --line: #2a2933;
   --ink: #000000;
   --ink-fg: #ffffff;
-  --turf: #ffed00;
+  --turf: #eafb04;
   --turf-soft: #2e2b00;
   --turf-fg: #000000;
   --signal: #ff5a1f;
-  --deal: #ffed00;
+  --deal: #eafb04;
   --price: #6aabf1;
-  --c0: #1d1d1d; --c1: #3a3713; --c2: #635d12; --c3: #9a9010; --c4: #d4c606; --c5: #ffed00;
+  --c0: #1d1d1d; --c1: #3a3713; --c2: #635d12; --c3: #9a9010; --c4: #d4c606; --c5: #eafb04;
   --county-line: #0d0c11;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 30px rgb(0 0 0 / 0.45);
   --font-display: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;
@@ -249,7 +249,7 @@ select { background: var(--raised); border: 1px solid var(--line); border-radius
 
 /* ---------- Site layout ---------- */
 html { scroll-behavior: smooth; scroll-padding-top: 92px; }
-.announce { background: #ffed00; color: #0d0c11; font-size: 14px; font-weight: 500; }
+.announce { background: #eafb04; color: #0d0c11; font-size: 14px; font-weight: 500; }
 .announce .wrap { padding-block: 9px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .announce a { font-weight: 700; color: inherit; text-underline-offset: 3px; }
 .topnav { position: sticky; z-index: 1000; top: calc(10px + env(safe-area-inset-top, 0px)); padding-top: 10px; }
@@ -258,7 +258,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 .navpill .brand .mark { height: 30px; width: auto; display: block; }
 .footlogo { height: 44px; width: auto; display: block; margin-bottom: 12px; }
 .navpill .brand b { font-family: var(--font-display); font-size: 27px; font-weight: 400; letter-spacing: 0.02em; color: #0d0c11; white-space: nowrap; line-height: 1; padding-top: 3px; }
-.navpill .brand .strip i { background: #0d0c11; } .navpill .brand .strip i:nth-child(even) { background: #e3cf00; }
+.navpill .brand .strip i { background: #0d0c11; } .navpill .brand .strip i:nth-child(even) { background: #c8d900; }
 .navlinks { margin-left: auto; display: flex; align-items: center; gap: 2px; }
 .navlinks a { color: #0d0c11; text-decoration: none; font-size: 15px; font-weight: 500; padding: 9px 13px; border-radius: 8px; white-space: nowrap; }
 .navlinks a:hover { background: #f1f1f4; }
@@ -268,7 +268,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 .hero { padding-block: 44px 56px; background: var(--bg); }
 .herogrid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center; }
 .crumb { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 14px; font-weight: 600; color: #c9cad3; }
-.crumb .dot { width: 8px; height: 8px; border-radius: 50%; background: #ffed00; box-shadow: 0 0 0 4px rgb(255 237 0 / 0.15); }
+.crumb .dot { width: 8px; height: 8px; border-radius: 50%; background: #eafb04; box-shadow: 0 0 0 4px rgb(234 251 4 / 0.15); }
 .hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(54px, 6.6vw, 96px); line-height: 0.92; letter-spacing: 0.005em; text-transform: none; margin: 0; max-width: 11ch; }
 .hero .lede { font-size: 19px; line-height: 1.55; color: #b9bac4; max-width: 46ch; margin: 22px 0 28px; }
 .hero .searchbig { display: block; max-width: 560px; }
@@ -280,7 +280,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 .suggest { text-align: left; }
 .cityquick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 16px; font-size: 14px; color: var(--muted); }
 .cityquick button { font: inherit; font-size: 14px; color: #e6e6ec; background: none; border: 0; border-bottom: 1px solid #4a4955; padding: 2px 1px; cursor: pointer; }
-.cityquick button:hover { color: #ffed00; border-color: #ffed00; }
+.cityquick button:hover { color: #eafb04; border-color: #eafb04; }
 .herophoto { position: relative; margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 562 / 520; max-width: 100%; background: #1a1920; }
 .herophoto img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .herophoto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(13 12 17 / 0.55), transparent 45%); pointer-events: none; }
@@ -298,7 +298,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 .marquee { background: #0d0c11; overflow: hidden; padding-block: 22px; border-bottom: 1px solid var(--line); }
 .marquee .track { display: flex; gap: 56px; width: max-content; animation: slide 44s linear infinite; }
 .marquee span { font-family: var(--font-display); font-size: clamp(28px, 3.2vw, 40px); letter-spacing: 0.03em; text-transform: uppercase; color: #6f6f7b; white-space: nowrap; display: flex; align-items: center; gap: 56px; }
-.marquee span::after { content: ""; width: 7px; height: 7px; background: #ffed00; border-radius: 50%; }
+.marquee span::after { content: ""; width: 7px; height: 7px; background: #eafb04; border-radius: 50%; }
 @keyframes slide { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee .track { animation: none; } }
 
@@ -313,7 +313,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 .wayt { display: grid; gap: 6px; padding: 18px 18px 20px; align-content: start; }
 .wayt b { font-size: 20px; font-weight: 700; }
 .wayt span { color: var(--muted); font-size: 15px; }
-.wayt em { font-style: normal; font-weight: 700; font-size: 14px; margin-top: 6px; color: #ffed00; }
+.wayt em { font-style: normal; font-weight: 700; font-size: 14px; margin-top: 6px; color: #eafb04; }
 
 .deals { padding-top: 48px; }
 .deals h2 { font-family: var(--font-display); font-weight: 400; font-size: 44px; letter-spacing: 0.005em; }
@@ -347,7 +347,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 .faqlist summary { cursor: pointer; list-style: none; padding: 20px 40px 20px 0; font-size: 18px; font-weight: 600; position: relative; }
 .faqlist summary::-webkit-details-marker { display: none; }
 .faqlist summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 400; color: var(--muted); transition: transform 0.15s; }
-.faqlist details[open] summary::after { transform: translateY(-50%) rotate(45deg); color: #ffed00; }
+.faqlist details[open] summary::after { transform: translateY(-50%) rotate(45deg); color: #eafb04; }
 .faqlist p { margin: 0 0 20px; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 62ch; }
 .faqlist a { color: #ffffff; }
 .inlinelink { font: inherit; color: #ffffff; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -355,7 +355,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 .split { padding-block: 80px 32px; }
 .splitgrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; }
 .joincard, .ownercard { border-radius: 18px; padding: 34px; border: 1px solid var(--line); }
-.joincard { background: #ffed00; color: #0d0c11; border-color: #ffed00; }
+.joincard { background: #eafb04; color: #0d0c11; border-color: #eafb04; }
 .joincard .eyebrow { color: #0d0c11; }
 .joincard p { color: #33323b; }
 .ownercard { background: var(--surface); }
@@ -382,7 +382,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 #helpForm label { font-size: 13px; font-weight: 600; color: #55565f; margin-top: 4px; }
 #helpForm input, #helpForm select, #helpForm textarea { border: 1px solid #d9d9e0; border-radius: 10px; padding: 10px 12px; background: #ffffff; color: #0d0c11; font: inherit; }
 #helpForm .pillbtn { margin-top: 8px; background: #0d0c11; color: #ffffff; border-color: #0d0c11; }
-.favbtn[aria-pressed=true] { background: #ffed00; color: #0d0c11; border-color: #ffed00; }
+.favbtn[aria-pressed=true] { background: #eafb04; color: #0d0c11; border-color: #eafb04; }
 .ownerbadge { font-size: 11px; font-weight: 700; color: #0d0c11; background: #ffffff; border-radius: 999px; padding: 3px 8px; }
 
 footer { margin-top: 56px; background: #08070b; color: #d6d7de; border-top: 1px solid var(--line); }
@@ -391,7 +391,7 @@ footer .footbrand h3 { font-family: var(--font-display); font-weight: 400; font-
 footer h4 { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8b8c97; margin: 0 0 12px; }
 footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
 footer a, footer .inlinelink { color: #e6e6ec; text-decoration: none; font-size: 15px; }
-footer a:hover, footer .inlinelink:hover { color: #ffed00; }
+footer a:hover, footer .inlinelink:hover { color: #eafb04; }
 footer .footbrand p { font-size: 14px; color: #8b8c97; max-width: 36ch; margin: 0; }
 footer .strip { height: 10px; max-width: 120px; }
 footer .strip i:nth-child(even) { background: #ffffff; }
@@ -422,6 +422,8 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   .navlinks .navcta { padding: 10px 12px; font-size: 13px; margin-left: 2px; }
   .navlinks #acctLink, .navlinks a[href="#clubs"]:not(.navcta) { display: none; }
   .navlinks .long { display: none; }
+  .navlinks #raceLink { display: none; }
+  .navpill .brand .wordmark { height: 21px; }
   .hero { padding-block: 28px 40px; }
   .hero .lede { font-size: 17px; }
   .hero .searchbig .go { padding: 12px 16px; }
@@ -431,6 +433,68 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   .joincard, .ownercard { padding: 24px; }
   .helpfab { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
   .proofrow b { font-size: 36px; }
+}
+
+
+/* ---------- Motion ---------- */
+.navpill .brand .wordmark { height: 30px; width: auto; display: block; }
+.footlogo { height: 40px; width: auto; display: block; margin-bottom: 14px; }
+.progress { position: fixed; z-index: 1100; left: 0; top: 0; height: 3px; width: 100%; background: #eafb04; transform-origin: 0 50%; transform: scaleX(0); }
+.topnav .navpill { transition: padding 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; }
+.topnav.scrolled .navpill { padding-top: 3px; padding-bottom: 3px; box-shadow: 0 14px 40px rgb(0 0 0 / 0.45); }
+.typed { color: #eafb04; white-space: nowrap; }
+.caret { display: inline-block; width: 0.06em; height: 0.78em; margin-left: 0.04em; background: #eafb04; vertical-align: -0.04em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes kenburns { from { transform: scale(1.14); } to { transform: scale(1.02); } }
+@keyframes cardup { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes drift { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.07) translate(-1.5%, -1%); } }
+.herotext > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.herotext > :nth-child(1) { animation-delay: 0.05s; } .herotext > :nth-child(2) { animation-delay: 0.15s; }
+.herotext > :nth-child(3) { animation-delay: 0.27s; } .herotext > :nth-child(4) { animation-delay: 0.39s; } .herotext > :nth-child(5) { animation-delay: 0.5s; }
+.navpill .brand .wordmark { animation: wipe 0.9s cubic-bezier(0.7, 0, 0.2, 1) 0.1s both; }
+.herophoto { animation: wipe 1.1s cubic-bezier(0.7, 0, 0.2, 1) 0.15s both; }
+.herophoto img { animation: kenburns 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both, drift 18s ease-in-out 2s infinite alternate; }
+.photocard { animation: cardup 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 1s both; }
+.reveal-pending { opacity: 0; transform: translateY(28px); }
+.revealed { opacity: 1; transform: none; transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.revealed .way { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.revealed .way:nth-child(2) { animation-delay: 0.1s; } .revealed .way:nth-child(3) { animation-delay: 0.2s; }
+.revealed .rclist li { animation: rise 0.5s ease both; }
+.revealed .rclist li:nth-child(2) { animation-delay: 0.05s; } .revealed .rclist li:nth-child(3) { animation-delay: 0.1s; } .revealed .rclist li:nth-child(4) { animation-delay: 0.15s; }
+.revealed .rclist li:nth-child(5) { animation-delay: 0.2s; } .revealed .rclist li:nth-child(6) { animation-delay: 0.25s; } .revealed .rclist li:nth-child(7) { animation-delay: 0.3s; } .revealed .rclist li:nth-child(8) { animation-delay: 0.35s; }
+.sechead h2, .story h2, .deals h2 { position: relative; padding-bottom: 14px; }
+.sechead h2::after, .story h2::after, .deals h2::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 64px; background: #eafb04; transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.7s cubic-bezier(0.7, 0, 0.2, 1) 0.2s; }
+.revealed h2::after, h2.drawn::after { transform: scaleX(1); }
+.way img { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.way:hover img { transform: scale(1.06); }
+.way { overflow: hidden; }
+.wayt em { transition: letter-spacing 0.25s ease; }
+.way:hover .wayt em { letter-spacing: 0.02em; }
+.wayt em::after { content: ""; }
+.pillbtn, .act, .navcta, .go, .tool, .pill { transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
+.pillbtn:hover, .act:hover, .navlinks .navcta:hover, .go:hover { transform: translateY(-1px); }
+.pillbtn:active, .act:active, .go:active, .pill:active { transform: translateY(0) scale(0.98); }
+.hero .searchbig .box { transition: box-shadow 0.2s ease; }
+.hero .searchbig .box:focus-within { box-shadow: 0 0 0 4px rgb(234 251 4 / 0.55), 0 16px 44px rgb(0 0 0 / 0.45); }
+.marquee:hover .track { animation-play-state: paused; }
+.marquee span { transition: color 0.2s ease; }
+.marquee span:hover { color: #ffffff; }
+.dealcard { transition: transform 0.2s ease, border-color 0.2s ease; }
+.dealcard:hover { transform: translateY(-3px); }
+.card { transition: background-color 0.15s ease; }
+.proofrow b { font-variant-numeric: tabular-nums; }
+.faqlist details[open] p { animation: rise 0.35s ease both; }
+@media (max-width: 560px) {
+  .navpill .brand .wordmark { height: 19px; }
+  .navpill { padding-right: 5px; }
+  .navlinks .navcta { margin-left: 0; padding: 10px 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .reveal-pending { opacity: 1; transform: none; }
+  .caret { display: none; }
 }
 
 /* Footer */
@@ -480,10 +544,11 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 }
 </style>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
 <div class="announce gut"><div class="wrap"><span>New: save your race results and favourite clubs.</span> <a href="account/">Create a free account <span aria-hidden="true">→</span></a></div></div>
 <header class="topnav gut">
   <nav class="navpill wrap" aria-label="Main">
-    <a class="brand" href="#top" aria-label="HYROX RDU home"><img class="mark" src="brand/hyroxrdu-mark-light.svg" alt="" width="44" height="31"><b id="brandName">HYROX RDU</b></a>
+    <a class="brand" href="#top" aria-label="HYROX RDU home"><img class="wordmark" src="brand/hyroxrdu-wordmark-on-light-800.png" alt="HYROX RDU" width="800" height="95"></a>
     <div class="navlinks">
       <a href="#clubs">Clubs</a>
       <a id="raceLink" href="#" target="_blank" rel="noopener">Race<span class="long"> analyser</span></a>
@@ -498,7 +563,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   <div class="wrap herogrid">
     <div class="herotext">
       <p class="crumb"><span class="dot" aria-hidden="true"></span>Raleigh–Durham HYROX training guide</p>
-      <h1>Find your HYROX club in the Triangle.</h1>
+      <h1>Find your HYROX club in<br><span class="typed" id="typed">Raleigh</span><span class="caret" aria-hidden="true"></span></h1>
       <p class="lede">Every official HYROX Training Club from Raleigh to Chapel Hill, with intro offers, prices, hours and the quickest way to book a first session.</p>
       <div class="searchbig">
         <div class="searchwrap">
@@ -527,7 +592,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   </div>
 </section>
 
-<section class="proof gut" aria-label="At a glance">
+<section class="proof gut" aria-label="At a glance" data-reveal>
   <div class="wrap proofrow">
     <div><b id="sTri">–</b><span>clubs in the Triangle</span></div>
     <div><b id="sClubs">–</b><span>across North Carolina</span></div>
@@ -540,7 +605,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   <div class="track"><span>SkiErg</span><span>Sled Push</span><span>Sled Pull</span><span>Burpee Broad Jumps</span><span>Rowing</span><span>Farmers Carry</span><span>Sandbag Lunges</span><span>Wall Balls</span><span aria-hidden="true">SkiErg</span><span aria-hidden="true">Sled Push</span><span aria-hidden="true">Sled Pull</span><span aria-hidden="true">Burpee Broad Jumps</span><span aria-hidden="true">Rowing</span><span aria-hidden="true">Farmers Carry</span><span aria-hidden="true">Sandbag Lunges</span><span aria-hidden="true">Wall Balls</span></div>
 </div>
 
-<section class="ways gut" aria-labelledby="waysTitle">
+<section class="ways gut" aria-labelledby="waysTitle" data-reveal>
   <div class="wrap">
     <div class="sechead"><h2 id="waysTitle">Start here</h2><p>Three ways to use HYROX RDU, whether you're booking a first class or chasing a PR.</p></div>
     <div class="waygrid">
@@ -560,7 +625,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   </div>
 </section>
 
-<section class="deals gut" aria-labelledby="dealsTitle">
+<section class="deals gut" aria-labelledby="dealsTitle" data-reveal>
   <div class="wrap">
     <div class="head"><h2 id="dealsTitle">Intro deals right now</h2><span style="display:flex;align-items:center;gap:10px"><span class="note" id="dealsNote"></span><button class="railbtn" type="button" id="railL" aria-label="Scroll deals left">‹</button><button class="railbtn" type="button" id="railR" aria-label="Scroll deals right">›</button></span></div>
     <div class="rail" id="dealRail"></div>
@@ -621,7 +686,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 </section>
 <div id="toast" class="toast" role="status" hidden></div>
 
-<section class="story gut" aria-labelledby="storyTitle">
+<section class="story gut" aria-labelledby="storyTitle" data-reveal>
   <div class="wrap storygrid">
     <figure class="storyphoto"><img src="img/skierg.jpg" width="1023" height="576" alt="An athlete pulling on a SkiErg" loading="lazy"></figure>
     <div>
@@ -642,7 +707,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   </div>
 </section>
 
-<section class="faq gut" id="faq" aria-labelledby="faqTitle">
+<section class="faq gut" id="faq" aria-labelledby="faqTitle" data-reveal>
   <div class="wrap faqgrid">
     <div class="sechead"><h2 id="faqTitle">Questions</h2><p>Still deciding? Use the <button type="button" class="inlinelink" id="faqAsk">Ask us</button> form and we'll reply by email.</p></div>
     <div class="faqlist">
@@ -655,7 +720,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   </div>
 </section>
 
-<section class="split gut" id="join" aria-label="Join and owners">
+<section class="split gut" id="join" aria-label="Join and owners" data-reveal>
   <div class="wrap splitgrid">
     <div class="joincard">
       <div class="eyebrow">Join the crew</div>
@@ -694,7 +759,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 <footer class="gut" id="about">
   <div class="wrap footgrid">
     <div class="footbrand">
-      <img class="footlogo" src="brand/hyroxrdu-logo-dark.svg" alt="HYROX RDU" width="236" height="44">
+      <img class="footlogo" src="brand/hyroxrdu-wordmark-on-dark-800.png" alt="HYROX RDU" width="800" height="95">
       <p>The independent guide to HYROX training in Raleigh, Durham, Chapel Hill and across North Carolina.</p>
     </div>
     <div><h4>Explore</h4><ul><li><a href="#clubs">Club finder</a></li><li><a id="raceLink3" href="#">Race analyser</a></li><li><a href="#faq">FAQ</a></li><li><a href="account/">My account</a></li></ul></div>
@@ -720,12 +785,70 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   const CITIES = [["Charlotte",35.2271,-80.8431],["Raleigh",35.7796,-78.6382],["Durham",35.994,-78.8986],["Greensboro",36.0726,-79.792],["Winston-Salem",36.0999,-80.2442],["Wilmington",34.2104,-77.8868],["Asheville",35.5951,-82.5515],["Fayetteville",35.0527,-78.8784],["Greenville",35.6127,-77.3664],["Hickory",35.7332,-81.3412],["Boone",36.2168,-81.6746],["Jacksonville",34.7541,-77.4302],["Chapel Hill",35.9132,-79.0558],["Cary",35.7915,-78.7811],["Concord",35.4088,-80.5795],["Gastonia",35.2621,-81.1873],["Outer Banks",35.95,-75.62],["Rocky Mount",35.9382,-77.7905]];
 
   document.title = SITE.brand;
-  $("brandName").textContent = SITE.brand; if ($("footBrand")) $("footBrand").textContent = SITE.brand;
+  if ($("brandName")) $("brandName").textContent = SITE.brand; if ($("footBrand")) $("footBrand").textContent = SITE.brand;
   ["raceLink", "raceLink3"].forEach(id => { const el = $(id); if (!el) return; if (SITE.raceUrl) el.href = SITE.raceUrl; else el.hidden = true; });
   if (!/^https?:/.test(SITE.raceUrl || "")) ["raceLink"].forEach(id => { const el = $(id); if (el) el.removeAttribute("target"); });
   if (window.RDU) RDU.mountAccountLink($("acctLink"), "");
 
   const wr = $("wayRace"); if (wr) { if (SITE.raceUrl) wr.href = SITE.raceUrl; if (!/^https?:/.test(SITE.raceUrl || "")) wr.removeAttribute("target"); }
+
+
+  // ---------- motion: typed city, placeholder hints, scroll progress, reveals, count-up
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (function typeCities() {
+    const el = $("typed"); if (!el || still) return;
+    const words = ["Raleigh", "Durham", "Cary", "Chapel Hill", "Wake Forest", "the Triangle"];
+    let w = 0, i = words[0].length, del = true;  // start with "Raleigh" fully shown
+    setTimeout(function tick() {
+      const word = words[w];
+      i += del ? -1 : 1; el.textContent = word.slice(0, i);
+      let wait = del ? 45 : 85;
+      if (!del && i === word.length) { del = true; wait = w === words.length - 1 ? 3200 : 1500; }
+      else if (del && i === 0) { del = false; w = (w + 1) % words.length; wait = 280; }
+      setTimeout(tick, wait);
+    }, 2200);
+  })();
+  (function hintSearch() {
+    const q = $("q"); if (!q || still) return;
+    const hints = ["Try “Durham”", "Try “27605”", "Try “CrossFit”", "Try “Cary”", "City, ZIP code or club"]; let k = 0;
+    setInterval(() => { if (document.activeElement !== q && !q.value) { q.placeholder = hints[k]; k = (k + 1) % hints.length; } }, 2600);
+  })();
+  (function scrollFx() {
+    const bar = $("progress"), nav = document.querySelector(".topnav");
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+      nav.classList.toggle("scrolled", scrollY > 40);
+    };
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  })();
+  function countUp(el) {
+    if (el.dataset.counted) return; el.dataset.counted = "1";
+    const target = parseInt(el.textContent, 10); if (!target || still) return;
+    const t0 = performance.now(), dur = 1100;
+    (function step(now) {
+      const p = Math.min(1, Math.max(0, (now - t0) / dur)); // rAF time can be a hair before t0
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step); else el.textContent = target;
+    })(t0);
+  }
+  function reveal(el) {
+    if (el.classList.contains("revealed")) return;
+    el.classList.remove("reveal-pending"); el.classList.add("revealed");
+    if (el.classList.contains("proof")) el.querySelectorAll("b").forEach(countUp);
+  }
+  function setupReveals() {
+    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } }), { threshold: 0.12 });
+    document.querySelectorAll("[data-reveal]").forEach(el => {
+      // Only hide what starts below the fold, so the first screen is always complete.
+      if (!still && el.getBoundingClientRect().top > innerHeight * 0.9) { el.classList.add("reveal-pending"); io.observe(el); }
+      else reveal(el);
+    });
+    // A jump (anchor link, scrollbar drag) can skip past a section without it ever intersecting:
+    // anything that is in view or already above the viewport is shown right away.
+    const sweep = () => document.querySelectorAll(".reveal-pending").forEach(el => { if (el.getBoundingClientRect().top < innerHeight * 0.92) reveal(el); });
+    addEventListener("scroll", sweep, { passive: true }); addEventListener("hashchange", () => setTimeout(sweep, 50));
+  }
 
   // ---------- join list + help panel (Supabase leads)
   async function sendLead(fields, note) {
@@ -1162,7 +1285,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
     $("sClubs").textContent = gyms.length; $("sDeals").textContent = gyms.filter(g => g.deals.length).length;
     const areas = [...new Set(gyms.map(g => g.county))].sort();
     $("area").innerHTML = `<option value="">All counties</option>` + areas.map(a => `<option value="${esc(a)}">${esc(a)} County · ${gyms.filter(g => g.county === a).length}</option>`).join("");
-    buildPills(); drawRamp(); renderDeals(); initMap(); update();
+    buildPills(); drawRamp(); renderDeals(); initMap(); update(); setupReveals();
     const openFromHash = () => {
       const h = decodeURIComponent(location.hash.slice(1));
       const hit = h && gyms.find(g => slug(g) === h);

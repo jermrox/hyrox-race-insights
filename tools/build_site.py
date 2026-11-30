@@ -89,17 +89,17 @@ race = race.replace('--font-body: "Inter", system-ui, -apple-system, "Segoe UI",
 RACE_THEME = """
 :root:root, :root:root[data-theme] {
   --bg: #0b0b0b; --surface: #161616; --fg: #ffffff; --muted: #a3a3a3; --line: #2e2e2e;
-  --ink: #ffed00; --ink-fg: #000000; --faster: #338ced; --slower: #eb6263; --neutral: #6b6b6b; --mark: #ffed00;
+  --ink: #eafb04; --ink-fg: #000000; --faster: #338ced; --slower: #eb6263; --neutral: #6b6b6b; --mark: #eafb04;
   color-scheme: dark;
 }
 h1, h2, h3 { font-weight: 400; letter-spacing: 0.01em; } h1 { font-size: clamp(44px, 6vw, 72px); } .kpi .v, .split .v { font-weight: 400; font-size: 34px; }
 .panel { border-radius: 6px; }
-.sitebar { border-bottom-color: #ffed00 !important; }
-.sitebar .s i { background: #ffed00 !important; } .sitebar .s i:nth-child(even) { background: #ffffff !important; }
-.stats { border-top-color: #ffed00; }
+.sitebar { border-bottom-color: #eafb04 !important; }
+.sitebar .s i { background: #eafb04 !important; } .sitebar .s i:nth-child(even) { background: #ffffff !important; }
+.stats { border-top-color: #eafb04; }
 select, input[type=text] { border-radius: 4px; }
 """
-race = race.replace("</style>", RACE_THEME + ".savebtn { margin-left: auto; border-radius: 999px; border: 1.5px solid #ffed00; background: #ffed00; color: #000; font-weight: 800; padding: 8px 16px; cursor: pointer; font: inherit; font-weight: 800; }\n</style>", 1)
+race = race.replace("</style>", RACE_THEME + ".savebtn { margin-left: auto; border-radius: 999px; border: 1.5px solid #eafb04; background: #eafb04; color: #000; font-weight: 800; padding: 8px 16px; cursor: pointer; font: inherit; font-weight: 800; }\n</style>", 1)
 SAVE_JS = """
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 """ + CONFIG_TAG + """
@@ -130,7 +130,7 @@ race = race.replace("h1, h2, h3 { font-family: var(--font-display); text-wrap: b
                     ".sitebar .s i { background: #0b7a55; border-radius: 1px; } .sitebar .s i:nth-child(even) { background: var(--fg); }\n"
                     ".sitebar nav { margin-left: auto; display: flex; gap: 14px; }")
 race = race.replace('<div class="wrap">\n  <header>',
-                    f'<div class="wrap">\n  <div class="sitebar"><a class="b" href="../"><img src="../brand/hyroxrdu-mark-dark.svg" alt="" width="44" height="31" style="height:28px;width:auto">{SITE["brand"]}</a>'
+                    f'<div class="wrap">\n  <div class="sitebar"><a class="b" href="../"><img src="../brand/hyroxrdu-wordmark-on-dark-800.png" alt="{SITE["brand"]}" width="800" height="95" style="height:30px;width:auto;display:block"></a>'
                     '<nav><a href="../">Club finder</a><a href="./" aria-current="page">Race analyser</a></nav></div>\n  <header>', 1)
 race = race.replace("Analysis from <a href=\"https://github.com/jermrox/hyrox-race-insights\">Hyrox Race Insights</a>.",
                     "Analysis from <a href=\"https://github.com/jermrox/hyrox-race-insights\">Hyrox Race Insights</a>; results refresh weekly.")

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Cg fill='%23ffed00'%3E%3Crect x='5' y='8' width='3' height='16'/%3E%3Crect x='13' y='8' width='3' height='16'/%3E%3Crect x='21' y='8' width='3' height='16'/%3E%3C/g%3E%3Cg fill='%23f4f6f2'%3E%3Crect x='9' y='8' width='3' height='16'/%3E%3Crect x='17' y='8' width='3' height='16'/%3E%3Crect x='25' y='8' width='2' height='16'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<title>Gym owners · HYROX RDU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script>window.SITE = {"brand": "HYROX RDU", "tagline": "Find your HYROX club in the Triangle", "domain": "hyroxrdu.com", "supabaseUrl": "", "supabaseAnonKey": "", "tiles": true, "raceUrl": "race/"};</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../assets/rdu.js"></script>
+
+<header class="topnav gut"><nav class="navpill wrap" aria-label="Main">
+  <a class="brand" href="../"><span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>HYROX RDU</b></a>
+  <div class="navlinks"><a href="../#clubs">Clubs</a><a href="../account/">Account</a><a href="./" aria-current="page">Owners</a></div>
+</nav></header>
+
+<main class="gut"><div class="wrap" style="display:grid;gap:28px">
+  <div>
+    <div class="eyebrow">Gym owner portal</div>
+    <h1>Own your listing</h1>
+    <p class="muted">Claim your HYROX Training Club to publish your own prices, intro offer, hours and booking link. We verify each claim before edits go live, usually within two business days.</p>
+  </div>
+
+  <div class="banner" id="offline" hidden>The owner portal opens soon. In the meantime, update your profile in the official HYROX finder; it flows through to this site on the next refresh.</div>
+
+  <section class="card" id="signin" hidden aria-labelledby="siTitle">
+    <h2 id="siTitle">Sign in with your work email</h2>
+    <p class="note">Use an address at your gym's domain if you can. It makes verification faster.</p>
+    <form id="siForm" class="row" novalidate>
+      <input id="siEmail" type="email" required placeholder="owner@yourgym.com" autocomplete="email" aria-label="Work email">
+      <button class="pillbtn accent" type="submit">Email me a link</button>
+    </form>
+    <p class="formnote" id="siNote" aria-live="polite"></p>
+  </section>
+
+  <div id="portal" hidden style="display:grid;gap:20px">
+    <section class="card" aria-labelledby="cTitle">
+      <h2 id="cTitle">Your clubs</h2>
+      <ul class="list" id="claims"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="nTitle">
+      <h2 id="nTitle">Claim a club</h2>
+      <div class="field"><label for="gymSearch">Find your club</label><input id="gymSearch" type="search" placeholder="Type your club's name" autocomplete="off"></div>
+      <div class="suggest" id="gymResults" hidden></div>
+      <form id="claimForm" hidden style="display:grid;gap:12px" novalidate>
+        <p class="note" id="claimGym"></p>
+        <div class="grid2">
+          <div class="field"><label for="cRole">Your role</label><input id="cRole" required placeholder="Owner, head coach, manager…" maxlength="80"></div>
+          <div class="field"><label for="cPhone">Phone at the club</label><input id="cPhone" type="tel" maxlength="40" placeholder="(919) 555-0100"></div>
+        </div>
+        <div class="field"><label for="cEvidence">How can we verify you?</label><textarea id="cEvidence" rows="3" maxlength="1000" placeholder="e.g. I'm listed on our website's team page, or email me at the gym's address."></textarea></div>
+        <div class="row"><button class="pillbtn accent" type="submit">Submit claim</button><span class="formnote" id="claimNote" aria-live="polite"></span></div>
+      </form>
+    </section>
+
+    <section class="card" id="editor" hidden aria-labelledby="eTitle">
+      <div class="row" style="justify-content:space-between"><h2 id="eTitle">Edit listing</h2><a class="pillbtn small ghost" id="viewLive" href="../" target="_blank" rel="noopener">View on site</a></div>
+      <form id="editForm" style="display:grid;gap:14px" novalidate>
+        <div class="field"><label for="eDesc">About the club</label><textarea id="eDesc" rows="4" maxlength="2000"></textarea></div>
+        <div class="grid2">
+          <div class="field"><label for="ePhone">Phone</label><input id="ePhone" type="tel" maxlength="40"></div>
+          <div class="field"><label for="eInsta">Instagram handle</label><input id="eInsta" maxlength="60" placeholder="@yourgym"></div>
+          <div class="field"><label for="eWeb">Website</label><input id="eWeb" type="url" maxlength="300" placeholder="https://"></div>
+          <div class="field"><label for="eBook">Booking link</label><input id="eBook" type="url" maxlength="300" placeholder="https://"></div>
+        </div>
+        <div class="field"><label for="eDeals">Intro offers (one per line)</label><textarea id="eDeals" rows="3" placeholder="First week free for Triangle residents"></textarea></div>
+        <div class="field"><label for="ePrices">Prices and packages (one per line)</label><textarea id="ePrices" rows="4" placeholder="Unlimited membership: $189/month"></textarea></div>
+        <div class="field"><label>Opening hours (24-hour, e.g. 05:00-21:00; leave blank if closed)</label><div class="hours" id="eHours"></div></div>
+        <div class="row"><button class="pillbtn accent" type="submit">Publish changes</button><span class="formnote" id="editNote" aria-live="polite"></span></div>
+      </form>
+    </section>
+    <div class="row"><span class="note" id="who"></span><button class="pillbtn small ghost" type="button" id="signOut">Sign out</button></div>
+  </div>
+</div></main>
+
+<footer class="gut"><div class="wrap">HYROX RDU is an independent community guide and is not affiliated with HYROX. Only official HYROX Training Clubs can be claimed.</div></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const toast = m => { $("toast").textContent = m; $("toast").hidden = false; setTimeout(() => $("toast").hidden = true, 2400); };
+  const DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+  if (!RDU.connected()) { $("offline").hidden = false; return; }
+
+  let gyms = [], picked = null, editing = null;
+  fetch("../data/gyms.json").then(r => r.json()).then(d => { gyms = d.gyms; });
+
+  $("siForm").onsubmit = async e => {
+    e.preventDefault(); const em = $("siEmail");
+    if (!em.checkValidity() || !em.value) { $("siNote").textContent = "Enter a valid email address."; return; }
+    $("siNote").textContent = "Sending…";
+    const { error } = await RDU.signIn(em.value, location.origin + location.pathname);
+    $("siNote").textContent = error ? "We couldn't send that link. Check the address and try again." : "Check your inbox for the sign-in link.";
+  };
+  $("signOut").onclick = async () => { await RDU.signOut(); toast("Signed out"); };
+
+  $("gymSearch").oninput = () => {
+    const q = $("gymSearch").value.trim().toLowerCase();
+    const hits = q.length < 2 ? [] : gyms.filter(g => g.name.toLowerCase().includes(q)).slice(0, 8);
+    $("gymResults").innerHTML = hits.map(g => `<button type="button" data-id="${g.id}"><span>${esc(g.name)}</span><span class="note">${esc(g.city)}</span></button>`).join("");
+    $("gymResults").hidden = !hits.length;
+  };
+  $("gymResults").onclick = e => {
+    const b = e.target.closest("[data-id]"); if (!b) return;
+    picked = gyms.find(g => g.id === b.dataset.id);
+    $("gymResults").hidden = true; $("gymSearch").value = picked.name;
+    $("claimGym").textContent = `Claiming ${picked.name}, ${picked.street}, ${picked.city}.`; $("claimForm").hidden = false; $("cRole").focus();
+  };
+  $("claimForm").onsubmit = async e => {
+    e.preventDefault();
+    if (!picked || !$("cRole").value.trim()) { $("claimNote").textContent = "Pick your club and add your role."; return; }
+    const { error } = await RDU.submitClaim({ gym_id: picked.id, gym_name: picked.name, role: $("cRole").value.trim(), contact_phone: $("cPhone").value.trim() || null, evidence: $("cEvidence").value.trim() || null });
+    $("claimNote").textContent = error ? (/duplicate/i.test(error.message) ? "You've already claimed this club." : "That didn't go through. Try again.") : "Claim sent. We'll email you once it's approved.";
+    if (!error) { $("claimForm").reset(); $("claimForm").hidden = true; $("gymSearch").value = ""; render(await RDU.user()); }
+  };
+
+  $("eHours").innerHTML = DAYS.map(d => `<span class="note" style="text-transform:capitalize">${d}</span><input id="h_${d}" placeholder="05:00-21:00" maxlength="40" aria-label="${d} hours">`).join("");
+  function openEditor(gymId) {
+    const g = gyms.find(x => x.id === gymId); if (!g) return;
+    editing = g; $("editor").hidden = false; $("eTitle").textContent = `Edit ${g.name}`; $("viewLive").href = "../#" + slug(g.name);
+    $("eDesc").value = g.description || ""; $("ePhone").value = g.phone || ""; $("eInsta").value = g.instagram ? "@" + g.instagram : "";
+    $("eWeb").value = g.website || ""; $("eBook").value = g.bookingUrl || "";
+    $("eDeals").value = (g.deals || []).map(d => d.text).join("\n"); $("ePrices").value = (g.prices || []).map(p => p.text).join("\n");
+    DAYS.forEach(d => $("h_" + d).value = ((g.hours || {})[d] || []).join(", "));
+    $("editor").scrollIntoView({ behavior: "smooth" });
+  }
+  $("editForm").onsubmit = async e => {
+    e.preventDefault(); if (!editing) return;
+    const lines = v => v.split("\n").map(t => t.trim()).filter(Boolean).slice(0, 8).map(text => ({ text: text.slice(0, 200) }));
+    const url = v => { v = v.trim(); return /^https?:\/\//.test(v) ? v : (v ? "https://" + v : null); };
+    const hours = {}; let bad = false;
+    DAYS.forEach(d => { const v = $("h_" + d).value.trim(); if (!v) return; const slots = v.split(",").map(s => s.trim()); if (!slots.every(s => /^\d{2}:\d{2}-\d{2}:\d{2}$/.test(s))) bad = true; hours[d] = slots; });
+    if (bad) { $("editNote").textContent = "Hours should look like 05:00-21:00 (add more with commas)."; return; }
+    const { error } = await RDU.saveOverride({
+      gym_id: editing.id, description: $("eDesc").value.trim() || null, phone: $("ePhone").value.trim() || null,
+      instagram: $("eInsta").value.trim().replace(/^@/, "") || null, website: url($("eWeb").value), booking_url: url($("eBook").value),
+      deals: lines($("eDeals").value), prices: lines($("ePrices").value), hours,
+    });
+    $("editNote").textContent = error ? "Couldn't publish. Check the links start with https:// and try again." : "Published. Your listing is live.";
+  };
+
+  async function render(u) {
+    $("signin").hidden = !!u; $("portal").hidden = !u;
+    if (!u) return;
+    $("who").textContent = `Signed in as ${u.email}`;
+    const [cl, ov] = await Promise.all([RDU.claims(), RDU.overrides()]);
+    if (!gyms.length) gyms = (await (await fetch("../data/gyms.json")).json()).gyms;
+    gyms = gyms.map(g => RDU.applyOverride(g, ov[g.id]));
+    $("claims").innerHTML = cl.length ? cl.map(c => `<li><span><span class="t">${esc(c.gym_name || c.gym_id)}</span><br><span class="s">Claimed ${new Date(c.created_at).toLocaleDateString()}</span></span><span class="row"><span class="badge ${c.status}">${c.status}</span>${c.status === "approved" ? `<button class="pillbtn small" type="button" data-edit="${esc(c.gym_id)}">Edit listing</button>` : ""}</span></li>`).join("")
+      : `<li class="empty">You haven't claimed a club yet.</li>`;
+  }
+  $("claims").onclick = e => { const b = e.target.closest("[data-edit]"); if (b) openEditor(b.dataset.edit); };
+  RDU.onAuth(render);
+})();
+</script>
+
+</body>
+</html>

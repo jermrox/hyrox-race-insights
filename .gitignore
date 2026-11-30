@@ -148,3 +148,7 @@ data
 # Race results are downloaded at deploy time by .github/workflows/pages.yml
 site/race/data/
 !site/data/
+
+# Scratch folder for tools/refresh_gyms.sh
+work/
+node_modules/

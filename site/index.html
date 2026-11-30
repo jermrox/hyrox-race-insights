@@ -7,12 +7,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Cg fill='%23ffed00'%3E%3Crect x='5' y='8' width='3' height='16'/%3E%3Crect x='13' y='8' width='3' height='16'/%3E%3Crect x='21' y='8' width='3' height='16'/%3E%3C/g%3E%3Cg fill='%23f4f6f2'%3E%3Crect x='9' y='8' width='3' height='16'/%3E%3Crect x='17' y='8' width='3' height='16'/%3E%3Crect x='25' y='8' width='2' height='16'/%3E%3C/g%3E%3C/svg%3E">
 </head>
 <body>
-<title>8 Stations NC</title>
-<meta name="description" content="Find every official HYROX Training Club in North Carolina: map, prices, intro deals, hours and contact details.">
+<title>HYROX RDU</title>
+<meta name="description" content="Find your HYROX club in Raleigh, Durham and across North Carolina: map, intro deals, prices, hours and a race analyser. Independent community guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
-<script>window.SITE = {"brand": "8 Stations NC", "tagline": "Find your HYROX club in North Carolina", "tiles": true, "raceUrl": "race/"}; window.SITE = Object.assign({ brand: "8 Stations NC", tagline: "Find your HYROX club in North Carolina", tiles: false, raceUrl: "https://claude.ai/artifact/NJ6yJp4mNduQRUvfK8Gk5z" }, window.SITE || {});</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<script>window.SITE = {"brand": "HYROX RDU", "tagline": "Find your HYROX club in the Triangle", "domain": "hyroxrdu.com", "supabaseUrl": "", "supabaseAnonKey": "", "tiles": true, "raceUrl": "race/"}; window.SITE = Object.assign({ brand: "HYROX RDU", tagline: "Find your HYROX club in the Triangle", tiles: false, raceUrl: "https://claude.ai/artifact/NJ6yJp4mNduQRUvfK8Gk5z" }, window.SITE || {});</script>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/rdu.js"></script>
 <style>
 .leaflet-image-layer,.leaflet-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane,.leaflet-pane>canvas,.leaflet-pane>svg,.leaflet-tile,.leaflet-tile-container,.leaflet-zoom-box{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:0 0}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:url(#default#VML);display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}svg.leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-pan-anim .leaflet-tile,.leaflet-zoom-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-control,.leaflet-popup-pane{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-image-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-image-layer.leaflet-interactive,.leaflet-marker-icon.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a{color:#0078a8}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;font-size:12px;font-size:.75rem;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:focus,.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:url(images/layers.png);width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:url(images/layers-2x.png);background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:13px;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:url(images/marker-icon.png)}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:focus,.leaflet-control-attribution a:hover{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;white-space:nowrap;-moz-box-sizing:border-box;box-sizing:border-box;background:rgba(255,255,255,.8);text-shadow:1px 1px #fff}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers{box-shadow:none}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-layers{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;font-size:1.08333em;min-height:1px}.leaflet-popup-content p{margin:17px 0;margin:1.3em 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:0 0}.leaflet-container a.leaflet-popup-close-button:focus,.leaflet-container a.leaflet-popup-close-button:hover{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto}.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before,.leaflet-tooltip-top:before{position:absolute;pointer-events:none;border:6px solid transparent;background:0 0;content:""}.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}@media print{.leaflet-control{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .leaflet-cluster-anim .leaflet-marker-icon,.leaflet-cluster-anim .leaflet-marker-shadow{-webkit-transition:-webkit-transform .3s ease-out,opacity .3s ease-in;-moz-transition:-moz-transform .3s ease-out,opacity .3s ease-in;-o-transition:-o-transform .3s ease-out,opacity .3s ease-in;transition:transform .3s ease-out,opacity .3s ease-in}.leaflet-cluster-spider-leg{-webkit-transition:-webkit-stroke-dashoffset .3s ease-out,-webkit-stroke-opacity .3s ease-in;-moz-transition:-moz-stroke-dashoffset .3s ease-out,-moz-stroke-opacity .3s ease-in;-o-transition:-o-stroke-dashoffset .3s ease-out,-o-stroke-opacity .3s ease-in;transition:stroke-dashoffset .3s ease-out,stroke-opacity .3s ease-in}
@@ -22,12 +24,12 @@
    Identity: the race itself. A 16-segment strip (8 runs, 8 stations) is the logo and recurring rule; condensed caps read like race bibs; turf green comes from the sled lane. */
 :root {
   /* Race-day theme: black arena, charcoal surfaces, high-visibility race yellow. One committed dark look. */
-  --bg: #0b0b0b;
-  --surface: #161616;
-  --raised: #202020;
+  --bg: #0d0c11;
+  --surface: #15141b;
+  --raised: #1e1d25;
   --fg: #ffffff;
-  --muted: #a3a3a3;
-  --line: #2e2e2e;
+  --muted: #9b9ca8;
+  --line: #2a2933;
   --ink: #000000;
   --ink-fg: #ffffff;
   --turf: #ffed00;
@@ -37,11 +39,11 @@
   --deal: #ffed00;
   --price: #6aabf1;
   --c0: #1d1d1d; --c1: #3a3713; --c2: #635d12; --c3: #9a9010; --c4: #d4c606; --c5: #ffed00;
-  --county-line: #0b0b0b;
+  --county-line: #0d0c11;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 30px rgb(0 0 0 / 0.45);
-  --font-display: "Archivo", "Arial Black", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --r: 6px;
+  --font-display: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Hanken Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 14px;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -239,6 +241,118 @@ select { background: var(--raised); border: 1px solid var(--line); border-radius
 .toast { position: fixed; z-index: 2000; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--ink-fg); padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; box-shadow: var(--shadow); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* ---------- Pace-style layout ---------- */
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+.topnav { position: fixed; z-index: 1000; left: 0; right: 0; top: calc(14px + env(safe-area-inset-top, 0px)); pointer-events: none; }
+.navpill { pointer-events: auto; display: flex; align-items: center; gap: 16px; background: #ffffff; color: #0d0c11; border-radius: 12px; padding: 6px 6px 6px 16px; box-shadow: 0 10px 40px rgb(0 0 0 / 0.35); }
+.navpill .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.navpill .brand .strip { width: 44px; height: 16px; }
+.navpill .brand b { font-family: var(--font-display); font-size: 26px; font-weight: 400; letter-spacing: 0.02em; color: #0d0c11; white-space: nowrap; }
+.navpill .brand .strip i { background: #0d0c11; } .navpill .brand .strip i:nth-child(even) { background: #ffed00; }
+.navlinks { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.navlinks a { color: #0d0c11; text-decoration: none; font-size: 14px; font-weight: 500; padding: 9px 12px; border-radius: 8px; white-space: nowrap; }
+.navlinks a:hover { background: #f1f1f4; }
+.navlinks .navcta { background: #0d0c11; color: #fff; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 13px; padding: 12px 18px; }
+.navlinks .navcta:hover { background: #24232c; }
+.hero { position: relative; min-height: min(92vh, 860px); display: grid; place-items: center; text-align: center; overflow: hidden; background: #08070b; }
+#lanes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.heroshade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, rgb(13 12 17 / 0.1) 0%, rgb(13 12 17 / 0.65) 62%, #0d0c11 100%), linear-gradient(to bottom, rgb(13 12 17 / 0.25), rgb(13 12 17 / 0.5) 70%, #0d0c11); }
+.herobody { position: relative; z-index: 1; width: 100%; max-width: 900px; padding-block: calc(140px + env(safe-area-inset-top, 0px)) 72px; display: grid; justify-items: center; gap: 18px; }
+.kicker { font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #ffed00; }
+.hero h1 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(56px, 9vw, 120px); line-height: 0.9; letter-spacing: 0.01em; }
+.hero .lede { font-size: 18px; color: #b7b8c3; max-width: 56ch; margin: 0; }
+.hero .searchbig { width: min(640px, 100%); display: block; }
+.hero .searchwrap { display: block; }
+.hero .searchbig .box { background: #ffffff; border: 0; border-radius: 999px; padding: 6px 6px 6px 22px; box-shadow: 0 16px 50px rgb(0 0 0 / 0.5); }
+.hero .searchbig input { color: #0d0c11; font-size: 17px; }
+.hero .searchbig input::placeholder { color: #6d6e7a; }
+.hero .searchbig .go { border-radius: 999px; background: #0d0c11; color: #ffffff; padding: 13px 22px; font-weight: 700; letter-spacing: 0.04em; }
+.suggest { text-align: left; }
+.herobtns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.pillbtn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 12px 22px; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; border: 1.5px solid #ffffff; background: #ffffff; color: #0d0c11; white-space: nowrap; font-family: var(--font-body); }
+.pillbtn:hover { background: #ececf1; }
+.pillbtn.ghost { background: transparent; color: #ffffff; border-color: rgb(255 255 255 / 0.5); }
+.pillbtn.ghost:hover { border-color: #ffffff; background: rgb(255 255 255 / 0.08); }
+.indep { font-size: 12px; color: #80818d; }
+.marquee { border-block: 1px solid var(--line); background: #0d0c11; overflow: hidden; padding-block: 26px; }
+.marquee .track { display: flex; gap: 64px; width: max-content; animation: slide 38s linear infinite; }
+.marquee span { font-family: var(--font-display); font-size: clamp(30px, 3.6vw, 46px); letter-spacing: 0.04em; text-transform: uppercase; color: #ffffff; white-space: nowrap; display: flex; align-items: center; gap: 64px; }
+.marquee span::after { content: ""; width: 10px; height: 10px; background: #ffed00; transform: rotate(45deg); }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee .track { animation: none; } }
+.concept { padding-block: 88px 56px; }
+.conceptgrid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 56px; align-items: center; }
+.concept h2, .split h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 5.4vw, 72px); line-height: 0.92; margin: 8px 0 18px; }
+.concept p, .split p { color: var(--muted); font-size: 17px; max-width: 58ch; margin: 0 0 22px; }
+.eyebrow { font-family: var(--font-body); font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #ffed00; }
+.concept .stats { border-top: 1px solid var(--line); }
+.stat .v { font-family: var(--font-display); font-weight: 400; font-size: clamp(48px, 5vw, 68px); }
+.racecard { background: linear-gradient(160deg, #1b1a22, #121117); border: 1px solid var(--line); border-radius: 22px; padding: 26px; box-shadow: var(--shadow); }
+.rchead { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.rclist { list-style: none; margin: 0 0 18px; padding: 0; display: grid; }
+.rclist li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.rclist li:first-child { font-family: var(--font-display); font-size: 30px; color: #ffed00; justify-content: flex-start; gap: 8px; }
+.rclist li:first-child em { font-style: normal; color: var(--fg); }
+.rclist b { font-family: var(--font-display); font-weight: 400; font-size: 22px; letter-spacing: 0.03em; }
+.rcstrip { height: 8px; }
+.deals { padding-top: 24px; }
+.deals h2, .sidehead b, .dhead h2, .sec h3, footer h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.02em; }
+.deals h2 { font-size: 40px; }
+.sidehead b { font-size: 28px; }
+.dealcard { border-radius: 16px; }
+.dealcard .g { font-family: var(--font-display); font-weight: 400; font-size: 22px; letter-spacing: 0.02em; }
+.filters, .mapwrap, .side { border-radius: 18px; }
+.dhead h2 { font-size: clamp(34px, 3.4vw, 46px); }
+.sec h3 { font-size: 24px; }
+footer h3 { font-size: 26px; }
+.mono { font-family: var(--font-display); font-weight: 400; font-size: 22px; border-radius: 12px; }
+.act, .act.primary { border-radius: 999px; }
+.split { padding-block: 72px 24px; }
+.splitgrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; }
+.joincard, .ownercard { border-radius: 22px; padding: 34px; border: 1px solid var(--line); }
+.joincard { background: #ffed00; color: #0d0c11; border-color: #ffed00; }
+.joincard .eyebrow { color: #0d0c11; }
+.joincard p { color: #2a2933; }
+.ownercard { background: var(--surface); }
+.joinform { display: flex; gap: 8px; flex-wrap: wrap; }
+.joinform input { flex: 1 1 220px; min-width: 0; border: 0; border-radius: 999px; padding: 14px 20px; font-size: 16px; background: #ffffff; color: #0d0c11; }
+.joinform .pillbtn { background: #0d0c11; color: #ffffff; border-color: #0d0c11; }
+.formnote { font-size: 14px; font-weight: 600; margin: 10px 0 0 !important; min-height: 1.4em; }
+.helpfab { transition: opacity 0.2s, transform 0.2s; }
+.helpfab.away { opacity: 0; transform: translateY(12px); pointer-events: none; }
+.helpfab { position: fixed; z-index: 950; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); border: 0; border-radius: 999px; background: #ffffff; color: #0d0c11; font-weight: 800; padding: 14px 20px; box-shadow: 0 12px 34px rgb(0 0 0 / 0.45); cursor: pointer; }
+.helppanel { position: fixed; z-index: 960; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(82px + env(safe-area-inset-bottom, 0px)); width: min(360px, calc(100vw - 32px)); background: #ffffff; color: #0d0c11; border-radius: 18px; padding: 18px; box-shadow: 0 24px 60px rgb(0 0 0 / 0.55); }
+.helppanel p { font-size: 14px; color: #4a4a55; margin: 6px 0 12px; }
+.hphead { display: flex; justify-content: space-between; align-items: center; }
+.hphead b { font-family: var(--font-display); font-weight: 400; font-size: 26px; }
+.hphead button { border: 0; background: #f1f1f4; border-radius: 50%; width: 32px; height: 32px; font-size: 20px; cursor: pointer; color: #0d0c11; }
+#helpForm { display: grid; gap: 6px; }
+#helpForm label { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6d6e7a; margin-top: 4px; }
+#helpForm input, #helpForm select, #helpForm textarea { border: 1px solid #d9d9e0; border-radius: 10px; padding: 10px 12px; background: #ffffff; color: #0d0c11; font: inherit; }
+#helpForm .pillbtn { margin-top: 8px; background: #0d0c11; color: #ffffff; border-color: #0d0c11; }
+.favbtn[aria-pressed=true] { background: #ffed00; color: #0d0c11; border-color: #ffed00; }
+.ownerbadge { font-size: 11px; font-weight: 700; color: #0d0c11; background: #ffffff; border-radius: 999px; padding: 3px 8px; }
+@media (max-width: 900px) {
+  .conceptgrid, .splitgrid { grid-template-columns: minmax(0, 1fr); }
+  .navlinks .hidephone { display: none; }
+}
+@media (max-width: 560px) {
+  .topnav { top: calc(10px + env(safe-area-inset-top, 0px)); }
+  .navpill { gap: 6px; padding-left: 10px; }
+  .navpill .brand .strip { width: 30px; height: 14px; gap: 1px; }
+  .navpill .brand b { font-size: 21px; }
+  .navlinks a { padding: 8px 6px; font-size: 13px; }
+  .navlinks .navcta { padding: 10px 11px; font-size: 11px; }
+  .navlinks #acctLink, .navlinks a[href="#clubs"]:not(.navcta) { display: none; }
+  .navlinks .long { display: none; }
+  .hero .searchbig .box { padding-left: 16px; }
+  .hero .searchbig .go { padding: 12px 14px; font-size: 13px; }
+  .herobody { padding-block: calc(110px + env(safe-area-inset-top, 0px)) 48px; }
+  .concept { padding-block: 56px 32px; }
+  .joincard, .ownercard { padding: 24px; }
+  .helpfab { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); padding: 12px 16px; }
+}
+
 /* Footer */
 footer { margin-top: 28px; background: var(--ink); color: var(--ink-fg); border-top: 4px solid var(--turf); }
 footer .wrap { padding-block: 28px; display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -286,40 +400,73 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 }
 </style>
 
-<header class="bar gut">
-  <div class="wrap">
-    <a class="brand" href="#" aria-label="Home"><span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b id="brandName">8 Stations NC</b></a>
-    <nav class="nav" aria-label="Main">
-      <a href="#clubs" aria-current="page">Clubs</a>
+<header class="topnav gut">
+  <nav class="navpill wrap" aria-label="Main">
+    <a class="brand" href="#top" aria-label="HYROX RDU home"><span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b id="brandName">HYROX RDU</b></a>
+    <div class="navlinks">
+      <a href="#clubs">Clubs</a>
       <a id="raceLink" href="#" target="_blank" rel="noopener">Race<span class="long"> analyser</span></a>
-      <a href="#about">About</a>
-    </nav>
-  </div>
+      <a href="#join" class="hidephone">Join</a>
+      <a id="acctLink" href="account/" hidden>Sign in</a>
+      <a class="navcta" href="#clubs" id="navFind">Find a club</a>
+    </div>
+  </nav>
 </header>
 
-<section class="hero gut">
-  <div class="wrap">
-    <div>
-      <div class="eyebrow">North Carolina · 8 × 1 km + 8 stations</div>
-      <h1>Find your <em>HYROX</em> club before race day.</h1>
-      <p class="lede">Every official HYROX Training Club in the state on one map, with intro deals, prices, hours and the fastest way to get in touch.</p>
-      <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
-    <div class="stats" aria-label="At a glance">
-      <div class="stat"><div class="v" id="sClubs">–</div><div class="k">official clubs</div></div>
-      <div class="stat"><div class="v" id="sCounties">–</div><div class="k">counties covered</div></div>
-      <div class="stat"><div class="v" id="sDeals">–</div><div class="k">with intro deals</div></div>
-    </div>
+<section class="hero" id="top" aria-label="Introduction">
+  <canvas id="lanes" aria-hidden="true"></canvas>
+  <div class="heroshade" aria-hidden="true"></div>
+  <div class="herobody gut">
+    <div class="kicker">Raleigh · Durham · Chapel Hill · and all of NC</div>
+    <h1>Home of HYROX<br>in the Triangle</h1>
+    <p class="lede">Every official HYROX Training Club near you, with intro deals, prices and hours, plus a race analyser that shows where you gained and lost time.</p>
     <div class="searchbig">
       <div class="searchwrap">
         <label class="box" for="q">
-          <span class="label" style="white-space:nowrap">Search</span>
-          <input id="q" type="search" placeholder="City, county, ZIP or club name" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
-          <button class="go" type="button" id="goList">Show clubs</button>
+          <input id="q" type="search" placeholder="Search Raleigh, a ZIP or a club" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+          <button class="go" type="button" id="goList">Find a club</button>
         </label>
         <div id="suggest" class="suggest" role="listbox" aria-label="Suggestions" hidden></div>
       </div>
-      <button class="chipbtn" type="button" id="nearMe">Clubs near me</button>
+    </div>
+    <div class="herobtns">
+      <button class="pillbtn ghost" type="button" id="nearMe">Clubs near me</button>
+      <a class="pillbtn ghost" id="raceLink2" href="#" target="_blank" rel="noopener">Analyse my race</a>
+    </div>
+    <div class="indep">Independent community guide · not affiliated with or endorsed by HYROX</div>
+  </div>
+</section>
+
+<div class="marquee" aria-label="The eight HYROX stations">
+  <div class="track"><span>SkiErg</span><span>Sled Push</span><span>Sled Pull</span><span>Burpee Broad Jumps</span><span>Rowing</span><span>Farmers Carry</span><span>Sandbag Lunges</span><span>Wall Balls</span><span aria-hidden="true">SkiErg</span><span aria-hidden="true">Sled Push</span><span aria-hidden="true">Sled Pull</span><span aria-hidden="true">Burpee Broad Jumps</span><span aria-hidden="true">Rowing</span><span aria-hidden="true">Farmers Carry</span><span aria-hidden="true">Sandbag Lunges</span><span aria-hidden="true">Wall Balls</span></div>
+</div>
+
+<section class="concept gut" aria-labelledby="conceptTitle">
+  <div class="wrap conceptgrid">
+    <div>
+      <div class="eyebrow">Our concept</div>
+      <h2 id="conceptTitle">Built for Triangle athletes</h2>
+      <p>HYROX is 8 × 1 km of running, each followed by a functional station. Training for it means finding a club with sleds, ergs and coaches who know the format. We put every official HYROX Training Club in one place and checked each club's own website for intro offers and prices.</p>
+      <div class="stats" aria-label="At a glance">
+        <div class="stat"><div class="v" id="sTri">–</div><div class="k">clubs in the Triangle</div></div>
+        <div class="stat"><div class="v" id="sClubs">–</div><div class="k">across North Carolina</div></div>
+        <div class="stat"><div class="v" id="sDeals">–</div><div class="k">with intro deals</div></div>
+      </div>
+    </div>
+    <div class="racecard" aria-label="The race format">
+      <div class="rchead"><span>The race</span><span>16 segments</span></div>
+      <ol class="rclist">
+        <li><b>1 km</b> run <em>×8</em></li>
+        <li><span>SkiErg</span><b>1,000 m</b></li>
+        <li><span>Sled Push</span><b>50 m</b></li>
+        <li><span>Sled Pull</span><b>50 m</b></li>
+        <li><span>Burpee Broad Jumps</span><b>80 m</b></li>
+        <li><span>Rowing</span><b>1,000 m</b></li>
+        <li><span>Farmers Carry</span><b>200 m</b></li>
+        <li><span>Sandbag Lunges</span><b>100 m</b></li>
+        <li><span>Wall Balls</span><b>100 reps</b></li>
+      </ol>
+      <span class="strip rcstrip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
     </div>
   </div>
 </section>
@@ -385,20 +532,56 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 </section>
 <div id="toast" class="toast" role="status" hidden></div>
 
+<section class="split gut" id="join" aria-label="Join and owners">
+  <div class="wrap splitgrid">
+    <div class="joincard">
+      <div class="eyebrow">Join the crew</div>
+      <h2>Race-week deals in your inbox</h2>
+      <p>New intro offers, Triangle race weekends and simulation workouts. One email a month, unsubscribe any time.</p>
+      <form id="joinForm" class="joinform" novalidate>
+        <label class="sr" for="joinEmail">Email</label>
+        <input id="joinEmail" type="email" required placeholder="you@example.com" autocomplete="email">
+        <button class="pillbtn" type="submit">Join</button>
+      </form>
+      <p class="formnote" id="joinNote" aria-live="polite"></p>
+    </div>
+    <div class="ownercard">
+      <div class="eyebrow">For gym owners</div>
+      <h2>Run a HYROX club?</h2>
+      <p>Claim your listing to add your own prices, intro offer, hours and booking link. Edits go live as soon as your claim is approved.</p>
+      <a class="pillbtn ghost" href="owners/">Claim your club</a>
+    </div>
+  </div>
+</section>
+
+<button class="helpfab away" id="helpFab" type="button" aria-haspopup="dialog" aria-controls="helpPanel" aria-expanded="false">Ask us</button>
+<div class="helppanel" id="helpPanel" role="dialog" aria-modal="false" aria-labelledby="helpTitle" hidden>
+  <div class="hphead"><b id="helpTitle">Ask HYROX RDU</b><button type="button" id="helpClose" aria-label="Close">×</button></div>
+  <p>Not sure which club fits you? Tell us where you live and what you're training for. We'll reply by email.</p>
+  <form id="helpForm" novalidate>
+    <label for="helpEmail">Email</label><input id="helpEmail" type="email" required autocomplete="email">
+    <label for="helpTopic">Topic</label>
+    <select id="helpTopic"><option value="find-a-club">Help me pick a club</option><option value="race-coaching">Race prep and coaching</option><option value="gym-owner">I run a gym</option><option value="other">Something else</option></select>
+    <label for="helpMsg">Message</label><textarea id="helpMsg" rows="4" maxlength="2000" placeholder="I live in Cary and race in Atlanta in March…"></textarea>
+    <button class="pillbtn" type="submit">Send</button>
+    <p class="formnote" id="helpNote" aria-live="polite"></p>
+  </form>
+</div>
+
 <footer class="gut" id="about">
   <div class="wrap">
     <div>
-      <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <h3 id="footBrand">8 Stations NC</h3>
-      <p>An independent guide to training for HYROX in North Carolina. Every club listed is an official HYROX Training Club in HYROX's own affiliate finder. Not endorsed by, associated with, or affiliated with HYROX.</p>
+      <span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <h3 id="footBrand">HYROX RDU</h3>
+      <p>An independent community guide to training for HYROX in Raleigh, Durham, Chapel Hill and across North Carolina. Every club listed is an official HYROX Training Club in HYROX's own finder. HYROX RDU is not affiliated with, endorsed by or sponsored by HYROX.</p>
     </div>
     <div>
       <h3>Where the data comes from</h3>
-      <p>Clubs, hours and official links: the <a href="https://hyrox-training-finder.hyrox.com/">HYROX Training Club finder</a>. Prices and deals: each club's own website, checked <span id="asof"></span>. Always confirm with the club before you sign up.</p>
+      <p>Clubs, hours and official links: the <a href="https://hyrox-training-finder.hyrox.com/">HYROX Training Club finder</a>. Prices and deals: each club's own website, checked <span id="asof"></span>, or the club itself where it has claimed its listing. Always confirm with the club before you sign up.</p>
     </div>
     <div>
-      <h3>Own a club?</h3>
-      <p>Details wrong or missing? Update your profile in the HYROX finder and it flows through on the next refresh. County boundaries: US Census Bureau.</p>
+      <h3>Explore</h3>
+      <p><a href="#clubs">Club finder</a> · <a id="raceLink3" href="#">Race analyser</a> · <a href="account/">My account</a> · <a href="owners/">Gym owners</a></p>
     </div>
   </div>
 </footer>
@@ -417,7 +600,64 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 
   document.title = SITE.brand;
   $("brandName").textContent = SITE.brand; $("footBrand").textContent = SITE.brand;
-  if (SITE.raceUrl) $("raceLink").href = SITE.raceUrl; else $("raceLink").hidden = true;
+  ["raceLink", "raceLink2", "raceLink3"].forEach(id => { const el = $(id); if (!el) return; if (SITE.raceUrl) el.href = SITE.raceUrl; else el.hidden = true; });
+  if (!/^https?:/.test(SITE.raceUrl || "")) ["raceLink", "raceLink2"].forEach(id => { const el = $(id); if (el) el.removeAttribute("target"); });
+  if (window.RDU) RDU.mountAccountLink($("acctLink"), "");
+
+  // ---------- hero: animated training-floor lanes (drawn, no footage)
+  (function lanes() {
+    const c = $("lanes"), x = c.getContext("2d");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0, h = 0, t = 0;
+    const size = () => { const r = devicePixelRatio || 1; w = c.clientWidth; h = c.clientHeight; c.width = w * r; c.height = h * r; x.setTransform(r, 0, 0, r, 0, 0); };
+    function frame() {
+      x.fillStyle = "#08070b"; x.fillRect(0, 0, w, h);
+      const vx = w / 2, vy = h * 0.36, n = 16;
+      const floor = x.createLinearGradient(0, vy, 0, h); floor.addColorStop(0, "#0d0c11"); floor.addColorStop(1, "#2a2931");
+      x.fillStyle = floor; x.fillRect(0, vy, w, h - vy);
+      for (let i = 0; i <= n; i++) {
+        const bx = (i / n) * w * 3 - w, mid = i === n / 2;
+        x.strokeStyle = mid ? "rgba(255,237,0,0.6)" : "rgba(255,255,255,0.11)"; x.lineWidth = mid ? 3 : 1.2;
+        x.beginPath(); x.moveTo(vx, vy); x.lineTo(bx, h); x.stroke();
+      }
+      for (let k = 0; k < 12; k++) {
+        const p = ((k / 12) + t) % 1, y = vy + (h - vy) * p * p;
+        x.strokeStyle = `rgba(255,255,255,${0.03 + p * 0.1})`; x.lineWidth = 1 + p * 2;
+        x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke();
+      }
+      for (let i = 0; i < 9; i++) {
+        const lx = (i / 8) * w * 1.6 - w * 0.3;
+        x.strokeStyle = "rgba(255,255,255,0.2)"; x.lineWidth = 3;
+        x.beginPath(); x.moveTo(vx + (lx - vx) * 0.1, vy * 0.6); x.lineTo(lx, -10); x.stroke();
+      }
+      if (!still) { t = (t + 0.0016) % 1; requestAnimationFrame(frame); }
+    }
+    size(); addEventListener("resize", () => { size(); if (still) frame(); }); frame();
+  })();
+
+  // ---------- join list + help panel (Supabase leads)
+  async function sendLead(fields, note) {
+    note.textContent = "Sending…";
+    if (!window.RDU || !RDU.connected()) { note.textContent = "Sign-ups open soon. Thanks for your patience!"; return false; }
+    const { error } = await RDU.addLead(fields);
+    note.textContent = error ? "That didn't go through. Check the email address and try again." : "You're in. Thanks!";
+    return !error;
+  }
+  $("joinForm").onsubmit = async e => {
+    e.preventDefault(); const em = $("joinEmail");
+    if (!em.checkValidity() || !em.value) { $("joinNote").textContent = "Enter a valid email address."; em.focus(); return; }
+    if (await sendLead({ email: em.value, interest: "newsletter" }, $("joinNote"))) em.value = "";
+  };
+  const openHelp = on => { $("helpPanel").hidden = !on; $("helpFab").setAttribute("aria-expanded", on); if (on) $("helpEmail").focus(); };
+  $("helpFab").onclick = () => openHelp($("helpPanel").hidden);
+  // Keep the help button out of the hero; it appears once you're browsing.
+  new IntersectionObserver(([e]) => { $("helpFab").classList.toggle("away", e.isIntersecting && $("helpPanel").hidden); }, { threshold: 0.35 }).observe(document.querySelector(".hero"));
+  $("helpClose").onclick = () => { openHelp(false); $("helpFab").focus(); };
+  $("helpForm").onsubmit = async e => {
+    e.preventDefault(); const em = $("helpEmail");
+    if (!em.checkValidity() || !em.value) { $("helpNote").textContent = "Enter a valid email address."; em.focus(); return; }
+    if (await sendLead({ email: em.value, interest: $("helpTopic").value, message: $("helpMsg").value, gym_id: selected || null }, $("helpNote"))) $("helpMsg").value = "";
+  };
 
   let gyms = [], counties = null, map, cluster, countyLayer, fenceCircle = null, fenceMode = false, selected = null, me = null;
   const slug = g => g.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -594,7 +834,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
         });
       },
     }).addTo(map);
-    fit(countyLayer.getBounds(), { padding: [10, 10] });
+    fit(L.latLngBounds([35.55, -79.25], [36.15, -78.35]), { padding: [10, 10] }); // open on the Triangle
     map.on("click", e => { if (fenceMode) placeFence(e.latlng); });
 
     const cityLayer = L.layerGroup(CITIES.map(([n, lat, lng]) => L.marker([lat, lng], { interactive: false, icon: L.divIcon({ className: "", html: `<div class="city">${esc(n)}</div>`, iconSize: [0, 0], iconAnchor: [-8, 8] }) })));
@@ -686,13 +926,15 @@ footer .strip i:nth-child(even) { background: #ffffff; }
           <a class="act" href="https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lng}" target="_blank" rel="noopener">Directions</a>
           ${social.map(([k, l, u]) => `<a class="act" href="${esc(u(g[k]))}" target="_blank" rel="noopener">${l}</a>`).join("")}
           <a class="act" href="${esc(g.finderUrl)}" target="_blank" rel="noopener">HYROX listing</a>
+          ${g.bookingUrl ? `<a class="act" href="${esc(g.bookingUrl)}" target="_blank" rel="noopener">Book a class</a>` : ""}
+          <button type="button" class="act favbtn" id="fav" style="cursor:pointer" aria-pressed="${favs.has(g.id)}">${favs.has(g.id) ? "Saved" : "Save club"}</button>
           <button type="button" class="act" id="share" style="cursor:pointer">Share</button>
         </div>
         ${g.deals.length ? `<div class="sec"><h3>Intro deals</h3><ul class="offers">${g.deals.map(d => `<li>${esc(d.text)}<br><a href="${esc(d.source)}" target="_blank" rel="noopener">Source: ${esc(srcLabel(d.source))}</a></li>`).join("")}</ul></div>` : ""}
         <div class="sec"><h3>Prices and packages</h3>
           ${g.prices.length ? `<ul class="offers p">${g.prices.map(p => `<li>${esc(p.text)}<br><a href="${esc(p.source)}" target="_blank" rel="noopener">Source: ${esc(srcLabel(p.source))}</a></li>`).join("")}</ul>`
             : `<p class="note" style="font-size:14px;margin:0">${g.website ? "This club doesn't publish prices online. Call or message them for membership rates." : "No website found for this club yet."}</p>`}
-          <p class="note" style="margin:0">From the club's own website, checked ${esc(window.ASOF)}. Prices change, so confirm with the club.</p>
+          <p class="note" style="margin:0">${g.ownerEdited ? `<span class="ownerbadge">Updated by the club</span> ` : `From the club's own website, checked ${esc(window.ASOF)}. `}Prices change, so confirm with the club.</p>
         </div>
         <div class="sec"><h3>Contact</h3>
           <dl class="kv">
@@ -710,6 +952,14 @@ footer .strip i:nth-child(even) { background: #ffffff; }
       </div>`;
     $("detail").hidden = false; $("detail").scrollTop = 0;
     $("back").onclick = closeGym; $("back").focus({ preventScroll: true });
+    $("fav").onclick = async () => {
+      const live = window.RDU && RDU.connected();
+      const u = live ? await RDU.user() : null;
+      if (!u) { toast(live ? "Sign in to save clubs" : "Saving clubs opens soon"); if (live) location.href = "account/?next=" + encodeURIComponent("#" + slug(g)); return; }
+      const on = !favs.has(g.id); const { error } = await RDU.setFavorite(g.id, on);
+      if (error) { toast("Couldn't save that. Try again."); return; }
+      on ? favs.add(g.id) : favs.delete(g.id); $("fav").setAttribute("aria-pressed", on); $("fav").textContent = on ? "Saved" : "Save club"; toast(on ? "Saved to your account" : "Removed");
+    };
     $("share").onclick = async () => {
       const url = location.href.split("#")[0] + "#" + slug(g);
       try { if (navigator.share) { await navigator.share({ title: g.name, url }); return; } } catch {}
@@ -777,6 +1027,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   };
   $("suggest").onclick = e => { const b = e.target.closest(".sopt"); if (b) pickSuggest(sugg[+b.dataset.i]); };
   document.addEventListener("click", e => { if (!e.target.closest(".searchwrap")) $("suggest").hidden = true; });
+  $("navFind").onclick = e => { e.preventDefault(); $("clubs").scrollIntoView({ behavior: "smooth" }); };
   $("goList").onclick = () => {
     $("suggest").hidden = true;
     const vis = visible();
@@ -801,15 +1052,24 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repaint);
   new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-  Promise.all([fetch("data/gyms.json").then(r => r.json()), fetch("data/nc_counties.geojson").then(r => r.json())]).then(([data, geo]) => {
+  let favs = new Set();
+  const ovP = window.RDU ? RDU.overrides() : Promise.resolve({});
+  Promise.all([fetch("data/gyms.json").then(r => r.json()), fetch("data/nc_counties.geojson").then(r => r.json()), ovP.catch(() => ({}))]).then(([data, geo, ov]) => {
+    data.gyms = data.gyms.map(g => window.RDU ? RDU.applyOverride(g, ov[g.id]) : g);
+    if (window.RDU) RDU.onAuth(async u => { favs = new Set(u ? await RDU.favorites() : []); });
     gyms = data.gyms; window.ASOF = data.asOf; $("asof").textContent = data.asOf; counties = geo;
-    $("sClubs").textContent = gyms.length; $("sCounties").textContent = new Set(gyms.map(g => g.county)).size; $("sDeals").textContent = gyms.filter(g => g.deals.length).length;
+    const TRI = ["Wake", "Durham", "Orange", "Chatham", "Johnston"];
+    $("sTri").textContent = gyms.filter(g => TRI.includes(g.county)).length;
+    $("sClubs").textContent = gyms.length; $("sDeals").textContent = gyms.filter(g => g.deals.length).length;
     const areas = [...new Set(gyms.map(g => g.county))].sort();
     $("area").innerHTML = `<option value="">All counties</option>` + areas.map(a => `<option value="${esc(a)}">${esc(a)} County · ${gyms.filter(g => g.county === a).length}</option>`).join("");
     buildPills(); drawRamp(); renderDeals(); initMap(); update();
-    const h = decodeURIComponent(location.hash.slice(1));
-    const hit = h && gyms.find(g => slug(g) === h);
-    if (hit) { $("clubs").scrollIntoView(); openGym(hit.id, !isPhone()); }
+    const openFromHash = () => {
+      const h = decodeURIComponent(location.hash.slice(1));
+      const hit = h && gyms.find(g => slug(g) === h);
+      if (hit && hit.id !== selected) { $("clubs").scrollIntoView(); if (isPhone()) setView("list"); openGym(hit.id, !isPhone()); }
+    };
+    openFromHash(); addEventListener("hashchange", openFromHash);
   }).catch(() => { $("count").textContent = "Couldn't load clubs"; $("scope").textContent = "Reload the page to try again."; });
 })();
 </script>

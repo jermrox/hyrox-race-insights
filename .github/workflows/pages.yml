@@ -5,8 +5,13 @@ on:
     branches: [main]
     paths: ["site/**", "tools/**", ".github/workflows/pages.yml"]
   schedule:
-    - cron: "17 10 * * 1" # every Monday: refresh race results
+    - cron: "17 10 * * 1" # every Monday: refresh club data and race results
   workflow_dispatch:
+    inputs:
+      refresh_clubs:
+        description: "Re-scrape clubs, prices and deals (takes ~30 min)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -20,6 +25,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      BRIGHTDATA_API_KEY: ${{ secrets.BRIGHTDATA_API_KEY }}
     steps:
       - uses: actions/checkout@v4
 
@@ -30,7 +37,22 @@ jobs:
       - name: Install dependencies
         run: pip install "pyrox-client>=0.2.3" pandas
 
+      - name: Refresh club data (weekly, or when asked)
+        if: (github.event_name == 'schedule' || inputs.refresh_clubs) && env.BRIGHTDATA_API_KEY != ''
+        continue-on-error: true # a failed scrape keeps last week's data
+        timeout-minutes: 90
+        env:
+          BRIGHTDATA_API_KEY: ${{ secrets.BRIGHTDATA_API_KEY }}
+          BRIGHTDATA_ZONE: ${{ vars.BRIGHTDATA_ZONE || 'web_unlocker1' }}
+        run: |
+          npm install --no-save playwright@1.48.2
+          npx playwright install --with-deps chromium
+          bash tools/refresh_gyms.sh
+
       - name: Build pages
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
         run: python tools/build_site.py
 
       - name: Download the latest race results

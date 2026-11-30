@@ -4,14 +4,19 @@
 
 Brand name and options live in SITE below; change them here and rebuild.
 """
-import json, os, re
+import json, os, re, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE_DIR = os.path.join(HERE, "..", "site")
 
 SITE = {
-    "brand": "8 Stations NC",
-    "tagline": "Find your HYROX club in North Carolina",
+    "brand": "HYROX RDU",
+    "tagline": "Find your HYROX club in the Triangle",
+    "domain": "hyroxrdu.com",
+    # Supabase project (Settings → API). The anon key is designed to be public; Row Level Security protects the data.
+    # Set them as repository variables SUPABASE_URL and SUPABASE_ANON_KEY (Settings → Secrets and variables → Actions → Variables).
+    "supabaseUrl": os.environ.get("SUPABASE_URL", ""),
+    "supabaseAnonKey": os.environ.get("SUPABASE_ANON_KEY", ""),
     "tiles": True,          # real street map tiles (Esri gray canvas, OpenStreetMap data) on the public site
     "raceUrl": "race/",
 }
@@ -37,6 +42,18 @@ def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w", encoding="utf-8").write(text)
 
+
+CONFIG_TAG = f"<script>window.SITE = {json.dumps(SITE)};</script>"
+
+# Shared assets and custom domain
+shutil.copytree(os.path.join(HERE, "assets"), os.path.join(SITE_DIR, "assets"), dirs_exist_ok=True)
+if SITE.get("domain"):
+    write(os.path.join(SITE_DIR, "CNAME"), SITE["domain"] + "\n")
+
+# Account and gym-owner pages
+for name in ("account", "owners"):
+    sub = read(f"{name}.tpl.html").replace("<!--SITE_CONFIG-->", CONFIG_TAG)
+    write(os.path.join(SITE_DIR, name, "index.html"), HEAD + sub + FOOT)
 
 # Club finder (home page)
 page = read("gyms_page.tpl.html")
@@ -66,7 +83,28 @@ h1, h2, h3 { font-weight: 900; }
 .stats { border-top-color: #ffed00; }
 select, input[type=text] { border-radius: 4px; }
 """
-race = race.replace("</style>", RACE_THEME + "</style>", 1)
+race = race.replace("</style>", RACE_THEME + ".savebtn { margin-left: auto; border-radius: 999px; border: 1.5px solid #ffed00; background: #ffed00; color: #000; font-weight: 800; padding: 8px 16px; cursor: pointer; font: inherit; font-weight: 800; }\n</style>", 1)
+SAVE_JS = """
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+""" + CONFIG_TAG + """
+<script src="../assets/rdu.js"></script>
+<script>
+document.addEventListener("race:render", () => {
+  const who = document.querySelector("#report .who"); const r = window.currentRace;
+  if (!who || !r || !window.RDU || !RDU.connected()) return;
+  const b = document.createElement("button"); b.type = "button"; b.className = "savebtn"; b.textContent = r.example ? "Save a result to my account" : "Save to my account";
+  b.disabled = !!r.example; if (r.example) b.title = "Search your own name first";
+  b.onclick = async () => {
+    const u = await RDU.user();
+    if (!u) { location.href = "../account/?next=" + encodeURIComponent("race/"); return; }
+    const { example, ...row } = r; const { error } = await RDU.saveRace(row);
+    b.textContent = error ? "Couldn't save. Try again" : "Saved to your account";
+  };
+  who.appendChild(b);
+});
+</script>
+"""
+race = race.replace("</script>\n", "</script>\n", 1)
 race = race.replace("h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }",
                     "h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: 0.005em; text-transform: uppercase; }\n"
                     ".sitebar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 3px solid var(--fg); }\n"
@@ -83,5 +121,6 @@ race = race.replace("Analysis from <a href=\"https://github.com/jermrox/hyrox-ra
 race = race.replace("<h1>Hyrox Race Insights</h1>", "<h1>Race analyser</h1>")
 race = race.replace("Seasons 8–9, ", "the latest two seasons, ")
 race = re.sub(r"snapshot of \d+ \w+ \d{4}", "refreshed weekly", race)
-write(os.path.join(SITE_DIR, "race", "index.html"), HEAD + race + FOOT)
+race = race.replace('<a href="./" aria-current="page">Race analyser</a></nav>', '<a href="./" aria-current="page">Race analyser</a><a href="../account/">My account</a></nav>')
+write(os.path.join(SITE_DIR, "race", "index.html"), HEAD + race + SAVE_JS + FOOT)
 print("built", os.path.normpath(SITE_DIR))

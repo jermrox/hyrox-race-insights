@@ -479,6 +479,10 @@ footer a { color: inherit; }
         </div>
         ${heartRate(A.ev)}
       </div>`;
+    // Let the site layer (accounts) know which result is on screen.
+    window.currentRace = { race_id: meta.id, race_label: `${raceName(meta)} ${meta.year}`, category: ($("cat").selectedOptions[0]?.text || $("cat").value).split(" · ")[0], athlete_name: athlete[0], total_seconds: athlete[3],
+      splits: Object.fromEntries(EVENTS.map((e, i) => [e, athlete[4 + i]])) , example };
+    document.dispatchEvent(new CustomEvent("race:render"));
   }
 
   loadIndex().catch(() => { $("status").textContent = "The race list couldn't be loaded. Reload the page to try again."; });

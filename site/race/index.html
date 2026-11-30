@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Cg fill='%23ffed00'%3E%3Crect x='5' y='8' width='3' height='16'/%3E%3Crect x='13' y='8' width='3' height='16'/%3E%3Crect x='21' y='8' width='3' height='16'/%3E%3C/g%3E%3Cg fill='%23f4f6f2'%3E%3Crect x='9' y='8' width='3' height='16'/%3E%3Crect x='17' y='8' width='3' height='16'/%3E%3Crect x='25' y='8' width='2' height='16'/%3E%3C/g%3E%3C/svg%3E">
 </head>
 <body>
-<title>Race analyser · 8 Stations NC</title>
+<title>Race analyser · HYROX RDU</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wght@700;800;900&display=swap">
 <style>
@@ -138,10 +138,11 @@ h1, h2, h3 { font-weight: 900; }
 .sitebar .s i { background: #ffed00 !important; } .sitebar .s i:nth-child(even) { background: #ffffff !important; }
 .stats { border-top-color: #ffed00; }
 select, input[type=text] { border-radius: 4px; }
+.savebtn { margin-left: auto; border-radius: 999px; border: 1.5px solid #ffed00; background: #ffed00; color: #000; font-weight: 800; padding: 8px 16px; cursor: pointer; font: inherit; font-weight: 800; }
 </style>
 
 <div class="wrap">
-  <div class="sitebar"><a class="b" href="../"><span class="s" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>8 Stations NC</a><nav><a href="../">Club finder</a><a href="./" aria-current="page">Race analyser</a></nav></div>
+  <div class="sitebar"><a class="b" href="../"><span class="s" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>HYROX RDU</a><nav><a href="../">Club finder</a><a href="./" aria-current="page">Race analyser</a><a href="../account/">My account</a></nav></div>
   <header>
     <h1>Race analyser</h1>
     <p class="lede">Pick your race, type your name, and see exactly where you gained and lost time against everyone in your category.</p>
@@ -506,10 +507,33 @@ select, input[type=text] { border-radius: 4px; }
         </div>
         ${heartRate(A.ev)}
       </div>`;
+    // Let the site layer (accounts) know which result is on screen.
+    window.currentRace = { race_id: meta.id, race_label: `${raceName(meta)} ${meta.year}`, category: ($("cat").selectedOptions[0]?.text || $("cat").value).split(" · ")[0], athlete_name: athlete[0], total_seconds: athlete[3],
+      splits: Object.fromEntries(EVENTS.map((e, i) => [e, athlete[4 + i]])) , example };
+    document.dispatchEvent(new CustomEvent("race:render"));
   }
 
   loadIndex().catch(() => { $("status").textContent = "The race list couldn't be loaded. Reload the page to try again."; });
 })();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>window.SITE = {"brand": "HYROX RDU", "tagline": "Find your HYROX club in the Triangle", "domain": "hyroxrdu.com", "supabaseUrl": "", "supabaseAnonKey": "", "tiles": true, "raceUrl": "race/"};</script>
+<script src="../assets/rdu.js"></script>
+<script>
+document.addEventListener("race:render", () => {
+  const who = document.querySelector("#report .who"); const r = window.currentRace;
+  if (!who || !r || !window.RDU || !RDU.connected()) return;
+  const b = document.createElement("button"); b.type = "button"; b.className = "savebtn"; b.textContent = r.example ? "Save a result to my account" : "Save to my account";
+  b.disabled = !!r.example; if (r.example) b.title = "Search your own name first";
+  b.onclick = async () => {
+    const u = await RDU.user();
+    if (!u) { location.href = "../account/?next=" + encodeURIComponent("race/"); return; }
+    const { example, ...row } = r; const { error } = await RDU.saveRace(row);
+    b.textContent = error ? "Couldn't save. Try again" : "Saved to your account";
+  };
+  who.appendChild(b);
+});
 </script>
 
 </body>

@@ -258,7 +258,7 @@ def club_page(g, gyms, asof, root, suffix, config):
         f'<li><a href="{root}clubs/{slug(x["name"])}/{suffix}"><b>{e(x["name"])}</b><span>{miles((g["lat"], g["lng"]), (x["lat"], x["lng"])):.1f} mi · {e(x["city"])}</span></a></li>' for x in near)
         + f'</ul><a class="note" href="{root}cities/{slug(g["city"])}/{suffix}">All HYROX clubs in {e(g["city"])} →</a></section>')
 
-    tags = '<span class="tag official">Official HYROX Training Club</span>' + ('<span class="tag">HTCx certified</span>' if g.get("htcx") else "") + f'<span class="tag">{e(type_label(g["type"]))}</span>'
+    tags = '<span class="tag official" id="featured" hidden>★ Featured club</span><span class="tag official">Official HYROX Training Club</span>' + ('<span class="tag">HTCx certified</span>' if g.get("htcx") else "") + f'<span class="tag">{e(type_label(g["type"]))}</span>'
     ld = {"@context": "https://schema.org", "@type": "SportsActivityLocation", "name": g["name"],
           "address": {"@type": "PostalAddress", "streetAddress": g["street"], "addressLocality": g["city"], "addressRegion": "NC", "postalCode": g.get("zip") or "", "addressCountry": "US"},
           "geo": {"@type": "GeoCoordinates", "latitude": g["lat"], "longitude": g["lng"]}}
@@ -615,6 +615,11 @@ def build_blog(site_dir, head, content_dir, root="../", suffix=""):
     gyms = json.load(open(os.path.join(site_dir, "data", "gyms.json"), encoding="utf-8"))["gyms"]
     np = os.path.join(site_dir, "data", "news.json")
     news = json.load(open(np, encoding="utf-8")) if os.path.exists(np) else {}
+    try:  # the hand-kept race list wins, so a race added there shows up without a crawl
+        import crawl_news
+        news["races"] = crawl_news.curated_races()
+    except Exception:
+        pass
     posts = load_posts(content_dir)
 
     def out(rel, text, title):

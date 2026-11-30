@@ -133,6 +133,55 @@ begin new.updated_at = now(); new.updated_by = auth.uid(); return new; end $$;
 drop trigger if exists gym_overrides_touch on public.gym_overrides;
 create trigger gym_overrides_touch before update on public.gym_overrides for each row execute function public.touch_updated_at();
 
+-- ───────────────────────── Listing analytics and featured listings ─────────────────────────
+-- Anonymous, cookie-free counts of what visitors do on each club's listing: page views, taps on the
+-- club's own links (website, booking, call, directions, socials) and questions sent. Owners see their
+-- own club's numbers in the owner portal; nothing here identifies a visitor.
+create table if not exists public.club_events (
+  id bigint generated always as identity primary key,
+  gym_id text not null check (length(gym_id) <= 64),
+  kind text not null check (kind in ('view', 'click', 'lead')),
+  target text check (length(target) <= 40),
+  page text check (length(page) <= 40),
+  created_at timestamptz not null default now()
+);
+create index if not exists club_events_gym_time on public.club_events (gym_id, created_at desc);
+alter table public.club_events enable row level security;
+drop policy if exists "club_events: anyone can record" on public.club_events;
+create policy "club_events: anyone can record" on public.club_events for insert to anon, authenticated with check (true);
+drop policy if exists "club_events: owners and admins read" on public.club_events;
+create policy "club_events: owners and admins read" on public.club_events for select using (public.owns_gym(gym_id) or public.is_admin());
+
+-- Totals for one club over the last N days, for its approved owner or an admin.
+create or replace function public.club_stats(g text, days int default 30)
+returns table (kind text, target text, n bigint)
+language sql stable security definer set search_path = public as $$
+  select e.kind, coalesce(e.target, ''), count(*) from public.club_events e
+  where e.gym_id = g and e.created_at > now() - make_interval(days => least(greatest(days, 1), 365))
+    and (public.owns_gym(g) or public.is_admin())
+  group by 1, 2;
+$$;
+
+-- Clubs on a paid or promotional placement. Only admins can add or change rows; everyone can read
+-- them so the site can show a "Featured" label and list featured clubs first.
+create table if not exists public.featured_listings (
+  gym_id text primary key check (length(gym_id) <= 64),
+  tier text not null default 'featured' check (tier in ('featured', 'partner')),
+  starts_on date not null default current_date,
+  ends_on date,
+  note text check (length(note) <= 300),
+  created_at timestamptz not null default now()
+);
+alter table public.featured_listings enable row level security;
+drop policy if exists "featured: public reads current" on public.featured_listings;
+create policy "featured: public reads current" on public.featured_listings for select using (starts_on <= current_date and (ends_on is null or ends_on >= current_date) or public.is_admin());
+drop policy if exists "featured: admins manage" on public.featured_listings;
+create policy "featured: admins manage" on public.featured_listings for all using (public.is_admin()) with check (public.is_admin());
+
+-- Owners can read the questions visitors sent to their own club.
+drop policy if exists "leads: owners read their club" on public.leads;
+create policy "leads: owners read their club" on public.leads for select using (gym_id is not null and public.owns_gym(gym_id));
+
 -- ───────────────────────── Grants ─────────────────────────
 grant usage on schema public to anon, authenticated;
 grant insert on public.leads to anon, authenticated;
@@ -143,3 +192,9 @@ grant update on public.gym_claims to authenticated;
 grant select, insert, update on public.gym_overrides to authenticated;
 grant select, update on public.profiles to authenticated;
 grant select on public.leads to authenticated;
+grant insert on public.club_events to anon, authenticated;
+grant select on public.club_events to authenticated;
+grant select on public.featured_listings to anon, authenticated;
+grant insert, update, delete on public.featured_listings to authenticated;
+grant execute on function public.club_stats(text, int) to authenticated;
+revoke execute on function public.club_stats(text, int) from public, anon;

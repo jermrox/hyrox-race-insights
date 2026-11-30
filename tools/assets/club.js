@@ -42,6 +42,13 @@
   async function boot() {
     status();
     if (!live) return;
+    RDU.track(g.id, "view", null, "club page");
+    RDU.featured().then(f => { if (f[g.id]) $("featured").hidden = false; });
+    document.addEventListener("click", e => {
+      const a = e.target.closest("a[href]"); if (!a || !a.closest(".clubhero, .hxband, .card")) return;
+      const href = a.getAttribute("href"); if (!/^(https?:|tel:|mailto:)/.test(href) || href.includes(location.host)) return;
+      RDU.track(g.id, "click", RDU.linkKind(g, href), "club page");
+    });
     const ov = await RDU.overrides();
     if (ov[g.id]) { g = RDU.applyOverride(g, ov[g.id]); applyOwner(); }
     RDU.onAuth(async u => {
@@ -73,6 +80,7 @@
     if (!msg.value.trim()) { note.textContent = "Add your question."; msg.focus(); return; }
     if (live) {
       note.textContent = "Sending…";
+      RDU.track(g.id, "lead", "ask form", "club page");
       const { error } = await RDU.addLead({ email: em.value, name: $("askName").value, interest: "find-a-club", gym_id: g.id, message: `[${g.name}] ${msg.value}` });
       if (!error) { note.textContent = "Sent. We'll pass it to the club and you'll hear back by email."; $("askForm").reset(); return; }
     }

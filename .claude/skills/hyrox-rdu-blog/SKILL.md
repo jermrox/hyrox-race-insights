@@ -5,8 +5,9 @@ description: Crawl HYROX news with Bright Data and publish a post on the HYROX R
 
 # HYROX RDU blog: crawl, write, publish
 
-The blog page is built from two things:
-- `site/data/news.json`: crawled data (North American HYROX races, HYROX posts and pages on NC clubs' own websites, and what changed in our club data). Made by `tools/crawl_news.py`.
+The blog page is built from three things:
+- `content/races.json`: upcoming official HYROX races in North America, kept by hand. hyrox.com's terms of use forbid scraping, so do not crawl hyrox.com. Open the official event pages yourself and add or update races (name, city, start, end, url). The city must be one of the keys in `CITIES` in `tools/crawl_news.py`; add it there with its coordinates if it's new. Remove nothing by hand: past races drop off automatically.
+- `site/data/news.json`: crawled data (HYROX posts and pages on NC clubs' own websites, and what changed in our club data). Made by `tools/crawl_news.py`.
 - `content/blog/*.md`: posts we write. Each becomes `/blog/<file-name>/`.
 
 ## 1. Crawl
@@ -24,7 +25,7 @@ Check the output line, then look at the data before writing:
 python3 -c "import json;d=json.load(open('site/data/news.json'));print(d['asOf'],len(d['races']),len(d['clubPosts']),d['changes'])"
 ```
 
-If the race list is empty the crawler keeps the previous calendar. If `clubPosts` is empty, a feed or the unlocker failed; re-run once before writing.
+If `clubPosts` is empty, a feed or the unlocker failed; re-run once before writing.
 
 ## 2. Write one post
 
@@ -46,6 +47,7 @@ Rules for the writing:
 - Use only facts in `news.json`, `site/data/gyms.json` or pages you opened and link. No invented dates, prices or quotes.
 - Never copy an article. Headline, date, a one-line summary in our own words and a link to the source is the limit.
 - Link every race to its official hyrox.com page and every club to its club page on our site.
+- Don't crawl or bulk-fetch hyrox.com or the HYROX finder for the blog; their terms forbid it. Reading an event page to check a date is fine.
 - Keep the "not affiliated with HYROX" stance: say "official HYROX race" or "HYROX Training Club", never imply we are HYROX.
 - Good recurring posts: weekly roundup (new deals in `changes.newDeals`, new clubs in `changes.newClubs`, next drive-able race, 3 club posts worth reading); "Races you can drive to this season"; city guides ("HYROX in Durham"); first-timer guides that link to clubs with free trials (`links.trial`).
 - Set `draft: true` in the front matter to keep a post off the site.

@@ -1,0 +1,60 @@
+"""Tests for the static-site tools: blog Markdown, link cleaning, race list, news tidying, page build."""
+import json, os, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
+import build_clubs, crawl_news, link_gyms  # noqa: E402
+
+
+def test_markdown_renders_headings_lists_links_and_escapes():
+    html = build_clubs.md_to_html("## Title\n\nA **bold** [link](https://x.com) <script>\n\n- one\n- two")
+    assert "<h2>Title</h2>" in html and "<strong>bold</strong>" in html
+    assert 'href="https://x.com"' in html and "target=_blank" in html
+    assert "<script>" not in html and "&lt;script&gt;" in html
+    assert html.count("<li>") == 2
+
+
+def test_link_tidy_drops_locale_and_account_pages():
+    out = link_gyms.tidy({"book": "https://f45training.com/ae/", "trial": "https://gym.com/free-trial",
+                          "contact": "https://gym.com/membership-pause-request"})
+    assert out == {"trial": "https://gym.com/free-trial"}
+
+
+def test_links_of_prefers_path_and_keeps_booking_platforms():
+    page = ('<a href="/programs/hyrox">Programs</a><a href="/drop-in">Visit</a>'
+            '<a href="https://app.wodify.com/x">Classes</a><a href="https://other.com/hyrox">x</a>')
+    out = link_gyms.links_of("https://gym.com/", page)
+    assert out["hyrox"] == "https://gym.com/programs/hyrox"
+    assert out["trial"] == "https://gym.com/drop-in"
+    assert out["book"].startswith("https://app.wodify.com")
+    assert "other.com" not in json.dumps(out)
+
+
+def test_distance_bands():
+    assert crawl_news.band(355) == "drive" and crawl_news.band(700) == "short flight" and crawl_news.band(2000) == "flight"
+
+
+def test_curated_races_are_sorted_and_future():
+    races = crawl_news.curated_races()
+    assert races == sorted(races, key=lambda r: r["start"])
+    assert all(r["city"] in crawl_news.CITIES and r["band"] for r in races)
+
+
+def test_tidy_posts_drops_chain_sites_and_names_bare_titles():
+    gyms = [{"id": "a", "website": "https://www.chain.com/a"}, {"id": "b", "website": "https://chain.com/b"},
+            {"id": "c", "website": "https://indie.com"}]
+    posts = [{"url": "https://chain.com/hyrox", "clubId": "a", "club": "Chain A", "title": "HYROX"},
+             {"url": "https://indie.com/hyrox/", "clubId": "c", "club": "Indie", "title": "HYROX"},
+             {"url": "https://indie.com/hyrox", "clubId": "c", "club": "Indie", "title": "HYROX"}]
+    out = crawl_news.tidy_posts(posts, gyms)
+    assert len(out) == 1 and out[0]["title"] == "HYROX at Indie"
+
+
+def test_built_pages_exist_for_every_club_and_city():
+    site = os.path.join(os.path.dirname(__file__), "..", "site")
+    gyms = json.load(open(os.path.join(site, "data", "gyms.json")))["gyms"]
+    for g in gyms:
+        assert os.path.exists(os.path.join(site, "clubs", build_clubs.slug(g["name"]), "index.html"))
+    for c in {g["city"] for g in gyms}:
+        assert os.path.exists(os.path.join(site, "cities", build_clubs.slug(c), "index.html"))
+    sm = open(os.path.join(site, "sitemap.xml")).read()
+    assert sm.count("<loc>") >= len(gyms) + 3 and "/blog/" in sm

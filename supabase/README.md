@@ -54,6 +54,25 @@ Once approved, the owner's edits in `/owners/` go live on the club's page with a
 
 **Remove an owner edit:** delete the club's row in `gym_overrides`.
 
+**Feature a club (paid or launch-partner placement):** featured clubs list first, carry a "Featured" badge on the
+map and their club page. Owners ask from the portal ("Get featured"), which lands in `leads` with interest
+`gym-owner`. To switch one on (the club id is the `HGY_...` id in `site/data/gyms.json`):
+
+```sql
+insert into public.featured_listings (gym_id, starts_on, ends_on, note)
+values ('HGY_xxx', current_date, current_date + 30, 'Paid Dec 2026');
+```
+
+It stops showing on its own after `ends_on`. Delete the row to stop it early.
+
+**Listing stats:** `club_events` holds anonymous counts (views, link taps, questions) per club. Approved owners
+see their own totals in the portal; as admin you can run, for example:
+
+```sql
+select gym_id, kind, count(*) from public.club_events where created_at > now() - interval '30 days'
+group by 1, 2 order by 3 desc;
+```
+
 ## 5. Weekly data refresh
 
 The *Deploy website* workflow re-scrapes every Monday when the repository has a Bright Data key:

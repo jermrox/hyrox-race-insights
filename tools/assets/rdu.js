@@ -74,6 +74,49 @@ window.RDU = (() => {
   async function submitClaim(c) { if (!client) return OFF; return client.from("gym_claims").insert(c); }
   async function saveOverride(o) { if (!client) return OFF; return client.from("gym_overrides").upsert(o); }
 
+
+  /* Listing analytics: anonymous counts of views, taps on a club's links and questions.
+     No cookies or visitor IDs; skipped when the browser sends Do Not Track. Each listing view
+     is counted once per tab session. */
+  const dnt = () => navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true;
+  function track(gymId, kind, target, page) {
+    if (!client || !gymId || dnt()) return;
+    if (kind === "view") {
+      const k = "rdu:v:" + gymId;
+      try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch { }
+    }
+    client.from("club_events").insert({ gym_id: gymId, kind, target: target ? String(target).slice(0, 40) : null, page: (page || "").slice(0, 40) || null }).then(() => { }, () => { });
+  }
+  /** Name the kind of link a visitor tapped on a club listing, for the owner's stats. */
+  function linkKind(g, href) {
+    if (!href) return "other";
+    if (href.startsWith("tel:")) return "call";
+    if (href.startsWith("mailto:")) return "email";
+    if (/google\.[a-z.]+\/maps/.test(href)) return "directions";
+    for (const k of ["instagram", "facebook", "tiktok", "youtube"]) if (href.includes(k + ".com")) return k;
+    if (/hyrox\.com/.test(href)) return "hyrox-listing";
+    const L = g.links || {};
+    for (const k of ["hyrox", "trial", "book", "schedule", "contact"]) if (L[k] && href.split("#")[0] === L[k]) return k;
+    if (g.bookingUrl && href === g.bookingUrl) return "book";
+    if (g.website) { try { if (new URL(href).host.replace(/^www\./, "") === new URL(g.website).host.replace(/^www\./, "")) return "website"; } catch { } }
+    return "other";
+  }
+  async function stats(gymId, days = 30) {
+    if (!client) return [];
+    const { data } = await client.rpc("club_stats", { g: gymId, days });
+    return data || [];
+  }
+  async function featured() {
+    if (!client) return {};
+    try { const { data } = await client.from("featured_listings").select("gym_id,tier"); return Object.fromEntries((data || []).map(r => [r.gym_id, r.tier])); }
+    catch { return {}; }
+  }
+  async function clubLeads(gymId) {
+    if (!client) return [];
+    const { data } = await client.from("leads").select("created_at,name,email,message").eq("gym_id", gymId).order("created_at", { ascending: false }).limit(25);
+    return data || [];
+  }
+
   /** Layer an owner's approved edits over the scraped listing. */
   function applyOverride(g, o) {
     if (!o) return g;
@@ -100,5 +143,5 @@ window.RDU = (() => {
     });
   }
 
-  return { connected, user, onAuth, signIn, signOut, addLead, favorites, setFavorite, overrides, saveRace, savedRaces, deleteRace, claims, submitClaim, saveOverride, applyOverride, mountAccountLink };
+  return { connected, user, onAuth, signIn, signOut, addLead, track, linkKind, stats, featured, clubLeads, favorites, setFavorite, overrides, saveRace, savedRaces, deleteRace, claims, submitClaim, saveOverride, applyOverride, mountAccountLink };
 })();

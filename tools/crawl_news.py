@@ -3,8 +3,9 @@
     python tools/crawl_news.py site/data
 
 Writes site/data/news.json with:
-  races      upcoming HYROX races in North America from hyrox.com/find-my-race, with the
-             driving distance band from Raleigh
+  races      upcoming HYROX races in North America from content/races.json (kept by hand from
+             the official event pages, because hyrox.com's terms forbid scraping), with the
+             distance from Raleigh. Set HYROX_CALENDAR_SCRAPE=1 only if you have permission.
   clubPosts  recent posts and pages about HYROX on North Carolina clubs' own websites
              (WordPress / Squarespace feeds, plus HYROX pages listed in their sitemaps)
   changes    what changed in our own club data since the last crawl (new clubs, new deals)
@@ -90,7 +91,20 @@ def tidy_posts(posts, gyms):
     return out
 
 
+def curated_races():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "content", "races.json")
+    out = []
+    for r in json.load(open(path, encoding="utf-8")).get("races", []):
+        if r["city"] not in CITIES or (r.get("end") or r["start"]) < dt.date.today().isoformat():
+            continue
+        d = miles(RALEIGH, CITIES[r["city"]])
+        out.append({**r, "end": r.get("end") or r["start"], "miles": round(d), "band": band(d)})
+    return sorted(out, key=lambda r: r["start"])
+
+
 def races():
+    if os.environ.get("HYROX_CALENDAR_SCRAPE") != "1":
+        return curated_races()
     md = unlock("https://hyrox.com/find-my-race/", "markdown")
     out = []
     for m in re.finditer(r"^## \[(.+?)\]\((https://hyrox\.com/event/[^)]+)\)\s*\n+([^\n]+)", md, re.M):

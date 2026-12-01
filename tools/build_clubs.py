@@ -355,6 +355,18 @@ def city_page(city, gyms, root, suffix, config):
     lede = (f'{n} official HYROX Training Club{"s" if n != 1 else ""} in {e(city)}'
             + (f', {deals} with an intro deal' if deals else "") + (f' and {hx} with a dedicated HYROX class page' if hx else "")
             + ". Compare offers, prices and hours, then go straight to the club to book.")
+    import census
+    C = census.load() or {}
+    pop = (C.get("cities") or {}).get(city)
+    cpop = ((C.get("counties") or {}).get(here[0]["county"]) or {}).get("pop")
+    ccount = sum(1 for g in gyms if g["county"] == here[0]["county"])
+    if pop:
+        facts = f'{e(city)} has about {pop:,} residents: {census.per100k(n, pop)} club{"s" if census.per100k(n, pop) != 1 else ""} per 100,000 people (the state average is {census.per100k(len(gyms), C["state"])}).'
+    elif cpop:
+        facts = f'{e(here[0]["county"])} County has about {cpop:,} residents and {ccount} HYROX club{"s" if ccount != 1 else ""}: {census.per100k(ccount, cpop)} per 100,000 people (the state average is {census.per100k(len(gyms), C["state"])}).'
+    else:
+        facts = ""
+    facts = f'<p class="muted" style="margin:0;font-size:14px">{facts} <span style="font-size:12px">Population: {e(C["source"])}.</span></p>' if facts else ""
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": f"HYROX gyms in {city}, NC",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"https://{DOMAIN}/clubs/{slug(g['name'])}/", "name": g["name"]} for i, g in enumerate(here)]}
     return f"""<title>HYROX gyms in {e(city)}, NC · {n} official clubs · HYROX RDU</title>
@@ -373,6 +385,7 @@ def city_page(city, gyms, root, suffix, config):
     <div class="eyebrow">{e(here[0]["county"])} County · North Carolina</div>
     <h1>HYROX gyms in {e(city)}</h1>
     <p class="lede">{lede}</p>
+    {facts}
     <div class="btnrow"><a class="pillbtn accent" href="{root}#city-{s}">See them on the map</a><a class="pillbtn ghost" href="{root}clubs/{suffix}">Every NC club</a></div>
   </section>
   <div class="cgrid">{"".join(club_card(g, root, suffix) for g in here)}</div>

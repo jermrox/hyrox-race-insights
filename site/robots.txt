@@ -3,3 +3,60 @@ Allow: /
 Disallow: /account/
 Disallow: /owners/
 Sitemap: https://hyroxnc.com/sitemap.xml
+
+# AI search and answer engines may read and cite the club pages
+User-agent: GPTBot
+Allow: /
+Disallow: /account/
+Disallow: /owners/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /account/
+Disallow: /owners/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /account/
+Disallow: /owners/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /account/
+Disallow: /owners/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /account/
+Disallow: /owners/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /account/
+Disallow: /owners/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /account/
+Disallow: /owners/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /account/
+Disallow: /owners/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /account/
+Disallow: /owners/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /account/
+Disallow: /owners/
+
+User-agent: CCBot
+Allow: /
+Disallow: /account/
+Disallow: /owners/
+

@@ -168,7 +168,7 @@ race = race.replace('<div class="wrap">\n  <header>',
 race = race.replace("Analysis from <a href=\"https://github.com/jermrox/hyrox-race-insights\">Hyrox Race Insights</a>.",
                     "Analysis from <a href=\"https://github.com/jermrox/hyrox-race-insights\">Hyrox Race Insights</a>; results refresh weekly.")
 race = race.replace("<h1>Hyrox Race Insights</h1>", "<h1>Race analyser</h1>")
-race = race.replace("Seasons 8–9, ", "the latest two seasons, ")
+race = race.replace("Seasons 8–9, ", "every HYROX season since 2018, ")
 race = re.sub(r"snapshot of \d+ \w+ \d{4}", "refreshed weekly", race)
 race = race.replace('<a href="./" aria-current="page">Race analyser</a></nav>', '<a href="./" aria-current="page">Race analyser</a><a href="../account/">My account</a></nav>')
 write(os.path.join(SITE_DIR, "race", "index.html"), HEAD + race + SAVE_JS + FOOT)

@@ -1,0 +1,57 @@
+# HYROX NC
+
+> The independent index of every official HYROX Training Club in North Carolina: 107 clubs in 33 cities, with addresses, club types, opening hours, intro offers, free trials, HYROX class pages and membership prices checked against each club's own website. Updated 29 Nov 2026.
+
+HYROX NC is an independent community guide and is not affiliated with HYROX. Club locations come from the public HYROX Training Club finder; prices are shown only after a person has checked them on the club's own pricing page, with the date checked.
+
+## Key pages
+
+- [Map and search](https://hyroxnc.com/): every club on a map, filterable by city, offer, free trial and price
+- [All clubs](https://hyroxnc.com/clubs/): A to Z directory grouped by city
+- [NC HYROX index](https://hyroxnc.com/insights/): clubs by city and county, clubs per 100,000 residents, what clubs publish
+- [Free trials](https://hyroxnc.com/free-trials/): clubs with a free class or drop-in
+- [Compare clubs](https://hyroxnc.com/compare/): side by side prices, offers and hours
+- [Race time calculator](https://hyroxnc.com/calculator/): finish time benchmarks from open HYROX results
+- [Upcoming races](https://hyroxnc.com/race/): HYROX races within reach of North Carolina
+- [Blog](https://hyroxnc.com/blog/)
+
+## Cities
+
+- [Apex](https://hyroxnc.com/cities/apex/)
+- [Arden](https://hyroxnc.com/cities/arden/)
+- [Boone](https://hyroxnc.com/cities/boone/)
+- [Cary](https://hyroxnc.com/cities/cary/)
+- [Chapel Hill](https://hyroxnc.com/cities/chapel-hill/)
+- [Charlotte](https://hyroxnc.com/cities/charlotte/)
+- [Concord](https://hyroxnc.com/cities/concord/)
+- [Cornelius](https://hyroxnc.com/cities/cornelius/)
+- [Cramerton](https://hyroxnc.com/cities/cramerton/)
+- [Denver](https://hyroxnc.com/cities/denver/)
+- [Durham](https://hyroxnc.com/cities/durham/)
+- [Fayetteville](https://hyroxnc.com/cities/fayetteville/)
+- [Fuquay-Varina](https://hyroxnc.com/cities/fuquay-varina/)
+- [Greensboro](https://hyroxnc.com/cities/greensboro/)
+- [Greenville](https://hyroxnc.com/cities/greenville/)
+- [Harrisburg](https://hyroxnc.com/cities/harrisburg/)
+- [Hendersonville](https://hyroxnc.com/cities/hendersonville/)
+- [Hickory](https://hyroxnc.com/cities/hickory/)
+- [High Point](https://hyroxnc.com/cities/high-point/)
+- [Holly Springs](https://hyroxnc.com/cities/holly-springs/)
+- [Huntersville](https://hyroxnc.com/cities/huntersville/)
+- [Indian Trail](https://hyroxnc.com/cities/indian-trail/)
+- [Jacksonville](https://hyroxnc.com/cities/jacksonville/)
+- [Kannapolis](https://hyroxnc.com/cities/kannapolis/)
+- [Matthews](https://hyroxnc.com/cities/matthews/)
+- [Mint Hill](https://hyroxnc.com/cities/mint-hill/)
+- [Mooresville](https://hyroxnc.com/cities/mooresville/)
+- [Pineville](https://hyroxnc.com/cities/pineville/)
+- [Raleigh](https://hyroxnc.com/cities/raleigh/)
+- [Wake Forest](https://hyroxnc.com/cities/wake-forest/)
+- [Wilmington](https://hyroxnc.com/cities/wilmington/)
+- [Winston-Salem](https://hyroxnc.com/cities/winston-salem/)
+- [Youngsville](https://hyroxnc.com/cities/youngsville/)
+
+## Full data
+
+- [Every club in Markdown](https://hyroxnc.com/llms-full.txt)
+- [Club data as JSON](https://hyroxnc.com/data/gyms.json)

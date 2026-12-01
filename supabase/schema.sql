@@ -1,4 +1,4 @@
--- HYROX RDU · Supabase schema
+-- HYROX NC · Supabase schema
 -- Run once in Supabase → SQL Editor. Safe to re-run: every statement is idempotent.
 -- Row Level Security is on for every table; the browser only ever uses the public "anon" key.
 

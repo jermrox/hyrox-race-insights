@@ -1,4 +1,4 @@
-/* HYROX RDU · club page runtime.
+/* HYROX NC · club page runtime.
    The page is complete static HTML; this adds what needs the database or the clock:
    open-now status, owner edits from Supabase, save to account, "ask this club" and share. */
 (() => {

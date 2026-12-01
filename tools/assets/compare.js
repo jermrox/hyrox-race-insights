@@ -1,4 +1,4 @@
-/* HYROX RDU · compare tray. Any button with data-compare="<club id>" data-name="<name>" adds or
+/* HYROX NC · compare tray. Any button with data-compare="<club id>" data-name="<name>" adds or
    removes that club (up to three). The tray sits at the bottom of the screen and opens /compare/.
    Picks are kept in this browser only (localStorage). Also records recently viewed clubs. */
 (() => {

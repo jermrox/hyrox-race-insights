@@ -1,9 +1,9 @@
 ---
 name: hyrox-rdu-clubs
-description: Weekly HYROX RDU club agent. Finds new or removed official HYROX Training Clubs in North Carolina, re-checks every club's membership prices against its own website, reviews new prices into content/pricing/verified.json, rebuilds the site and opens a pull request. Use when asked to refresh clubs, check or verify prices, find new HYROX affiliates, or run the weekly club update.
+description: Weekly HYROX NC club agent. Finds new or removed official HYROX Training Clubs in North Carolina, re-checks every club's membership prices against its own website, reviews new prices into content/pricing/verified.json, rebuilds the site and opens a pull request. Use when asked to refresh clubs, check or verify prices, find new HYROX affiliates, or run the weekly club update.
 ---
 
-# HYROX RDU club agent
+# HYROX NC club agent
 
 Two jobs, every week: keep the list to **official HYROX Training Clubs only**, and keep **membership prices correct**.
 Nothing reaches the site unless it passes the checks below. When in doubt, leave it out and say why.

@@ -1,9 +1,9 @@
 ---
 name: hyrox-rdu-blog
-description: Crawl HYROX news with Bright Data and publish a post on the HYROX RDU blog (hyroxnc.com/blog). Use when asked to update the blog, write this week's HYROX roundup, crawl HYROX news, or refresh races and club posts.
+description: Crawl HYROX news with Bright Data and publish a post on the HYROX NC blog (hyroxnc.com/blog). Use when asked to update the blog, write this week's HYROX roundup, crawl HYROX news, or refresh races and club posts.
 ---
 
-# HYROX RDU blog: crawl, write, publish
+# HYROX NC blog: crawl, write, publish
 
 The blog page is built from three things:
 - `content/races.json`: upcoming official HYROX races in North America, kept by hand. hyrox.com's terms of use forbid scraping, so do not crawl hyrox.com. Open the official event pages yourself and add or update races (name, city, start, end, url). The city must be one of the keys in `CITIES` in `tools/crawl_news.py`; add it there with its coordinates if it's new. Remove nothing by hand: past races drop off automatically.

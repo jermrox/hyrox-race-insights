@@ -1,10 +1,10 @@
-<title>HYROX RDU</title>
+<title>HYROX NC · every HYROX club in North Carolina</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="canonical" href="https://hyroxrdu.com/">
-<meta name="description" content="Find your HYROX club in Raleigh, Durham and across North Carolina: map, intro deals, prices, hours and a race analyser. Independent community guide.">
+<meta name="description" content="Find your HYROX club anywhere in North Carolina: Raleigh, Charlotte, Durham, Wilmington and more: map, intro deals, prices, hours and a race analyser. Independent community guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
-<script>window.SITE = Object.assign({ brand: "HYROX RDU", tagline: "Find your HYROX club in the Triangle", tiles: false, pageSuffix: "index.html", raceUrl: "https://claude.ai/artifact/NJ6yJp4mNduQRUvfK8Gk5z" }, window.SITE || {});</script>
+<script>window.SITE = Object.assign({ brand: "HYROX NC", tagline: "Find your HYROX club anywhere in North Carolina", tiles: false, pageSuffix: "index.html", raceUrl: "https://claude.ai/artifact/NJ6yJp4mNduQRUvfK8Gk5z" }, window.SITE || {});</script>
 <!--SITE_CONFIG-->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="assets/rdu.js"></script>
@@ -652,13 +652,78 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   .stats { animation-delay: 0.08s; }
   @keyframes rise { from { transform: translateY(8px); opacity: 0.2; } to { transform: none; opacity: 1; } }
 }
+/* ── Motion and finish layer (patterns: slide tabs, chip filter, filter tokens, status badge, marker tooltip) ── */
+:root { --spring: cubic-bezier(0.34, 1.56, 0.64, 1); --ease: cubic-bezier(0.2, 0.7, 0.2, 1); }
+/* Filter pills: a check grows in when on, press squish, lift on hover */
+.pill { display: inline-flex; align-items: center; transition: background 0.18s var(--ease), border-color 0.18s, color 0.18s, transform 0.18s var(--spring), box-shadow 0.18s; }
+.pill::before { content: ""; width: 0; height: 12px; margin-right: 0; background: currentColor; opacity: 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition: width 0.22s var(--spring), margin 0.22s var(--spring), opacity 0.15s; }
+.pill[aria-pressed=true]::before { width: 12px; margin-right: 6px; opacity: 1; }
+.pill.filtertoggle::before { display: none; }
+.pill:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgb(0 0 0 / 0.25); }
+.pill:active, .achip:active, .mapchips button:active, .mapctl button:active, .tool:active { transform: scale(0.96); }
+.pill[aria-pressed=true] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--turf) 22%, transparent); }
+.pill .c { display: inline-block; min-width: 1.2em; text-align: center; transition: opacity 0.2s; }
+/* Active filter tokens */
+.achip { animation: tokIn 0.28s var(--spring) both; transition: transform 0.15s var(--spring), filter 0.15s; }
+.achip:hover { filter: brightness(1.06); }
+.achip span { transition: transform 0.2s var(--spring), background 0.15s; }
+.achip:hover span { transform: rotate(90deg); background: rgb(0 0 0 / 0.22); }
+@keyframes tokIn { from { opacity: 0; transform: scale(0.7) translateY(4px); } }
+/* Map quick filters: one glass segmented bar with a sliding highlight */
+.mapchips { right: auto; max-width: calc(100% - 80px); width: max-content; gap: 2px; padding: 4px; border-radius: 999px; background: rgb(13 12 17 / 0.72); border: 1px solid rgb(255 255 255 / 0.12); box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4); }
+.mapchips button { position: relative; z-index: 1; background: transparent !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none; color: #f3f3f5; padding: 8px 13px; transition: color 0.2s, transform 0.15s var(--spring); display: inline-flex; align-items: center; gap: 6px; }
+.mapchips button[aria-pressed=true] { color: var(--turf-fg); }
+.mapchips button .c { font-size: 10px; font-weight: 800; min-width: 18px; height: 18px; padding: 0 5px; display: inline-grid; place-items: center; border-radius: 999px; background: rgb(255 255 255 / 0.12); font-variant-numeric: tabular-nums; transition: background 0.2s; }
+.mapchips button[aria-pressed=true] .c { background: rgb(0 0 0 / 0.16); }
+.glider { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px; background: var(--turf); box-shadow: 0 4px 14px color-mix(in srgb, var(--turf) 45%, transparent); transition: transform 0.38s var(--spring), width 0.38s var(--spring); pointer-events: none; }
+.seg { position: relative; }
+.seg button { position: relative; z-index: 1; background: transparent !important; transition: color 0.2s; }
+.seg .glider { top: 4px; bottom: 4px; }
+/* Map controls: glass */
+.mapctl button, .tool, .boundsopt, .radius, .legend { background: rgb(21 20 27 / 0.8); border-color: rgb(255 255 255 / 0.12); backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4); transition: border-color 0.15s, transform 0.15s var(--spring), background 0.15s; }
+.mapctl button:hover, .tool:hover { transform: translateY(-1px); border-color: var(--turf); }
+.radius { animation: popIn 0.25s var(--spring) both; }
+/* Pins: pop in, selected pin pulses, clusters lift */
+.pin, .ptag { animation: popIn 0.32s var(--spring) both; }
+.pin.on { animation: popIn 0.32s var(--spring) both, ring 1.6s ease-out 0.3s infinite; }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 55%, transparent), 0 2px 8px rgb(0 0 0 / 0.5); } 100% { box-shadow: 0 0 0 16px color-mix(in srgb, var(--signal) 0%, transparent), 0 2px 8px rgb(0 0 0 / 0.5); } }
+.cl { transition: transform 0.2s var(--spring), box-shadow 0.2s; animation: popIn 0.32s var(--spring) both; }
+.cl:hover { transform: scale(1.12); box-shadow: 0 0 0 6px color-mix(in srgb, var(--turf) 30%, transparent), 0 6px 16px rgb(0 0 0 / 0.4); }
+@keyframes popIn { from { opacity: 0; transform: scale(0.5); } }
+/* Popups and tooltips */
+.leaflet-popup { animation: popUp 0.24s var(--spring) both; transform-origin: 50% 100%; }
+@keyframes popUp { from { opacity: 0; transform: translateY(8px) scale(0.94); } }
+.leaflet-tooltip.tipcard { padding: 10px 12px; border-radius: 12px; min-width: 180px; background: rgb(21 20 27 / 0.94); border: 1px solid rgb(255 255 255 / 0.14); box-shadow: 0 14px 34px rgb(0 0 0 / 0.45); backdrop-filter: blur(10px); color: #f3f3f5; white-space: normal; }
+.leaflet-tooltip.tipcard::before { display: none; }
+.tipcard b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 17px; text-transform: uppercase; line-height: 1.05; }
+.tipcard .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: #b9b9c3; }
+.tipcard .tg { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgb(255 255 255 / 0.1); color: #f3f3f5; }
+.tipcard .tg.y { background: var(--turf); color: var(--turf-fg); }
+/* Status badge: pulsing dot for "open now" */
+.status.open::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 5px; vertical-align: 1px; box-shadow: 0 0 0 0 currentColor; animation: dot 1.8s ease-out infinite; }
+@keyframes dot { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 60%, transparent); } 100% { box-shadow: 0 0 0 7px transparent; } }
+/* Full screen map grows in */
+body.mapfull .mapwrap { animation: mapGrow 0.3s var(--ease) both; }
+@keyframes mapGrow { from { clip-path: inset(6% 6% 6% 6% round 18px); } to { clip-path: inset(0 0 0 0 round 0); } }
+/* List cards slide in */
+#list > * { animation: listRise 0.3s var(--ease) both; }
+#list > *:nth-child(2) { animation-delay: 0.03s; } #list > *:nth-child(3) { animation-delay: 0.06s; } #list > *:nth-child(4) { animation-delay: 0.09s; } #list > *:nth-child(n+5) { animation-delay: 0.12s; }
+@keyframes listRise { from { opacity: 0; transform: translateY(6px); } }
+@media (min-width: 1001px) { .maptools { top: 64px; } }
+@media (max-width: 1000px) { .mapchips { max-width: none; left: 10px; right: 10px; width: auto; top: 60px; } .maptools { top: 104px; } }
+@media (prefers-reduced-motion: reduce) {
+  .pill, .achip, .glider, .pin, .ptag, .cl, .leaflet-popup, #list > *, .radius, body.mapfull .mapwrap, .status.open::before { animation: none !important; transition: none !important; }
+}
 </style>
 
 <div class="progress" id="progress" aria-hidden="true"></div>
 <div class="announce gut"><div class="wrap"><span>New: save your race results and favourite clubs.</span> <a href="account/">Create a free account <span aria-hidden="true">→</span></a></div></div>
 <header class="topnav gut">
   <nav class="navpill wrap" aria-label="Main">
-    <a class="brand" href="#top" aria-label="HYROX RDU home"><img class="wordmark" src="brand/hyroxrdu-wordmark-on-light-800.png" alt="HYROX RDU" width="800" height="95"></a>
+    <a class="brand" href="#top" aria-label="HYROX NC home"><img class="wordmark" src="brand/hyroxnc-wordmark-on-light-800.png" alt="HYROX NC" width="800" height="100"></a>
     <div class="navlinks">
       <a href="#clubs">Map</a>
       <a id="raceLink" href="#" target="_blank" rel="noopener">Race<span class="long"> analyser</span></a>
@@ -759,13 +824,13 @@ footer .strip i:nth-child(even) { background: #ffffff; }
     <div class="main" id="main" data-view="list">
       <div class="mapwrap" id="mapwrap">
         <div id="map" role="region" aria-label="Map of HYROX clubs in North Carolina"></div>
-        <div class="mapchips" id="mapChips" role="group" aria-label="Show on map">
-          <button type="button" data-mf="" aria-pressed="true">All</button>
-          <button type="button" data-mf="deals" aria-pressed="false">Intro deals</button>
-          <button type="button" data-mf="trial" aria-pressed="false">Free trial</button>
-          <button type="button" data-mf="hyrox" aria-pressed="false">HYROX classes</button>
-          <button type="button" data-mf="prices" aria-pressed="false">Verified prices</button>
-          <button type="button" data-mf="open" aria-pressed="false">Open now</button>
+        <div class="mapchips" id="mapChips" role="group" aria-label="Show on map"><span class="glider" aria-hidden="true"></span>
+          <button type="button" data-mf="" aria-pressed="true">All <span class="c"></span></button>
+          <button type="button" data-mf="deals" aria-pressed="false">Intro deals <span class="c"></span></button>
+          <button type="button" data-mf="trial" aria-pressed="false">Free trial <span class="c"></span></button>
+          <button type="button" data-mf="hyrox" aria-pressed="false">HYROX classes <span class="c"></span></button>
+          <button type="button" data-mf="prices" aria-pressed="false">Verified prices <span class="c"></span></button>
+          <button type="button" data-mf="open" aria-pressed="false">Open now <span class="c"></span></button>
         </div>
         <div class="maptools">
           <button id="fence" class="tool" type="button" aria-pressed="false"><span class="fl">Draw a search circle</span><span class="fs">◯ Radius</span></button>
@@ -794,7 +859,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
         <div id="list" class="list" role="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
       </aside>
     </div>
-    <div class="viewbar"><div class="seg" role="group" aria-label="View"><button type="button" id="vList" aria-pressed="true">List</button><button type="button" id="vMap" aria-pressed="false">Map</button></div></div>
+    <div class="viewbar"><div class="seg" role="group" aria-label="View"><span class="glider" aria-hidden="true"></span><button type="button" id="vList" aria-pressed="true">List</button><button type="button" id="vMap" aria-pressed="false">Map</button></div></div>
   </div>
 </section>
 <div id="scrim" class="scrim" hidden></div>
@@ -828,7 +893,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
     <div class="sechead"><h2 id="faqTitle">Questions</h2><p>Still deciding? Use the <button type="button" class="inlinelink" id="faqAsk">Ask us</button> form and we'll reply by email.</p></div>
     <div class="faqlist">
       <details><summary>What is a HYROX Training Club?</summary><p>A gym that HYROX has approved to run HYROX-style training, with the equipment the race uses: sleds, SkiErgs, rowers and wall balls. Every club on this site appears in HYROX's own training club finder.</p></details>
-      <details><summary>Is HYROX RDU run by HYROX?</summary><p>No. HYROX RDU is an independent community guide for athletes in the Raleigh–Durham area. It isn't affiliated with, endorsed by or sponsored by HYROX.</p></details>
+      <details><summary>Is HYROX NC run by HYROX?</summary><p>No. HYROX NC is an independent community guide for athletes in the Raleigh–Durham area. It isn't affiliated with, endorsed by or sponsored by HYROX.</p></details>
       <details><summary>Where do the prices and intro offers come from?</summary><p>From each club's own website, re-checked every week, or from the club itself once it has claimed its listing. Prices change, so always confirm with the club before you sign up.</p></details>
       <details><summary>How do I pick a club?</summary><p>Start with location: you'll train two to four times a week, so a short drive matters most. Then check for an intro offer, class times that fit your schedule, and whether the club runs dedicated HYROX classes or only open gym time.</p></details>
       <details><summary>I'm a gym owner. How do I update my listing?</summary><p>Claim your club in the <a href="owners/">owner portal</a>. Once we verify you, you can publish your own prices, intro offer, hours and booking link.</p></details>
@@ -841,7 +906,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
     <div class="joincard">
       <div class="eyebrow">Join the crew</div>
       <h2>Race-week deals in your inbox</h2>
-      <p>New intro offers, Triangle race weekends and simulation workouts. One email a month, unsubscribe any time.</p>
+      <p>New intro offers, NC race weekends and simulation workouts. One email a month, unsubscribe any time.</p>
       <form id="joinForm" class="joinform" novalidate>
         <label class="sr" for="joinEmail">Email</label>
         <input id="joinEmail" type="email" required placeholder="you@example.com" autocomplete="email">
@@ -860,7 +925,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 
 <button class="helpfab away" id="helpFab" type="button" aria-haspopup="dialog" aria-controls="helpPanel" aria-expanded="false">Ask us</button>
 <div class="helppanel" id="helpPanel" role="dialog" aria-modal="false" aria-labelledby="helpTitle" hidden>
-  <div class="hphead"><b id="helpTitle">Ask HYROX RDU</b><button type="button" id="helpClose" aria-label="Close">×</button></div>
+  <div class="hphead"><b id="helpTitle">Ask HYROX NC</b><button type="button" id="helpClose" aria-label="Close">×</button></div>
   <p>Not sure which club fits you? Tell us where you live and what you're training for. We'll reply by email.</p>
   <form id="helpForm" novalidate>
     <label for="helpEmail">Email</label><input id="helpEmail" type="email" required autocomplete="email">
@@ -875,7 +940,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
 <footer class="gut" id="about">
   <div class="wrap footgrid">
     <div class="footbrand">
-      <img class="footlogo" src="brand/hyroxrdu-wordmark-on-dark-800.png" alt="HYROX RDU" width="800" height="95">
+      <img class="footlogo" src="brand/hyroxnc-wordmark-on-dark-800.png" alt="HYROX NC" width="800" height="100">
       <p>The independent guide to HYROX training in Raleigh, Durham, Chapel Hill and across North Carolina.</p>
     </div>
     <div><h4>Explore</h4><ul><li><a href="#clubs">Club finder</a></li><li><a id="raceLink3" href="#">Race analyser</a></li><li><a href="clubs/" data-dir>Every NC club</a></li><li><a href="#cities">Clubs by city</a></li><li><a href="insights/" data-pg="insights">NC HYROX index</a></li><li><a href="start/" data-pg="start">Club matcher</a></li><li><a href="free-trials/" data-pg="free-trials">Free classes</a></li><li><a href="calculator/" data-pg="calculator">Finish-time calculator</a></li><li><a href="blog/" data-blog>Blog and races</a></li><li><a href="#faq">FAQ</a></li><li><a href="account/">My account</a></li></ul></div>
@@ -883,7 +948,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
     <div><h4>About</h4><ul><li><a href="privacy/">Privacy</a></li><li><a href="terms/">Terms</a></li><li><button type="button" class="inlinelink" id="footAsk">Contact us</button></li></ul></div>
   </div>
   <div class="wrap footbottom">
-    <p>© 2026 HYROX RDU. Independent community guide; not affiliated with, endorsed by or sponsored by HYROX. Club details from the HYROX Training Club finder and each club's website, checked <span id="asof"></span>.</p>
+    <p>© 2026 HYROX NC. Independent community guide; not affiliated with, endorsed by or sponsored by HYROX. Club details from the HYROX Training Club finder and each club's website, checked <span id="asof"></span>.</p>
     <p class="credits">Club data from the public HYROX Training Club finder and each club’s own website, re-checked weekly. Map data © OpenStreetMap contributors; counties: US Census Bureau.</p>
   </div>
 </footer>
@@ -913,7 +978,7 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   (function typeCities() {
     const el = $("typed"); if (!el || still) return;
-    const words = ["Raleigh", "Durham", "Cary", "Chapel Hill", "Wake Forest", "the Triangle"];
+    const words = ["Raleigh", "Charlotte", "Durham", "Wilmington", "Greensboro", "Chapel Hill", "North Carolina"];
     let w = 0, i = words[0].length, del = true;  // start with "Raleigh" fully shown
     setTimeout(function tick() {
       const word = words[w];
@@ -1107,7 +1172,19 @@ footer .strip i:nth-child(even) { background: #ffffff; }
   function syncMapChips() {
     const on = ["deals", "trial", "hyrox", "prices", "open"].filter(k => state.feats.has(k));
     document.querySelectorAll("#mapChips [data-mf]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mf ? on.includes(b.dataset.mf) : !on.length));
+    const base = gyms.filter(g => passes(g, "feats"));
+    document.querySelectorAll("#mapChips [data-mf]").forEach(b => { const def = FEATS.find(x => x[0] === b.dataset.mf); const c = b.querySelector(".c"); if (c) c.textContent = def ? base.filter(def[2]).length : base.length; });
+    requestAnimationFrame(() => glide($("mapChips")));
   }
+  // Sliding highlight under the pressed button of a segmented group
+  function glide(group) {
+    const gl = group && group.querySelector(".glider"), b = group && group.querySelector("button[aria-pressed=true]");
+    if (!gl || !b) return;
+    gl.style.width = b.offsetWidth + "px"; gl.style.transform = `translateX(${b.offsetLeft}px)`;
+    if (group.scrollWidth > group.clientWidth) { const l = b.offsetLeft - 12, r = b.offsetLeft + b.offsetWidth + 12; if (l < group.scrollLeft || r > group.scrollLeft + group.clientWidth) group.scrollTo({ left: l, behavior: "smooth" }); }
+  }
+  addEventListener("resize", () => { glide($("mapChips")); glide(document.querySelector(".seg")); });
+  new MutationObserver(() => glide(document.querySelector(".seg"))).observe(document.querySelector(".seg"), { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
   function updatePills() {
     syncMapChips();
     const baseT = gyms.filter(g => passes(g, "types")), baseF = gyms.filter(g => passes(g, "feats"));
@@ -1225,7 +1302,9 @@ footer .strip i:nth-child(even) { background: #ffffff; }
       iconCreateFunction: c => L.divIcon({ className: "", html: `<div class="cl">${c.getChildCount()}</div>`, iconSize: [38, 38] }) });
     gyms.forEach(g => {
       const m = L.marker([g.lat, g.lng], { icon: pinIcon(g, false), title: g.name, keyboard: true, riseOnHover: true });
-      if (matchMedia("(hover: hover)").matches) m.bindTooltip(`<b>${esc(g.name)}</b><br>${esc(g.city)}${g.deals.length ? ` · <span style="color:var(--deal);font-weight:600">Intro deal</span>` : ""}`, { direction: "top", offset: [0, -10] });
+      if (matchMedia("(hover: hover)").matches) m.bindTooltip(() => { const mm = minMonth(g), o = openNow(g), L2 = g.links || {};
+        return `<b>${esc(g.name)}</b><div class="row">${esc(g.city)} · ${esc(typeLabel(g.type))}</div><div class="row">${mm != null ? `<span class="tg y">From $${mm}/mo</span>` : ""}${g.deals.length ? `<span class="tg">Intro deal</span>` : ""}${L2.trial ? `<span class="tg">Free trial</span>` : ""}${L2.hyrox ? `<span class="tg">HYROX classes</span>` : ""}${o === true ? `<span class="status open">Open now</span>` : ""}</div>`; },
+        { direction: "top", offset: [0, -12], className: "tipcard", opacity: 1 });
       m.bindPopup(() => popHtml(g), { maxWidth: 280, minWidth: 220, autoPanPaddingTopLeft: isPhone() ? [12, 64] : [140, 110], autoPanPaddingBottomRight: isPhone() ? [12, 90] : [24, 24], offset: [0, -4] });
       m.on("popupopen", () => { m.closeTooltip(); selectPin(g.id); });
       markers.set(g.id, m);

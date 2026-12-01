@@ -1,4 +1,4 @@
-"""Crawl HYROX news for the HYROX RDU blog.
+"""Crawl HYROX news for the HYROX NC blog.
 
     python tools/crawl_news.py site/data
 

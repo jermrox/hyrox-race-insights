@@ -1,4 +1,4 @@
-# HYROX-adjacent platforms and how they make money: research for HYROX RDU
+# HYROX-adjacent platforms and how they make money: research for HYROX NC
 
 Research date: 30 Nov 2026. Desk research only: public pages, search results and app-store or press snippets. Nothing was logged into. Prices are as published and may vary by region. Where a figure comes only from a third-party blog, it is marked **(3rd-party)**. **(unverified)** means I could not confirm the figure from a primary source.
 
@@ -43,7 +43,7 @@ Research date: 30 Nov 2026. Desk research only: public pages, search results and
 
 ### 1.4 hyrox-training-finder.hyrox.com (official club finder)
 - Postcode search, "powered by ONE FIIT" ([finder](https://hyrox-training-finder.hyrox.com/)). It does not publish prices, deals or trial info, and has no featured tier.
-- **This is our gap:** the official finder answers "where", and HYROX RDU can answer "how much, what deal, how to try it, how it compares".
+- **This is our gap:** the official finder answers "where", and HYROX NC can answer "how much, what deal, how to try it, how it compares".
 
 ### 1.5 HYROX Online Training Partners
 - [hyrox.com/hyrox-online-training-partners](https://hyrox.com/hyrox-online-training-partners) lists 21 partners: The Lousa Way, myrow, Repz, FIIT, FORMD, Kriger, Mayhem Athlete, Shamba, Peloton, Hybrid Racer, Centr, SHREDDY, LEVLS, The Progrm, Relentless, Hybrid Program, KZN, **Runna**, PRVN, HWPO, RJ Coaching. No prices or codes are shown.
@@ -84,7 +84,7 @@ Research date: 30 Nov 2026. Desk research only: public pages, search results and
   - Gym affiliate programme was about **$159/month** in 2022 ([Club Solutions](https://clubsolutionsmagazine.com/2022/08/deka-a-fitness-test-for-the-masses/)), a dated figure. The current official page gives no price and says perks vary by region ([spartan.com/en/deka/affiliate](https://www.spartan.com/en/deka/affiliate)).
   - Gyms typically charge participants about **$39** to enter an affiliate DEKA event.
   - More than 300 US DEKA affiliates have held over 1,300 events.
-  - A DEKA affiliate's in-gym events (DEKA STRONG and DEKA MILE) are a local event source HYROX RDU could list.
+  - A DEKA affiliate's in-gym events (DEKA STRONG and DEKA MILE) are a local event source HYROX NC could list.
 - **ATHX Games:** sponsor-funded (Speediance equipment through 2027, Pure Gym, Celsius, Uptivo, plus a CrossFit partner series) ([Athletech News](https://athletechnews.com/hyrox-competitor-athx-games-signs-speediance-as-strength-partner/)). No gym affiliate pricing found.
 - **Local NC example:** **RelayWRK** by Sweat Method (Charlotte) is a gym-run "HYROX-style" partner race, 8–9 Jan 2027, with registration through the gym's app ([Axios](https://www.axios.com/local/charlotte/2026/10/23/sweat-method-relay-work-race-hyrox-alternative)). This is the kind of local event that would pay for promotion.
 - **Turf Games, Hybrid Racing:** no affiliate or pricing information found (**unverified**).
@@ -108,7 +108,7 @@ Research date: 30 Nov 2026. Desk research only: public pages, search results and
 
 ## 3. Trademark and partner-policy risks (read before monetising)
 
-1. **The domain and name "HYROX RDU" / hyroxrdu.com**
+1. **The domain and name "HYROX NC" / hyroxrdu.com**
    - HYROX's affiliate brand guidelines explicitly prohibit putting HYROX in "website URLs or domain names", in social handles or in app names. They give `www.hyroxboston.com` and `@HYROX_Chicago` as banned examples, and warn that HYROX "reserves the right to take action against any unauthorised use" ([hyrox365.com brand guidelines](https://www.hyrox365.com/meta-pages/brand-guidelines)).
    - Those rules bind licensees. We are not a licensee, so for us US trademark law applies instead: likelihood of confusion, and nominative fair use, which covers using the mark only to refer to HYROX's clubs.
    - A trademark in a domain is the weak spot, and **charging money while using it raises the risk.** Cybersquatting claims (ACPA or UDRP) turn on "bad-faith intent to profit".
@@ -117,7 +117,7 @@ Research date: 30 Nov 2026. Desk research only: public pages, search results and
      - keep the plain-text "Independent, not affiliated with HYROX" disclaimer on every page, as RoxRadar does;
      - use "HYROX" only as plain text to describe the clubs;
      - use no HYROX logos, fonts, black-and-yellow look-alike palette or slogans;
-     - never sell anything named "HYROX ___", such as a "HYROX RDU Featured Listing".
+     - never sell anything named "HYROX ___", such as a "HYROX NC Featured Listing".
 2. **Scraping hyrox.com**
    - The site terms ban scraping and data mining (§6.1, §12(ix)) and any commercial use of the site (§5.1, §14.4.1) ([terms](https://hyrox.com/terms-of-use/)).
    - **This repo's `tools/refresh_gyms.sh` says it "collect[s] clubs from the HYROX finder".** That is a contract-terms risk which grows once the listings make money. The finder is hosted by ONE FIIT; its own terms were not checked.
@@ -137,7 +137,7 @@ Research date: 30 Nov 2026. Desk research only: public pages, search results and
 
 ---
 
-## 4. Recommended revenue streams for HYROX RDU (ordered by effort versus payoff)
+## 4. Recommended revenue streams for HYROX NC (ordered by effort versus payoff)
 
 Scale assumption: Raleigh-Durham and North Carolina is a small market of a few dozen Training Clubs, so expect hundreds to low thousands of dollars per month, not more. The best streams sell **local attention to gyms**, which official HYROX does not offer, rather than athlete subscriptions, which ROXFIT and HyCoach already give away or sell.
 

@@ -8,7 +8,7 @@ import json, os, re
 from build_clubs import CSS, FONTS, FOOTER, nav, slug, e, type_label
 
 INS_CSS = """
-.kpis2 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpis2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
 .kpi2 { padding: 20px 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 4px; }
 .kpi2 b { font-family: var(--font-display); font-weight: 400; font-size: 60px; line-height: 0.9; font-variant-numeric: tabular-nums; }
 .kpi2 span { color: var(--muted); font-size: 14px; } .kpi2 small { color: var(--muted); font-size: 12px; }
@@ -89,22 +89,50 @@ def bars(items, total, unit, link=None, pct=False, limit=None):
     return '<div class="bars">' + "".join(out) + "</div>"
 
 
+def density(gyms):
+    """Clubs per 100k residents by county, and the biggest counties with no club (Census Vintage estimates)."""
+    import census
+    C = census.load()
+    if not C:
+        return None
+    by = {}
+    for g in gyms:
+        by[g["county"]] = by.get(g["county"], 0) + 1
+    rows = sorted(((c, k, C["counties"][c]["pop"], census.per100k(k, C["counties"][c]["pop"])) for c, k in by.items() if c in C["counties"]), key=lambda r: -r[3])
+    gaps = sorted(((c, v["pop"], v["growth"]) for c, v in C["counties"].items() if c not in by), key=lambda r: -r[1])[:8]
+    return {"rows": rows, "gaps": gaps, "state": C["state"], "year": C["year"], "source": C["source"], "cities": C["cities"],
+            "per": census.per100k(len(gyms), C["state"]), "every": round(C["state"] / len(gyms), -3)}
+
+
 def page(gyms, asof, root, suffix, domain):
     M = metrics(gyms)
     n = M["n"]
+    D = density(gyms)
     kp = [(n, "HYROX Training Clubs", f"in {M['cities']} cities and {M['counties']} counties"),
           (M["offers"], "with a free trial or intro offer", f"{round(100 * M['offers'] / n)}% of clubs"),
           (M["hyrox"], "with a HYROX class page", f"{round(100 * M['hyrox'] / n)}% of clubs"),
           (M["triangle"], "in the Triangle", "Wake, Durham, Orange, Chatham and Johnston counties")]
+    if D:
+        kp.append((D["per"], "clubs per 100,000 North Carolinians", f"about one for every {D['every']:,.0f} residents"))
     kpis = "".join(f'<div class="kpi2"><b class="num" data-count="{v}">{v}</b><span>{e(l)}</span><small>{e(s)}</small></div>' for v, l, s in kp)
     city_items = [(r["city"], r["clubs"]) for r in M["rows"]]
+    cpop = D["cities"] if D else {}
+    percap = lambda r: (round(r["clubs"] / cpop[r["city"]] * 100000, 1) if cpop.get(r["city"]) else None) if D else None
+    dens = ""
+    if D:
+        top = D["rows"][:12]
+        dens = f"""<section class="panel2" aria-labelledby="c6"><h2 id="c6">Clubs per 100,000 residents</h2><p class="sub">By county, against {D["year"]} Census population. Statewide: {D["per"]}.</p>
+    <div class="bars">{"".join(f'<div class="brow" tabindex="0" data-tip="{e(c)} County|{k} club{"s" if k != 1 else ""} for {p:,} residents"><span class="l">{e(c)}</span><span class="t"><span class="f" style="width:{100 * v / top[0][3]:.1f}%"></span></span><span class="v">{v}</span></div>' for c, k, p, v in top)}</div></section>
+  <section class="panel2" aria-labelledby="c7"><h2 id="c7">Biggest counties with no club</h2><p class="sub">Where a new HYROX Training Club would have the area to itself. Growth is since 2020.</p>
+    <div class="bars">{"".join(f'<div class="brow" tabindex="0" data-tip="{e(c)} County|{p:,} residents, {g:+}% since 2020, no HYROX club"><span class="l">{e(c)}</span><span class="t"><span class="f" style="width:{100 * p / D["gaps"][0][1]:.1f}%;background:var(--muted)"></span></span><span class="v">{p / 1000:,.0f}k</span></div>' for c, p, g in D["gaps"])}</div></section>"""
     table = "".join(
         f'<tr><td><a href="{root}cities/{slug(r["city"])}/{suffix}">{e(r["city"])}</a> <span class="muted" style="font-size:12px">{e(r["county"])}</span></td>'
-        f'<td data-v="{r["clubs"]}">{r["clubs"]}</td><td data-v="{r["offers"]}">{r["offers"]}</td><td data-v="{r["hyrox"]}">{r["hyrox"]}</td><td data-v="{r["prices"]}">{r["prices"]}</td><td data-v="{r["indep"]}">{r["indep"]}</td></tr>'
+        f'<td data-v="{r["clubs"]}">{r["clubs"]}</td><td data-v="{r["offers"]}">{r["offers"]}</td><td data-v="{r["hyrox"]}">{r["hyrox"]}</td><td data-v="{r["prices"]}">{r["prices"]}</td><td data-v="{r["indep"]}">{r["indep"]}</td>'
+        + (f'<td data-v="{pc}">{pc}</td>' if (pc := percap(r)) is not None else '<td data-v="-1" class="muted">n/a</td>') + '</tr>'
         for r in M["rows"])
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": "North Carolina HYROX Training Club index",
           "description": f"Counts of the {n} official HYROX Training Clubs in North Carolina by city, club type, published information and opening hours.",
-          "url": f"https://{domain}/insights/", "dateModified": asof, "creator": {"@type": "Organization", "name": "HYROX RDU"}}
+          "url": f"https://{domain}/insights/", "dateModified": asof, "creator": {"@type": "Organization", "name": "HYROX NC"}}
     body = f"""
 <section class="clubhero">
   <div class="eyebrow">The NC HYROX index · updated {e(asof)}</div>
@@ -121,15 +149,16 @@ def page(gyms, asof, root, suffix, domain):
     {bars(M["types"], n, "club")}</section>
   <section class="panel2" aria-labelledby="c4"><h2 id="c4">When clubs are open</h2><p class="sub">Of the {M["hoursN"]} clubs that publish opening hours.</p>
     {bars(M["hours"], M["hoursN"], "club", pct=True)}</section>
+  {dens}
 </div>
 <section style="display:grid;gap:12px" aria-labelledby="c5">
   <h2 id="c5">Every city</h2>
   <p class="muted" style="margin:0">Sort by any column. Offers counts clubs with an intro offer or a free trial or drop-in page.</p>
   <div class="tablewrap"><table class="ttable" id="ctab">
-    <thead><tr><th scope="col"><button type="button" data-k="0">City</button></th><th scope="col" aria-sort="descending"><button type="button" data-k="1">Clubs</button></th><th scope="col"><button type="button" data-k="2">Offers</button></th><th scope="col"><button type="button" data-k="3">HYROX pages</button></th><th scope="col"><button type="button" data-k="4">Verified prices</button></th><th scope="col"><button type="button" data-k="5">Independent</button></th></tr></thead>
+    <thead><tr><th scope="col"><button type="button" data-k="0">City</button></th><th scope="col" aria-sort="descending"><button type="button" data-k="1">Clubs</button></th><th scope="col"><button type="button" data-k="2">Offers</button></th><th scope="col"><button type="button" data-k="3">HYROX pages</button></th><th scope="col"><button type="button" data-k="4">Verified prices</button></th><th scope="col"><button type="button" data-k="5">Independent</button></th>{'<th scope="col"><button type="button" data-k="6">Per 100k people</button></th>' if D else ''}</tr></thead>
     <tbody>{table}</tbody></table></div>
 </section>
-<p class="note">Counts come from the club data behind this site: the public HYROX Training Club finder for locations, types and hours, and each club's own website for offers, prices and links. Checked {e(asof)}.</p>
+<p class="note">Counts come from the club data behind this site: the public HYROX Training Club finder for locations, types and hours, and each club's own website for offers, prices and links. Checked {e(asof)}.{f" Population: {e(D['source'])} (public domain); towns that are not incorporated show n/a." if D else ""}</p>
 <div class="tip" id="tip" hidden></div>"""
     script = """<script>
 (() => {
@@ -151,7 +180,7 @@ def page(gyms, asof, root, suffix, domain):
   });
 })();
 </script>"""
-    return f"""<title>HYROX in North Carolina by the numbers · {n} clubs, {M["cities"]} cities · HYROX RDU</title>
+    return f"""<title>HYROX in North Carolina by the numbers · {n} clubs, {M["cities"]} cities · HYROX NC</title>
 <meta name="description" content="The NC HYROX index: {n} official HYROX Training Clubs in {M['cities']} cities. Clubs by city and type, intro offers, HYROX class pages, verified membership prices and opening hours.">
 <link rel="canonical" href="https://{domain}/insights/">
 {FONTS}
@@ -172,7 +201,7 @@ def build(site_dir, head, root="../", suffix="", domain="hyroxnc.com"):
     data = json.load(open(os.path.join(site_dir, "data", "gyms.json"), encoding="utf-8"))
     path = os.path.join(site_dir, "insights", "index.html")
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    h = head.replace('<meta property="og:title" content="HYROX RDU">', '<meta property="og:title" content="HYROX in North Carolina, by the numbers · HYROX RDU">')
+    h = head.replace('<meta property="og:title" content="HYROX NC">', '<meta property="og:title" content="HYROX in North Carolina, by the numbers · HYROX NC">')
     open(path, "w", encoding="utf-8").write(h + page(data["gyms"], data["asOf"], root, suffix, domain) + "\n</body>\n</html>\n")
     sm = os.path.join(site_dir, "sitemap.xml")
     if os.path.exists(sm):

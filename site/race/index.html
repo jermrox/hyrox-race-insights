@@ -204,7 +204,7 @@ select, input[type=text] { border-radius: 4px; }
     "Roxzone": "Free time. Rehearse transitions, learn the layout, and jog between stations instead of walking.",
   };
   const CAT_LABEL = { male: "Men", female: "Women", mixed: "Mixed" };
-  const DIV_LABEL = { open: "Open", pro: "Pro", doubles: "Doubles", pro_doubles: "Pro Doubles" };
+  const DIV_LABEL = { open: "Open", pro: "Pro", doubles: "Doubles", pro_doubles: "Pro Doubles", relay: "Relay", adaptive: "Adaptive" };
   const FLAGS = { USA:"🇺🇸", GBR:"🇬🇧", GER:"🇩🇪", SWE:"🇸🇪", AUS:"🇦🇺", CAN:"🇨🇦", NED:"🇳🇱", ESP:"🇪🇸", FRA:"🇫🇷", ITA:"🇮🇹", IRL:"🇮🇪", POL:"🇵🇱", SUI:"🇨🇭", AUT:"🇦🇹", BEL:"🇧🇪", DEN:"🇩🇰", NOR:"🇳🇴", FIN:"🇫🇮", NZL:"🇳🇿", RSA:"🇿🇦", MEX:"🇲🇽", BRA:"🇧🇷", ARG:"🇦🇷", HKG:"🇭🇰", SIN:"🇸🇬", JPN:"🇯🇵", KOR:"🇰🇷", CHN:"🇨🇳", THA:"🇹🇭", UAE:"🇦🇪", POR:"🇵🇹", CZE:"🇨🇿", HUN:"🇭🇺", ISR:"🇮🇱", IND:"🇮🇳", TUR:"🇹🇷", GRE:"🇬🇷", PHI:"🇵🇭", MAS:"🇲🇾", INA:"🇮🇩", TPE:"🇹🇼", CHI:"🇨🇱", COL:"🇨🇴", LUX:"🇱🇺", EST:"🇪🇪", LAT:"🇱🇻", LTU:"🇱🇹", ROU:"🇷🇴", UKR:"🇺🇦", SVK:"🇸🇰", SLO:"🇸🇮", CRO:"🇭🇷", SRB:"🇷🇸", ISL:"🇮🇸", KSA:"🇸🇦", QAT:"🇶🇦" };
 
   const $ = id => document.getElementById(id);
@@ -272,18 +272,27 @@ select, input[type=text] { border-radius: 4px; }
   // --- athlete search (word order doesn't matter)
   const nameInput = $("name"), sugg = $("suggest");
   let active = -1, matches = [];
+  // Searches every category in the race, current category first, so a Doubles or Pro athlete is found from any tab.
+  const catName = k => { const [g, d] = k.split("|"); return `${CAT_LABEL[g] || g} ${DIV_LABEL[d] || d}`; };
   function search(q) {
     const words = q.toLowerCase().replace(/,/g, " ").split(/\s+/).filter(Boolean);
-    if (!words.length) return [];
-    return rows.filter(r => { const h = r[0].toLowerCase().replace(/,/g, " "); return words.every(w => h.includes(w)); })
-      .sort((a, b) => a[3] - b[3]).slice(0, 40);
+    if (!words.length || !raceData) return [];
+    const cur = $("cat").value, hits = [];
+    for (const k of [cur, ...Object.keys(raceData).filter(k => k !== cur)])
+      for (const r of raceData[k]) { const h = r[0].toLowerCase().replace(/,/g, " "); if (words.every(w => h.includes(w))) hits.push({ r, k }); }
+    return hits.sort((a, b) => (a.k !== cur) - (b.k !== cur) || a.r[3] - b.r[3]).slice(0, 40);
+  }
+  function pick(m) {
+    if (m.k !== $("cat").value) { $("cat").value = m.k; rows = raceData[m.k]; hr = null; $("hr").value = ""; $("status").textContent = `${rows.length.toLocaleString()} finishers loaded.`; }
+    setAthlete(m.r);
   }
   function showSuggest() {
     matches = search(nameInput.value); active = -1;
     if (!nameInput.value.trim()) { sugg.hidden = true; nameInput.setAttribute("aria-expanded", "false"); return; }
+    const cur = $("cat").value;
     sugg.innerHTML = matches.length
-      ? matches.map((r, i) => `<button type="button" class="opt" role="option" data-i="${i}"><span>${esc(r[0])}</span><span class="num">${fmt(r[3])}${r[1] ? " · " + esc(r[1]) : ""}</span></button>`).join("")
-      : `<div class="opt" aria-disabled="true"><span>No athlete with that name in this category</span></div>`;
+      ? matches.map(({ r, k }, i) => `<button type="button" class="opt" role="option" data-i="${i}"><span>${esc(r[0])}${k !== cur ? ` <small style="color:var(--muted)">${esc(catName(k))}</small>` : ""}</span><span class="num">${fmt(r[3])}${r[1] ? " · " + esc(r[1]) : ""}</span></button>`).join("")
+      : `<div class="opt" aria-disabled="true"><span>No athlete with that name at this race. Check the season and race above.</span></div>`;
     sugg.hidden = false; nameInput.setAttribute("aria-expanded", "true");
   }
   nameInput.addEventListener("input", showSuggest);
@@ -295,10 +304,10 @@ select, input[type=text] { border-radius: 4px; }
       active = (active + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length;
       opts.forEach((o, i) => o.setAttribute("aria-selected", i === active));
     } else if (e.key === "Enter") {
-      e.preventDefault(); const pick = matches[active >= 0 ? active : 0]; if (pick) setAthlete(pick);
+      e.preventDefault(); const m = matches[active >= 0 ? active : 0]; if (m) pick(m);
     } else if (e.key === "Escape") { sugg.hidden = true; }
   });
-  sugg.addEventListener("click", e => { const b = e.target.closest(".opt[data-i]"); if (b) setAthlete(matches[+b.dataset.i]); });
+  sugg.addEventListener("click", e => { const b = e.target.closest(".opt[data-i]"); if (b) pick(matches[+b.dataset.i]); });
   document.addEventListener("click", e => { if (!e.target.closest(".field.wide")) sugg.hidden = true; });
 
   function setAthlete(r, isExample = false) {
@@ -388,7 +397,7 @@ select, input[type=text] { border-radius: 4px; }
     const top = lo === 0 && hi === 0 ? 1 : hi, bottom = lo;
     // ahead (negative) is drawn upward
     const sy = v => t + ( (v - bottom) / (top - bottom || 1) ) * (h - t - b);
-    const sx = k => l + k * (w - l - r) / (pts.length - 1);
+    const sx = k => pts.length > 1 ? l + k * (w - l - r) / (pts.length - 1) : (l + w - r) / 2;
     let g = "";
     for (let v = bottom; v <= top + 1e-9; v += step) {
       g += `<line x1="${l}" x2="${w - r}" y1="${sy(v)}" y2="${sy(v)}" stroke="${v === 0 ? "var(--neutral)" : "var(--line)"}" ${v === 0 ? 'stroke-dasharray="4 4"' : ""}/>`;

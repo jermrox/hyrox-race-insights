@@ -168,7 +168,7 @@ def page(gyms, asof, root, suffix, domain):
 """
 
 
-def build(site_dir, head, root="../", suffix="", domain="hyroxrdu.com"):
+def build(site_dir, head, root="../", suffix="", domain="hyroxnc.com"):
     data = json.load(open(os.path.join(site_dir, "data", "gyms.json"), encoding="utf-8"))
     path = os.path.join(site_dir, "insights", "index.html")
     os.makedirs(os.path.dirname(path), exist_ok=True)

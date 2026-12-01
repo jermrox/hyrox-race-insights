@@ -6,7 +6,7 @@
 // INSERT into public.leads that POSTs to this function with the header  x-webhook-secret: <WEBHOOK_SECRET>.
 //
 // Secrets:  RESEND_API_KEY   NOTIFY_TO (your inbox)   WEBHOOK_SECRET
-// Optional: NOTIFY_FROM (default "HYROX RDU <alerts@hyroxrdu.com>", needs the Resend domain verified)
+// Optional: NOTIFY_FROM (default "HYROX RDU <alerts@hyroxnc.com>", needs the Resend domain verified), SITE_URL (default https://hyroxnc.com)
 // Provided by Supabase automatically: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (never exposed to the browser)
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 
@@ -17,7 +17,7 @@ async function send(to: string[], subject: string, html: string, replyTo?: strin
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env("RESEND_API_KEY")}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: env("NOTIFY_FROM", "HYROX RDU <alerts@hyroxrdu.com>"), to, subject, html, reply_to: replyTo }),
+    body: JSON.stringify({ from: env("NOTIFY_FROM", "HYROX RDU <alerts@hyroxnc.com>"), to, subject, html, reply_to: replyTo }),
   });
   if (!r.ok) throw new Error(`Resend ${r.status}: ${await r.text()}`);
 }
@@ -48,7 +48,7 @@ Deno.serve(async (req) => {
       if (!to) continue;
       const msg = String(lead.message ?? "").replace(/^\[[^\]]*\]\s*/, "");
       await send([to], `New question for ${c.gym_name ?? "your club"} from HYROX RDU`,
-        `<div style="font-family:system-ui,sans-serif;font-size:15px"><p>${esc(lead.name || "An athlete")} asked about ${esc(c.gym_name ?? "your club")} on hyroxrdu.com:</p><blockquote style="border-left:4px solid #eafb04;margin:0;padding:6px 12px">${esc(msg)}</blockquote><p>Reply to this email to answer them directly. You can also see all questions in the <a href="https://hyroxrdu.com/owners/">owner portal</a>.</p></div>`,
+        `<div style="font-family:system-ui,sans-serif;font-size:15px"><p>${esc(lead.name || "An athlete")} asked about ${esc(c.gym_name ?? "your club")} on ${esc(new URL(env("SITE_URL", "https://hyroxnc.com")).hostname)}:</p><blockquote style="border-left:4px solid #eafb04;margin:0;padding:6px 12px">${esc(msg)}</blockquote><p>Reply to this email to answer them directly. You can also see all questions in the <a href="${env("SITE_URL", "https://hyroxnc.com")}/owners/">owner portal</a>.</p></div>`,
         lead.email);
       sent.push("owner");
     }

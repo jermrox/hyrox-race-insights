@@ -1,6 +1,6 @@
 ---
 name: hyrox-rdu-blog
-description: Crawl HYROX news with Bright Data and publish a post on the HYROX RDU blog (hyroxrdu.com/blog). Use when asked to update the blog, write this week's HYROX roundup, crawl HYROX news, or refresh races and club posts.
+description: Crawl HYROX news with Bright Data and publish a post on the HYROX RDU blog (hyroxnc.com/blog). Use when asked to update the blog, write this week's HYROX roundup, crawl HYROX news, or refresh races and club posts.
 ---
 
 # HYROX RDU blog: crawl, write, publish

@@ -1,6 +1,8 @@
 # HYROX RDU launch checklist
 
-Everything the site needs to go live at **hyroxrdu.com**, in order. Items marked ✅ are already done.
+> **Status (1 Dec 2026):** live at **https://hyroxnc.com** (GitHub Pages, DNS and HTTPS done). Remaining: Enforce HTTPS tick, the Resend email records below, Supabase, Search Console. The site address is set by `SITE_DOMAIN` (default `hyroxnc.com`) in `tools/build_site.py`. hyroxrdu.com is still parked at Namecheap; to use it too, point it at the same records and add a redirect.
+
+Everything the site needs to go live at **hyroxnc.com**, in order. Items marked ✅ are already done.
 Each step says where to click; nothing here needs code.
 
 | # | Step | Who | Time |
@@ -27,16 +29,16 @@ The deploy workflow only publishes from `main`.
 
 Repository **Settings → Pages**:
 - **Source:** GitHub Actions
-- **Custom domain:** `hyroxrdu.com` → Save (the site already ships a `CNAME` file with this domain)
+- **Custom domain:** `hyroxnc.com` → Save (the site already ships a `CNAME` file with this domain)
 
 ## 3. DNS at Namecheap
 
-Namecheap → **Domain List** → hyroxrdu.com → **Manage** → **Advanced DNS**.
+Namecheap → **Domain List** → hyroxnc.com → **Manage** → **Advanced DNS**.
 
 First **delete** the parking records: the `www` CNAME pointing to `parkingpage.namecheap.com` and any
 **URL Redirect Record** on `@`.
 
-Then add these records (Namecheap "Host" is the part before `.hyroxrdu.com`; `@` means the domain itself):
+Then add these records (Namecheap "Host" is the part before `.hyroxnc.com`; `@` means the domain itself):
 
 **Website (GitHub Pages)**
 
@@ -52,7 +54,7 @@ Then add these records (Namecheap "Host" is the part before `.hyroxrdu.com`; `@`
 
 | Type | Host | Value | Priority |
 |------|------|-------|----------|
-| TXT Record | `resend._domainkey` | `p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDFGR0/8KAQEZq1HRBVRDpHY71g5s3sA+HqlMHi7J9FQzAcRyPL0xg60sU1Hvd/ybR3fHKvNsYz4k8JPC3XsPY19V/qUD4TvVp81LRwiE/Wga1UHC+JpCu+8xWZao+QLxbpgxBLatvFO9LUT01/3BYWMtKp9GXag5Hn9tlJVO/iOwIDAQAB` | |
+| TXT Record | `resend._domainkey` | `p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC+55Qs24l5XZAX1Ni6Zav0aNmIZJKmcFyrqVnnrMGy1Yk/wYUalfmq4mBMKGGwHr2IgIpXI22FTMTYZ/faK2tWzdjtxCxP1/7C25+eBZ0IXmsy51gcQEMI8rAqIVbVIOE7H0Jy83BUEoJvyMgfW6Ar5wF/adQYr7Od+0VLmCGUcQIDAQAB` | |
 | MX Record (under **Mail Settings → Custom MX**) | `send` | `feedback-smtp.us-east-1.amazonses.com` | 10 |
 | TXT Record | `send` | `v=spf1 include:amazonses.com ~all` | |
 | CNAME Record | `rsend` | `send.forge.rmta.net` | |
@@ -61,7 +63,7 @@ Optional but recommended for deliverability: TXT Record, host `_dmarc`, value `v
 
 **Search Console** (step 7 gives you this one): TXT Record, host `@`, value `google-site-verification=…`
 
-DNS usually updates within an hour. Ask Claude to "check the hyroxrdu.com DNS" and it will confirm every record.
+DNS usually updates within an hour. Ask Claude to "check the hyroxnc.com DNS" and it will confirm every record.
 
 ## 4. HTTPS
 
@@ -71,7 +73,7 @@ automatically; it can take up to a day the first time).
 ## 5. Supabase
 
 Follow `supabase/README.md` sections 1–3: create the project, run `supabase/schema.sql` in the SQL editor, set
-**Authentication → URL configuration** (site URL `https://hyroxrdu.com`, redirect URLs `https://hyroxrdu.com/**`),
+**Authentication → URL configuration** (site URL `https://hyroxnc.com`, redirect URLs `https://hyroxnc.com/**`),
 add repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY` (**Settings → Secrets and variables → Actions →
 Variables**), then make yourself admin. Re-run the "Build and deploy site" workflow. This switches on accounts,
 saved races and clubs, the owner portal, "Ask this club", listing stats and Featured clubs.
@@ -81,7 +83,7 @@ saved races and clubs, the owner portal, "Ask this club", listing stats and Feat
 Every new lead (sign-ups, "Ask this club" questions, "Get featured" requests, help messages) is emailed to you,
 and club questions are also emailed to the club's approved owner, with reply-to set to the athlete.
 
-1. Resend → **API Keys** → create a key with **Sending access** for `hyroxrdu.com`.
+1. Resend → **API Keys** → create a key with **Sending access** for `hyroxnc.com`.
 2. Deploy the function (Supabase CLI, from the repo folder):
    ```
    supabase login
@@ -93,14 +95,14 @@ and club questions are also emailed to the club's approved owner, with reply-to 
    Function** `notify-lead`, HTTP header `x-webhook-secret: <the same WEBHOOK_SECRET>`.
 4. Test: submit "Ask this club" on any club page; the email arrives in a few seconds.
 
-Until the Resend domain verifies (step 3 DNS), emails can't be sent from `alerts@hyroxrdu.com`.
+Until the Resend domain verifies (step 3 DNS), emails can't be sent from `alerts@hyroxnc.com`.
 
 ## 7. Google Search Console
 
-1. search.google.com/search-console → **Add property** → **Domain** → `hyroxrdu.com`.
+1. search.google.com/search-console → **Add property** → **Domain** → `hyroxnc.com`.
 2. Copy the `google-site-verification=…` TXT value into Namecheap (step 3) and press **Verify**.
-3. Tell Claude "submit the hyroxrdu.com sitemap": your connected Search Console account can then submit
-   `https://hyroxrdu.com/sitemap.xml` (the club, city, blog and landing pages, 150+ URLs) and track indexing.
+3. Tell Claude "submit the hyroxnc.com sitemap": your connected Search Console account can then submit
+   `https://hyroxnc.com/sitemap.xml` (the club, city, blog and landing pages, 150+ URLs) and track indexing.
 
 (Alternative if you'd rather not touch DNS: choose **URL prefix**, pick the **HTML tag** method, and put the
 code from `content="…"` into the repository variable `GSC_VERIFICATION`, then redeploy.)
@@ -108,7 +110,7 @@ code from `content="…"` into the repository variable `GSC_VERIFICATION`, then 
 ## 8. Analytics (optional)
 
 The site already counts listing views and taps per club in Supabase (no cookies). For site-wide traffic:
-Google Analytics → **Admin → Create → Property** "HYROX RDU" → **Web** stream for `https://hyroxrdu.com` →
+Google Analytics → **Admin → Create → Property** "HYROX RDU" → **Web** stream for `https://hyroxnc.com` →
 copy the **Measurement ID** (`G-…`) into the repository variable `GA_MEASUREMENT_ID` and redeploy. It loads only
 for visitors without Do Not Track / Global Privacy Control, with ad features off, and the privacy page updates
 itself to say so.
@@ -122,7 +124,7 @@ works without it because the key is on the Claude environment; it opens a draft 
 ## 10. Before charging anyone
 
 - **The name.** HYROX's brand guidelines for licensees forbid "HYROX" in domain names. You're not a licensee,
-  so general trademark law applies, but taking money on hyroxrdu.com raises the risk. Get a short opinion from a
+  so general trademark law applies, but taking money on hyroxnc.com raises the risk. Get a short opinion from a
   trademark lawyer before selling Featured listings, and have a neutral fallback domain ready.
 - **Data source.** hyrox.com's terms restrict automated collection and commercial use. Moving clubs onto
   owner-claimed listings over time (the owner portal) reduces reliance on the finder.
@@ -134,5 +136,5 @@ works without it because the key is on the Claude environment; it opens a draft 
 - Site: map, 107 club pages, 33 city pages, directory, NC index, matcher, free classes, calculator, compare,
   blog, for-gyms, account, owner portal, privacy, terms, 404, manifest, sitemap, robots.txt, structured data.
 - Verified membership prices for 21 clubs (`content/pricing/verified.json`); chains marked "set by the studio".
-- Resend domain `hyroxrdu.com` created (pending DNS).
+- Resend domain `hyroxnc.com` created (pending DNS).
 - Weekly club and price agent scheduled; weekly GitHub refresh workflow.

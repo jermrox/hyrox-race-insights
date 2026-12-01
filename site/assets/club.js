@@ -84,7 +84,7 @@
       const { error } = await RDU.addLead({ email: em.value, name: $("askName").value, interest: "find-a-club", gym_id: g.id, message: `[${g.name}] ${msg.value}` });
       if (!error) { note.textContent = "Sent. We'll pass it to the club and you'll hear back by email."; $("askForm").reset(); return; }
     }
-    if (g.email) { location.href = `mailto:${g.email}?subject=${encodeURIComponent("HYROX question from hyroxrdu.com")}&body=${encodeURIComponent(msg.value + "\n\n" + ($("askName").value || "") + "\n" + em.value)}`; note.textContent = "Opening your email app…"; return; }
+    if (g.email) { location.href = `mailto:${g.email}?subject=${encodeURIComponent("HYROX question from " + location.hostname)}&body=${encodeURIComponent(msg.value + "\n\n" + ($("askName").value || "") + "\n" + em.value)}`; note.textContent = "Opening your email app…"; return; }
     note.innerHTML = g.links && g.links.contact ? `Message them on their <a href="${esc(g.links.contact)}" target="_blank" rel="noopener">contact page</a>.` : g.phone ? `Call them on <a href="tel:+1${esc(g.phone)}">${esc(fmtPhone(g.phone))}</a>.` : "Use the links above to reach the club.";
   };
 

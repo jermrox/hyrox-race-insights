@@ -345,10 +345,10 @@ def compare_page(root, suffix):
                 "compare/", root, suffix, body, script, "compare")
 
 
-DOMAIN = "hyroxrdu.com"
+DOMAIN = "hyroxnc.com"
 
 
-def build(site_dir, head, bench_path, root="../", suffix="", domain="hyroxrdu.com"):
+def build(site_dir, head, bench_path, root="../", suffix="", domain="hyroxnc.com"):
     global DOMAIN
     DOMAIN = domain
     gyms = json.load(open(os.path.join(site_dir, "data", "gyms.json"), encoding="utf-8"))["gyms"]

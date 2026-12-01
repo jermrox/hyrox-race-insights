@@ -12,7 +12,7 @@ SITE_DIR = os.path.join(HERE, "..", "site")
 SITE = {
     "brand": "HYROX RDU",
     "tagline": "Find your HYROX club in the Triangle",
-    "domain": "hyroxrdu.com",
+    "domain": os.environ.get("SITE_DOMAIN", "hyroxnc.com"),   # the live custom domain set in GitHub Pages
     # Supabase project (Settings → API). The anon key is designed to be public; Row Level Security protects the data.
     # Set them as repository variables SUPABASE_URL and SUPABASE_ANON_KEY (Settings → Secrets and variables → Actions → Variables).
     "supabaseUrl": os.environ.get("SUPABASE_URL", ""),
@@ -37,7 +37,7 @@ HEAD = """<!doctype html>
 <link rel="apple-touch-icon" href="__TOUCH__">
 <meta property="og:title" content="HYROX RDU">
 <meta property="og:description" content="The North Carolina HYROX club index: every official HYROX Training Club with verified membership prices, intro offers, hours and booking links.">
-<meta property="og:image" content="https://hyroxrdu.com/brand/og-image.png">
+<meta property="og:image" content="https://__DOMAIN__/brand/og-image.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -59,7 +59,7 @@ if SITE.get("gaId"):
                f'var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id={_ga}";document.head.appendChild(s);'
                'window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag("js",new Date());'
                f'gtag("config","{_ga}",{{allow_google_signals:false,allow_ad_personalization_signals:false}});}})();</script>\n')
-HEAD = HEAD.replace("__EXTRA_HEAD__", _extra)
+HEAD = HEAD.replace("__EXTRA_HEAD__", _extra).replace("__DOMAIN__", SITE["domain"])
 HEAD = HEAD.replace("__FAVICON__", _data_uri(os.path.join(HERE, "brand", "hyroxrdu-favicon.svg"), "image/svg+xml")) \
            .replace("__TOUCH__", _data_uri(os.path.join(HERE, "brand", "hyroxrdu-icon-180.png"), "image/png"))
 
@@ -104,7 +104,7 @@ CITY_LINKS = build_clubs.city_links(json.load(open(os.path.join(SITE_DIR, "data"
 # Club finder (home page)
 page = read("gyms_page.tpl.html")
 page = page.replace("/*LEAFLET_CSS*/", read("leaflet.css") + "\n" + read("mc.css"))
-page = page.replace("<!--SITE_CONFIG-->", "").replace("<!--CITY_LINKS-->", CITY_LINKS)
+page = page.replace("https://hyroxrdu.com/", f"https://{SITE['domain']}/").replace("<!--SITE_CONFIG-->", "").replace("<!--CITY_LINKS-->", CITY_LINKS)
 page = page.replace("<script>window.SITE = Object.assign(", f"<script>window.SITE = {json.dumps(SITE)}; window.SITE = Object.assign(", 1)
 page = page.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
 write(os.path.join(SITE_DIR, "index.html"), HEAD + page + FOOT)

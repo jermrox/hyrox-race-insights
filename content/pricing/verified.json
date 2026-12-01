@@ -179,7 +179,7 @@
   },
   "HGY_JrJHiHQpuclIRAdwDdI7kmRJf": {
    "club": "CrossFit Versatile",
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "source": "https://www.crossfitversatile.com/membership",
    "plans": [
     {
@@ -211,9 +211,18 @@
      "price": 170,
      "period": "pack",
      "note": ""
+    },
+    {
+     "name": "HYROX class drop-in",
+     "price": 20,
+     "period": "class",
+     "note": ""
     }
    ],
-   "reviewed": "by hand against the club's page"
+   "reviewed": "by hand against the club's page",
+   "also": [
+    "https://crossfitversatile.com/programs/hyrox"
+   ]
   },
   "HGY_tmxHU8YEcu6kHvncd1Cpu8ElF": {
    "club": "CrossFit Wreckage",
@@ -231,7 +240,7 @@
   },
   "HGY_uYblWYis0YGbraR87cRF6lKWA": {
    "club": "Crossfit Carolina Beach",
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "source": "https://www.crossfitcb.com/memberships",
    "plans": [
     {
@@ -257,9 +266,24 @@
      "price": 299,
      "period": "month",
      "note": "from"
+    },
+    {
+     "name": "Daily drop-in",
+     "price": 25,
+     "period": "day",
+     "note": ""
+    },
+    {
+     "name": "Weekly drop-in",
+     "price": 100,
+     "period": "week",
+     "note": ""
     }
    ],
-   "reviewed": "by hand against the club's page"
+   "reviewed": "by hand against the club's page",
+   "also": [
+    "https://www.crossfitcb.com/drop-ins"
+   ]
   },
   "HGY_7PRxpKxXvS37Lw395T4U6GxjZ": {
    "club": "Deep Well Athletics",
@@ -395,7 +419,7 @@
   },
   "HGY_JXz6kavtnMWySehnDvnSdU8SV": {
    "club": "Motion",
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "source": "https://themotionfitness.com/membership",
    "plans": [
     {
@@ -427,9 +451,30 @@
      "price": 99,
      "period": "month",
      "note": "from"
+    },
+    {
+     "name": "HYROX class drop-in",
+     "price": 30,
+     "period": "class",
+     "note": ""
+    },
+    {
+     "name": "HYROX 5-class pack",
+     "price": 125,
+     "period": "pack",
+     "note": ""
+    },
+    {
+     "name": "HYROX 10-class pack",
+     "price": 225,
+     "period": "pack",
+     "note": ""
     }
    ],
-   "reviewed": "by hand against the club's page"
+   "reviewed": "by hand against the club's page",
+   "also": [
+    "https://themotionfitness.com/perform/hyrox/"
+   ]
   },
   "HGY_YWVjTvg16vV5vK16sLDrMNguR": {
    "club": "Oro Athletic",
@@ -510,6 +555,127 @@
     }
    ],
    "reviewed": "by hand against the club's page"
+  },
+  "HGY_D4w1LF10lFGOR0zz8DK6Ko3Eu": {
+   "club": "Better Strength Company",
+   "checked": "2026-12-01",
+   "source": "https://betterstrengthcompany.com/hyrox",
+   "plans": [
+    {
+     "name": "HYROX drop-in (60-minute session)",
+     "price": 35,
+     "period": "class",
+     "note": ""
+    },
+    {
+     "name": "Elite Conditioning membership (unlimited conditioning + HYROX)",
+     "price": 85,
+     "period": "month",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_vbLWWzKK85KLhtmIBKIIFhWL6": {
+   "club": "CrossFit Stacked",
+   "checked": "2026-12-01",
+   "source": "https://www.crossfit-stacked.com/programs/hyrox",
+   "plans": [
+    {
+     "name": "HYROX Training Club (Thursday classes)",
+     "price": 50,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Unlimited membership",
+     "price": 115,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Drop-in",
+     "price": 20,
+     "period": "day",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page",
+   "also": [
+    "https://www.crossfit-stacked.com/drop-ins"
+   ]
+  },
+  "HGY_7xPtf0GJsCuF75PYtWSKdvgzt": {
+   "club": "Immortal Athletics",
+   "checked": "2026-12-01",
+   "source": "https://www.immortalathleticsnc.com/gym-info/",
+   "plans": [
+    {
+     "name": "Memberships",
+     "price": 125,
+     "period": "month",
+     "note": "from"
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_64SJyig3KWe2EUt6rEpvdwxbX": {
+   "club": "I-F.I.T. Ideal Functional Integrative Training",
+   "checked": "2026-12-01",
+   "source": "https://www.ifitfayetteville.com",
+   "plans": [
+    {
+     "name": "1-on-1 training session",
+     "price": 65,
+     "period": "class",
+     "note": ""
+    },
+    {
+     "name": "1-on-1 training, 8 sessions a month (12-month commitment)",
+     "price": 285,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "1-on-1 training, 12 sessions a month (12-month commitment)",
+     "price": 395,
+     "period": "month",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
+  },
+  "HGY_D13y0fmkIDmpR3bE9adEwTk0f": {
+   "club": "SWEAT440 NODA",
+   "checked": "2026-12-01",
+   "source": "https://sweat440.com/gyms/north-carolina/noda-28205/",
+   "plans": [
+    {
+     "name": "4 visits a month",
+     "price": 99,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "8 visits a month",
+     "price": 149,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Unlimited, no long-term contract",
+     "price": 169,
+     "period": "month",
+     "note": ""
+    },
+    {
+     "name": "Annual membership",
+     "price": 1699,
+     "period": "year",
+     "note": ""
+    }
+   ],
+   "reviewed": "by hand against the club's page"
   }
  },
  "held_back": {
@@ -532,10 +698,6 @@
   "HGY_u15xVQyt1rSu1C7IkniDo5Efl": {
    "club": "Hustle House Fitness Uptown Charlotte",
    "reason": "Prices found without plan names; not published."
-  },
-  "HGY_D13y0fmkIDmpR3bE9adEwTk0f": {
-   "club": "SWEAT440 NODA",
-   "reason": "Only a national Black Friday promotion ending 30 Nov 2026."
   }
  }
 }

@@ -25,7 +25,8 @@ def main(data_path, ver_path, fetch=False):
     ver = json.load(open(ver_path, encoding="utf-8"))
     stale, missing, cands = [], [], []
     for gid, v in ver["clubs"].items():
-        page = price_plans.unlock(v["source"]) if fetch else price_plans.cached(v["source"])
+        get = price_plans.unlock if fetch else price_plans.cached
+        page = " ".join(get(u) for u in [v["source"]] + v.get("also", []))
         if not page:
             missing.append({"club": v["club"], "source": v["source"]})
             continue

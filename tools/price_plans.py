@@ -131,24 +131,56 @@ def dedupe(plans):
         seen.add(k)
         out.append(p)
     # A page that lists 25+ prices is usually a schedule, shop or menu, not a membership table.
-    return out[:14]
+    return out[:24]
+
+
+PRICE_LINK = re.compile(r"(pric|rate|member|join|plan|package|offer|intro|trial|drop[- ]?in|get[- ]?started|start[- ]?here|class[- ]?pass|punch|pass(es)?\b|hyrox|new[- ]?client|new[- ]?member|special|promo|first[- ]?class|free[- ]?class|pay)", re.I)
+SKIP_LINK = re.compile(r"(blog/|/tag/|/category/|/author/|privacy|terms|waiver|careers|login|account|cart|checkout|\.(jpe?g|png|pdf|svg|webp)$)", re.I)
+
+
+def discover(g, limit=10):
+    """Same-site pages that look like pricing pages: from the homepage's links and the sitemap."""
+    root = re.match(r"https?://[^/]+", g["website"]).group(0)
+    host = urllib.parse.urlparse(root).netloc.lower().removeprefix("www.")
+    found = []
+    home = unlock(g["website"])
+    for text, href in re.findall(r"\[([^\]]{0,80})\]\((https?://[^)\s]+|/[^)\s]*)", home):
+        u = urllib.parse.urljoin(root + "/", href).split("#")[0]
+        if urllib.parse.urlparse(u).netloc.lower().removeprefix("www.") != host or SKIP_LINK.search(u):
+            continue
+        if PRICE_LINK.search(text) or PRICE_LINK.search(urllib.parse.urlparse(u).path):
+            found.append(u)
+    sm = unlock(root + "/sitemap.xml")
+    for u in re.findall(r"https?://[^\s<>()\[\]\"']+", sm):
+        u = u.rstrip(".,")
+        if urllib.parse.urlparse(u).netloc.lower().removeprefix("www.") == host and not SKIP_LINK.search(u) and PRICE_LINK.search(urllib.parse.urlparse(u).path) and not u.endswith(".xml"):
+            found.append(u)
+    out, seen = [], set()
+    for u in found:
+        k = u.rstrip("/").lower()
+        if k not in seen and k != root.lower():
+            seen.add(k)
+            out.append(u)
+    return out[:limit]
 
 
 def candidates(g):
     root = re.match(r"https?://[^/]+", g["website"]).group(0)
     urls = [p["source"] for p in g.get("prices", []) if p.get("source", "").startswith("http")]
+    urls += [g["plansSource"]] if g.get("plansSource") else []
     L = g.get("links") or {}
-    for k in ("book", "trial"):
+    for k in ("book", "trial", "hyrox"):
         if L.get(k) and re.match(r"https?://", L[k]):
             urls.append(L[k])
-    urls += [root + p for p in PROBES]
+    urls += discover(g)
+    urls += [g["website"]] + [root + p for p in PROBES]
     seen, out = set(), []
     for u in urls:
         k = u.rstrip("/").lower()
         if k not in seen:
             seen.add(k)
             out.append(u)
-    return out[:9]
+    return out[:18]
 
 
 def one(g, chain_hosts):
@@ -167,8 +199,6 @@ def one(g, chain_hosts):
         got = extract(md, u)
         if got:
             plans += got
-        if len(dedupe(plans)) >= 6:
-            break
     plans = dedupe(plans)
     status = "verified" if plans else ("none-published" if reached else "unreachable")
     return g["id"], {"plans": plans, "plansStatus": status, "plansChecked": today}

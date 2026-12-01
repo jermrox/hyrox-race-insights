@@ -443,10 +443,10 @@ def city_links(gyms, root="", suffix=""):
     return "".join(f'<a class="citychip" href="{root}cities/{slug(c)}/{suffix}">{e(c)}<span>{n}</span></a>' for c, n in sorted(cities.items(), key=lambda kv: (-kv[1], kv[0])))
 
 
-DOMAIN = "hyroxrdu.com"
+DOMAIN = "hyroxnc.com"
 
 
-def build(site_dir, head, config="", root="../../", suffix="", domain="hyroxrdu.com"):
+def build(site_dir, head, config="", root="../../", suffix="", domain="hyroxnc.com"):
     global DOMAIN
     DOMAIN = domain
     data = json.load(open(os.path.join(site_dir, "data", "gyms.json"), encoding="utf-8"))

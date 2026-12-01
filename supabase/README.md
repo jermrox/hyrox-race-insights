@@ -1,4 +1,4 @@
-# HYROX RDU · backend setup (Supabase + hyroxrdu.com)
+# HYROX RDU · backend setup (Supabase + hyroxnc.com)
 
 The website is static (GitHub Pages). Everything people submit (sign-ups, questions, accounts, saved races, saved clubs,
 gym-owner claims and listing edits) lives in a free Supabase project. Until the project is connected, the site still works
@@ -9,8 +9,8 @@ as a read-only guide and the forms say "opens soon".
 1. Sign up at [supabase.com](https://supabase.com) and create a project (any name, e.g. `hyroxrdu`; pick the US East region).
 2. Open **SQL Editor → New query**, paste all of [`schema.sql`](schema.sql) and click **Run**. It is safe to run again later.
 3. Open **Authentication → URL Configuration**:
-   - **Site URL:** `https://hyroxrdu.com`
-   - **Redirect URLs:** add `https://hyroxrdu.com/**` and `https://www.hyroxrdu.com/**`
+   - **Site URL:** `https://hyroxnc.com`
+   - **Redirect URLs:** add `https://hyroxnc.com/**` and `https://www.hyroxnc.com/**`
 4. Open **Authentication → Providers → Email** and keep **Email** enabled (sign-in uses magic links, no passwords).
    For real traffic, set up custom SMTP under **Authentication → Emails** so sign-in emails come from your domain
    (Supabase's built-in sender is limited to a few emails per hour).
@@ -32,7 +32,7 @@ Then run **Actions → Deploy website → Run workflow**. Forms, sign-in and the
 
 ## 3. Make yourself the admin
 
-Sign in once on `https://hyroxrdu.com/account/`, then in **SQL Editor** run:
+Sign in once on `https://hyroxnc.com/account/`, then in **SQL Editor** run:
 
 ```sql
 update public.profiles set is_admin = true
@@ -82,11 +82,11 @@ The *Deploy website* workflow re-scrapes every Monday when the repository has a 
 
 You can also refresh on demand: **Actions → Deploy website → Run workflow → tick "Re-scrape clubs"**.
 
-## 6. Point hyroxrdu.com at the site
+## 6. Point hyroxnc.com at the site
 
 The complete, ordered launch list (DNS for the site, Resend email and Search Console, HTTPS, lead emails, analytics) is in `docs/LAUNCH.md`.
 
-The site publishes a `CNAME` file for `hyroxrdu.com`. At your domain registrar's DNS settings add:
+The site publishes a `CNAME` file for `hyroxnc.com`. At your domain registrar's DNS settings add:
 
 | Type | Host | Value |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ The site publishes a `CNAME` file for `hyroxrdu.com`. At your domain registrar's
 | A | `@` | `185.199.111.153` |
 | CNAME | `www` | `jermrox.github.io` |
 
-Then in GitHub **Settings → Pages**: set **Source** to **GitHub Actions**, enter `hyroxrdu.com` as the custom domain,
+Then in GitHub **Settings → Pages**: set **Source** to **GitHub Actions**, enter `hyroxnc.com` as the custom domain,
 wait for the DNS check to pass, and tick **Enforce HTTPS**. DNS changes can take up to a day to spread.
 
 ## What each table holds

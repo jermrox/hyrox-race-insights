@@ -10,6 +10,8 @@ Only reviewed plans are shown anywhere on the site. Everything else is labelled 
 """
 import json, os
 
+import re
+ADDON = re.compile(r"(add[- ]?on|additional|each extra|recovery|family|couple|two members|drop|military|first responder|student|ems|firefight|police|teacher|senior)", re.I)
 PER = {"month": "/mo", "week": "/wk", "year": "/yr", "class": " per class", "day": " per day", "pack": "", "once": ""}
 
 
@@ -26,6 +28,8 @@ def apply(data_path, verified_path):
         v = clubs.get(g["id"])
         if v:
             g["plans"] = [{**p, "label": label(p)} for p in v["plans"]]
+            base = [p["price"] for p in v["plans"] if p.get("period") == "month" and not ADDON.search(p["name"])]
+            g["fromMonth"] = int(min(base)) if base else None
             g["plansStatus"], g["plansChecked"], g["plansSource"] = "verified", v["checked"], v["source"]
             g["prices"] = [{"text": f"{p['name']}: {label(p)}", "source": v["source"]} for p in v["plans"]]
             continue
@@ -37,5 +41,6 @@ def apply(data_path, verified_path):
         g["plansStatus"] = st or "unreviewed"
         g["plans"], g["prices"] = [], []
         g.pop("plansSource", None)
+        g.pop("fromMonth", None)
     json.dump(data, open(data_path, "w", encoding="utf-8"), separators=(",", ":"))
     return sum(1 for g in data["gyms"] if g["plansStatus"] == "verified")

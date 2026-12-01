@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /account/
 Disallow: /owners/
-Sitemap: https://hyroxrdu.com/sitemap.xml
+Sitemap: https://hyroxnc.com/sitemap.xml

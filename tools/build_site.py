@@ -20,6 +20,11 @@ SITE = {
     "tiles": True,          # real street map tiles (Esri gray canvas, OpenStreetMap data) on the public site
     "raceUrl": "race/",
     "pageSuffix": "",       # club page links end in a folder on the public site
+    # Optional. Google Analytics 4 measurement ID (G-XXXXXXX): repository variable GA_MEASUREMENT_ID.
+    # Loaded only for visitors whose browser doesn't send Do Not Track / Global Privacy Control; ad features off.
+    "gaId": os.environ.get("GA_MEASUREMENT_ID", ""),
+    # Optional. Google Search Console HTML-tag verification code: repository variable GSC_VERIFICATION.
+    "gscVerification": os.environ.get("GSC_VERIFICATION", ""),
 }
 
 HEAD = """<!doctype html>
@@ -35,7 +40,8 @@ HEAD = """<!doctype html>
 <meta property="og:image" content="https://hyroxrdu.com/brand/og-image.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-</head>
+<link rel="manifest" href="/manifest.webmanifest">
+__EXTRA_HEAD__</head>
 <body>
 """
 FOOT = "\n</body>\n</html>\n"
@@ -44,6 +50,16 @@ FOOT = "\n</body>\n</html>\n"
 import base64
 def _data_uri(path, mime):
     return f"data:{mime};base64," + base64.b64encode(open(path, "rb").read()).decode()
+_extra = ""
+if SITE.get("gscVerification"):
+    _extra += f'<meta name="google-site-verification" content="{SITE["gscVerification"]}">\n'
+if SITE.get("gaId"):
+    _ga = SITE["gaId"]
+    _extra += ('<script>(function(){if(navigator.doNotTrack==="1"||window.doNotTrack==="1"||navigator.globalPrivacyControl===true)return;'
+               f'var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id={_ga}";document.head.appendChild(s);'
+               'window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag("js",new Date());'
+               f'gtag("config","{_ga}",{{allow_google_signals:false,allow_ad_personalization_signals:false}});}})();</script>\n')
+HEAD = HEAD.replace("__EXTRA_HEAD__", _extra)
 HEAD = HEAD.replace("__FAVICON__", _data_uri(os.path.join(HERE, "brand", "hyroxrdu-favicon.svg"), "image/svg+xml")) \
            .replace("__TOUCH__", _data_uri(os.path.join(HERE, "brand", "hyroxrdu-icon-180.png"), "image/png"))
 
@@ -66,8 +82,10 @@ if SITE.get("domain"):
     write(os.path.join(SITE_DIR, "CNAME"), SITE["domain"] + "\n")
 
 # Account and gym-owner pages
-for name in ("account", "owners", "privacy"):
-    sub = read(f"{name}.tpl.html").replace("<!--SITE_CONFIG-->", CONFIG_TAG)
+ANALYTICS_NOTE = ('  <h2>Analytics</h2>\n  <p>We use Google Analytics to count visits and see which pages are useful. It is not loaded if your browser sends Do Not Track or Global Privacy Control, and advertising features are switched off. Google may set cookies to tell visits apart.</p>\n'
+                  if SITE.get("gaId") else "")
+for name in ("account", "owners", "privacy", "terms"):
+    sub = read(f"{name}.tpl.html").replace("<!--SITE_CONFIG-->", CONFIG_TAG).replace("<!--ANALYTICS_NOTE-->", ANALYTICS_NOTE)
     write(os.path.join(SITE_DIR, name, "index.html"), HEAD + sub + FOOT)
 
 # Apply hand-reviewed membership prices before anything is built from the club data
@@ -152,4 +170,24 @@ race = race.replace("Seasons 8–9, ", "the latest two seasons, ")
 race = re.sub(r"snapshot of \d+ \w+ \d{4}", "refreshed weekly", race)
 race = race.replace('<a href="./" aria-current="page">Race analyser</a></nav>', '<a href="./" aria-current="page">Race analyser</a><a href="../account/">My account</a></nav>')
 write(os.path.join(SITE_DIR, "race", "index.html"), HEAD + race + SAVE_JS + FOOT)
+# Web app manifest and a 404 page (GitHub Pages serves /404.html for any missing path)
+write(os.path.join(SITE_DIR, "manifest.webmanifest"), json.dumps({
+    "name": "HYROX RDU", "short_name": "HYROX RDU", "description": "The North Carolina HYROX club index",
+    "start_url": "/", "display": "standalone", "background_color": "#0d0c11", "theme_color": "#0d0c11",
+    "icons": [{"src": "/brand/hyroxrdu-icon-180.png", "sizes": "180x180", "type": "image/png"},
+              {"src": "/brand/hyroxrdu-icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1))
+NOT_FOUND = """<title>Page not found · HYROX RDU</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<header class="topnav gut"><nav class="navpill wrap" aria-label="Main"><a class="brand" href="/"><img src="/brand/hyroxrdu-wordmark-on-light-800.png" alt="HYROX RDU home" width="800" height="95" style="height:28px;width:auto;display:block"></a>
+<div class="navlinks"><a href="/clubs/">All clubs</a><a href="/insights/">Index</a></div></nav></header>
+<main class="gut"><div class="wrap" style="display:grid;gap:18px;padding-block:40px">
+<div class="eyebrow">404</div><h1>That page isn't here</h1>
+<p class="muted">The club or page may have moved. Search every HYROX club in North Carolina instead.</p>
+<form class="row" id="nf"><input name="q" placeholder="City, ZIP code or club" aria-label="Search clubs"><button class="pillbtn accent" type="submit">Search</button></form>
+<div class="row"><a class="pillbtn ghost small" href="/clubs/">Every club</a><a class="pillbtn ghost small" href="/free-trials/">Free classes</a><a class="pillbtn ghost small" href="/insights/">The NC index</a></div>
+</div></main>
+<script>document.getElementById("nf").onsubmit = e => { e.preventDefault(); location.href = "/#search=" + encodeURIComponent(e.target.q.value); };</script>"""
+write(os.path.join(SITE_DIR, "404.html"), HEAD + NOT_FOUND + FOOT)
 print("built", os.path.normpath(SITE_DIR))

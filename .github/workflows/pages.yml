@@ -62,6 +62,8 @@ jobs:
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
+          GSC_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
         run: python tools/build_site.py
 
       - name: Download the latest race results

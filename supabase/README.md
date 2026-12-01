@@ -84,6 +84,8 @@ You can also refresh on demand: **Actions → Deploy website → Run workflow �
 
 ## 6. Point hyroxrdu.com at the site
 
+The complete, ordered launch list (DNS for the site, Resend email and Search Console, HTTPS, lead emails, analytics) is in `docs/LAUNCH.md`.
+
 The site publishes a `CNAME` file for `hyroxrdu.com`. At your domain registrar's DNS settings add:
 
 | Type | Host | Value |

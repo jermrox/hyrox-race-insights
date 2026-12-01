@@ -181,7 +181,7 @@ def nav(root, suffix, current=""):
 </nav></header>"""
 
 
-FOOTER = """<footer class="gut"><div class="wrap">HYROX RDU is an independent community guide and is not affiliated with HYROX. Club details come from the official HYROX finder and each club's own website.</div></footer>
+FOOTER = """<footer class="gut"><div class="wrap">HYROX RDU is an independent community guide and is not affiliated with HYROX. Club details come from the official HYROX finder and each club's own website. <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></div></footer>
 <div class="toast" id="toast" role="status" hidden></div>"""
 
 

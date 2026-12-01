@@ -1,0 +1,1509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJIWVJPWCBSRFUiPjx0aXRsZT5IWVJPWCBSRFU8L3RpdGxlPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSIjMEQwQzExIi8+CiAgPHBhdGggZD0iTTg0LjAwIDQxNi4wMCBMODQuMDAgMzg5LjYwIEwxMTcuMTQgMzMxLjEwIEwxMTcuMTQgNDE2LjAwIFoiIGZpbGw9IiNGRkZGRkYiLz4KICA8cGF0aCBkPSJNMTI4LjQxIDQxNi4wMCBMMTI4LjQxIDMxMS4yMSBMMTYxLjU1IDI1Mi43MiBMMTYxLjU1IDQxNi4wMCBaIiBmaWxsPSIjRkZFRDAwIi8+CiAgPHBhdGggZD0iTTE3Mi44MiA0MTYuMDAgTDE3Mi44MiAyMzIuODMgTDIwNS45NiAxNzQuMzMgTDIwNS45NiA0MTYuMDAgWiIgZmlsbD0iI0ZGRkZGRiIvPgogIDxwYXRoIGQ9Ik0yMTcuMjMgNDE2LjAwIEwyMTcuMjMgMTU0LjQ0IEwyNTAuMzcgOTUuOTQgTDI1MC4zNyA0MTYuMDAgWiIgZmlsbD0iI0ZGRUQwMCIvPgogIDxwYXRoIGQ9Ik0yNjEuNjMgNDE2LjAwIEwyNjEuNjMgOTUuOTQgTDI5NC43NyAxNTQuNDQgTDI5NC43NyA0MTYuMDAgWiIgZmlsbD0iI0ZGRkZGRiIvPgogIDxwYXRoIGQ9Ik0zMDYuMDQgNDE2LjAwIEwzMDYuMDQgMTc0LjMzIEwzMzkuMTggMjMyLjgzIEwzMzkuMTggNDE2LjAwIFoiIGZpbGw9IiNGRkVEMDAiLz4KICA8cGF0aCBkPSJNMzUwLjQ1IDQxNi4wMCBMMzUwLjQ1IDI1Mi43MiBMMzgzLjU5IDMxMS4yMSBMMzgzLjU5IDQxNi4wMCBaIiBmaWxsPSIjRkZGRkZGIi8+CiAgPHBhdGggZD0iTTM5NC44NiA0MTYuMDAgTDM5NC44NiAzMzEuMTAgTDQyOC4wMCAzODkuNjAgTDQyOC4wMCA0MTYuMDAgWiIgZmlsbD0iI0ZGRUQwMCIvPgo8L3N2Zz4K">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAQAElEQVR4AeydeZAcVR3Hf69n9ki6Z3c2G8ucEskmKgY2iaWFJiCUOUlAJClLjGVAxRABCUmokhwIJEuCSUjYgKJliUeVWioWZXkg8aBKKS2rLM8/xJJDEY1ce83sslc/f7/e3cl0ZjozPdM98173b6p7pvudv/f9fbb39evu1wbU8WOa6aXWtNbNlpW+xTRb702Z6Ucss+1xy0z/CcNeSlltklf1NCDfkI9SZttPUmb6K5bV2mVZbTejLzeRT+uIFNQa6EbTbFmLAjxkmW3/MoT4g0gY3xUgug1h3AFCXCcErBVCXCRAvKGewnDd3gqQb8hHIGAdCHG9AGOPADgpEsb3yKfo239a09MPmmbragBowLVmixF+Ta1tppnealnpR/Fo+6ohEo8LMD4lBMwH/kRSAfTtm4QhbjKE8QT6/GUE/Fum2XItQGtb2A0ODegUpGZaZvoByxSn8a/2qwLENdgYC1de4qVAKwL+IUMkvkksIBMnLMsK7b9vGECjvem7wUo+J4T4NK6N8fIft9ZLAWIB11sFNDxjTU/fielSuAa6BAl0o2mmd2DX4lk8GpOxfDQO1FXVFqZU/pQwxN3IyjO43oKWBXbQCwJoA0Heime7f8euxXGEObR/J9hwXiKkALGCazey87Rptn0Em1Y1j9UWkMI+0U8R5K/i2e55aBAvrIB/BYRYYAj4hmW2/RgAWnCteKkY6Obm9HmW1fY77BOtqrh2zsgK5CkgcMgWmfpNc3Prm/OCfW1WBLSJF0QakvB7AfBWX7VxYlaghALI1AXJpPjd9Omty0skLRrtG+jU9PRVAsRTAKId+MMKhKAA8jXTEMavUtPSH/BbvC+gU2bbHVLAY/ivYTpE6MNNUU8BYkwa8Khptt7ux7qygcaC10iQBwV+/FTAaVmBShVA1AQerQ+bZsu6cssoC+imppZF+C/gu0KIstKXWzmnYwVKKUDMGSLx7aam1OJSaSm+JKB0CbuxwfghJq5qOAXz88IKVKpAa2ND8geYuSSDpYBO4iXsxwBEWX8dwB9WIDwF3oLncN/G4pO4ei6GZwxG4Jjgg/izAldeWIH6KyBg/SSTnrZ4Ak0dcQGwzTMnR7ACdVBAAGwjNr2q9gLaECJxzCsTh7MC9VRAQOIIeHyKAm2a6Y/iX8IFHnk4mBWoqwJCwBLLavlQMSOKAd2IgXcVS8xhrIAqCghpHEJbmnB1Lciuax/wTHInCMF3zrll4T3VFBBiAbJ629lmuYCmMWcQcMfZiXg/Bgro2ERk1bLcj3O5gJZW8iC2q+TgNabhhRVQQQFkteFAviE5oK1G620g5SfyI3mbFVBeAWS2uTmd6yLngIZk4r1CiITyDWADWYE8BYjZpCHXTwWdAdoQZd/RNJWZf1kBJRTIY3cK6AYB4nIljGMjWAGfCiC7l2EWZ4YmB2i8lPg+DMAONn7zcrYCvK++Aq2TDIMDNHadr1bfZraQFfBWYIphB2iQcJV3Uo5hBTRQQMKVZKUxbVrLxULAbNrhlRXQVQFkeA6xbCSEWKprI9huViBfAWLZAEPMyg/kbVZAVwWEMNLYh64CaF1bznZHUgEJcpaBJ4TpSLaOGxVDBQQCLSR3OWLo+og2OW0I4C5HRJ0bw2Zhl0NKyV2OGLo+ok3GLgcAAw38KaWAJvHY5RCiSRNj2UxW4JwKCGQZh+3OmYYjWQGtFGCgtXIXG1tKAQa6lEJVxi9521iuhMVv4SkCc2KEtMFAhyQsFdvYKOHk4UHadNb77z8CjY2BvcHMKZO/3Aow0G49KtjzzrLrpteh43w7l6CzsxN27S6YSiIXzxvVK8BAV69h0RI6zh+HndtfL4jbuXMHdHQsLAjngGAUYKCD0bGglO5Dg9BUZEC0CQO7T54oSM8BwSjAQAejo6uULZuHYeXFZ04GXZG4s3LlCtiy5Vrc4iVoBRjogBWd0WZD196hkqV2dR2AGTPaSqbjBP4UYKD96VUydde+IQRVlkw3o30GdN1LM6+VTMoJfCgQKtA+7IhE0hUXj8KWzSNlt4W6HStWvqfs9JywtAIMdGmNyk7x7HOJc6YVojD6mX88WxjIIRUrwEBXLB1nVFEBBjoAryQS5z4yl1NFIlG6311OOXFPw0AHQMC2bTdUXcq2rcNVl8EFADDQVVKwYeMVsPHKDVWWArBx7ShsWFP+CWXVFQZbgDKlMdBVuMI0TTh69L4qSnBnPXrPIJgmdz3cqvjbY6D96eVK3dV1D8ydO9cVVs3O3NkS9u8ufVGmmjqinpeBrtDDK3D8+GMfv77C3N7ZqC/ducT7srl3To4hBRhoUsHnSvc0d3eHc4MRDZjQPdSGwV0Pn25xkjPQjgz+vuie5kWLOvxl8pF66YXjcOuNPOrhQ7JcUgY6J0V5G3QvM93TXF5qAKgw4Z4dQ0D3VFeYPbbZGGifrp8/fz7QPc352ZLJZP5uRdsNDe4uRlMTwLzZdkVlxTkTAx1n70ew7Qx0BJ0a5yYx0GV6P386gjKzBJZsyZK3B1ZW1AtioMvw8KKF47D9+vqNOmzfvg3CHFUpQwJtktQTaG1EOn5wEIzqb6iruL1GIgHHTxyrOH+cMjLQJbxND7xe+p76X7m79NJL+MHaEr6iaAaaVPBYZ8yw4eCeIY/Y2gcfPHgP0LOIta9ZnxoZ6HP4ip7ebm93jw+fI3noUe0z2+HO/XtDr0fnChhoD+8tu2jM1wOvHsUEHrz1uo/CsmX8akkvYRnoIsrQjUF0Ilgkqu5BickTRMPQyXW1k41VKaL1jdcNw/LO8SIxagQtX74Mbrzxk2oYo5gVDHQRh8gi3eax0SIJaxQ0PlY4ymLbfJ9HMfkZ6GKqcJi2CjDQea6j/mnerhabPP2B200M9KQeNL67efM1k3v6/Gy+agRovFwfi8O1lIGe1Ler6wC0t7dP7tXup9qa2ttkWbOdVluPLvkZaPTUJZes1PqyMk0Qecm763jWihqqssQeaBrPPRGBG39O0A1U/GAtz5xE47mLFi9S5QBTsR2LOmyg8fOKC4hIxlgfoWmSmL377oiIKwH27hyCuTF/DjHWQNM0XqlUKjJAU1OO3n3mvYiRaZiPhigMtI9WVJCUJlmktYKsSmfZsHYUVr03vieIsQV69ar3FYCp44WVYjMobFg9UtC2uATEFui4ODhu7WSg4+bxiLc3VkA3NkqgJ7gj7tNc82g4kiaWzAXEYCNWQNPL5BcvVPc+56B5W4zj6zSxZNDlBl5egAXGBmgan925/fUApdOjKJpYksbb9bC2eitjAzSNz9IEiNVLplcJNLEkjbfrZXXl1sYCaHoZD43PVi6T3jlpvJ1WvVtRnvWRB9oyJRyJ+dUzQuHIkcNgWRZtRnqNPND7dg/BvDlFHhKMtFsLGzdv3jy4/fadhRERC4k00DRERy/h0dhngZr+qZu2R37Sx0gDfd9nByFRx0kWA6UxgMLoBPG+zx0KoCR1i4g00NObC4UfGRGFgRENGR0pvElpWvO0iLZ2olmRBnqiifwdJwUiCXQQL/GJOgTJZDRPlCMH9KZN18CcObOjzmPV7Zszy4ZNV0bvNlN9gS7iUhpnPXDwriIxHFRMgQN7BoHG6YvF6RoWKaD37d8DNN6qqzNqbTeNz9M4fa3rDbO+yABNcyZv23ZDmFpFsmwap6e5sKPSuMgATS/V0fERqnqDROP0qs6FXYk2kQB6y5ZrgeZMrkQAzgPOXNj0cqQoaKE90DTJIr1MJwrOqGcb6OVIqk766EcX7YF2Jlmcqd8ki36cVIu09HIkeklSLeoKsw7tgV6/bm2BPrLYFPwFqeIdUEyidZcXXirXTSXtgdZNcLY3XAUY6HD15dJrrICWQEfh5KXGfvZdHZ1s+86kQAYtgY7CyUswvg+vFDrZDq/08ErWDmh64HXjGv1PXsJzaTAlb9y4AXR8sFYroE1TwtF74j1dbDC4llcKTX9gmmZ5iRVJpRXQ+3cPwdzZ0byPVxEeXGbQBDX779zrClN9RxugO5eMAd1Io7qgUbOPbvjq7LxIm2ZpAbRhSDh5mB94rQdVdMPXyQcfAHq5Uj3q91unFkDTy3CWXuhvkkW/QnB6bwWWLu0EermSdwp1YpQHmh4V2rdrSB3FYmoJPTwxZ84c5VuvPND0JP7ZM1glE3xiGDZZDQ1JVxX0eNvwyLArTMUd5YFWUTS2SV0FGGh1fcOWVaCAskDreJWqAv21zEJXaxUy3GWKkkB3dCyEXbtucxnKO+ooQK/26DhfzVEn5YCm8c7ukyeAJhZUx4VsSb4CTY0A3YcGcWxavZNz5YCm8c6VK1fk68fbCiqw8uIxoOsDqpmmFNA0zknjnaqJxPYUV4CuD9B1guKx9QlVCuhjxz4Xi9cm1MfVwddK1weOKXb3ozJA06gGrcHLHuMSa9B0ehmTSqMeSgBN99zSvbc10J+rCEEBuked7lUPoWjfRSoB9LLlS4Huvc23fmRkJH+XtxVSYPSsB4boHnVV5sdTAmiFfMWmaK4AA625A9l8twIMtFsP3tNcgbgCrbnb2HwvBRhoL2U4XEsFGGgt3cZGeynAQHspw+FaKqAE0L/+1VPQkprhWi+/bJUj6CuvGtByXptrnX1BmxNHXwsWdLjyUTkvvPBvioJ1H0y58lE5p55scOJ27NhVkO/kyYecuC880lyQ75bPTEy48stfPlmQb83q9U6+//7PKMg3/8K0E0df8+YuKMh7+vRpioLV17QU5H3yqQYn7uabby3I9/DDX3Liur9UaOtt+yZsfeKJUwX51q/f6OR74cVEQX1vXn7G1llvnFeQ99VXXnXyXnZVoa2//s2ErU6COn4R0H11rJ+rZgWCVKCPgJ44REwVy7+sgKYKSCmfNyRIBlpTB7LZZysgThtCwvPAH1YgAgoIPDgbNgg+QkfAmdwEAGIZ+9Dc5WAYoqKAxC6HsPkIHRV/+mxH1JILZNkQI/KPUWsYtyeeChDLxsDIwN+w+U/jygsroLMCTxPL2IcGwPG7x3VuCdvOCtgSHgP8TAANNgONYvCirwJCSIdhB+hstv8X2BS+BI4i8KKlAn2ZTO9TZLkDNG6MSAkO4bjNC7AEOikwya7z6O4U0ICXwBlonbzItp5RQIw7/WcKyAFt28On8ORQUiCvrIAuChCzmUz/j6fszQE9NDT0IggxcZPtVCz/sgKqKzDBbP+UmTmgJwJG78T+yOsT2/zNCqitwASro/vzrXQBnclkXsI+xwP5CXibFVBVAWIVmX053z4X0BSRzfbci7+eQ3gYxwsroIIC/chq19mGFACNCfpxyOMw/vLCCqirgIRDaNwArq6lGNAwkO05jmeP/3Ol5B1WQBUFpHyeGC1mTlGgMeEwSHkX/vLCCiingA1wNxpV9C2gXkBDZrDvi3iUPoUZeWEFlFGAmMxme7/mZZAn0JhBZrK9m7CAP+M2L/FTQLkWE4vEJBomcS26nAtoyjAwbg9fIUG+Qju8Xh+YHAAAAmpJREFUsgL1UgDHnP9NLGL9BSeCGJZbSgENdAVxfNy+EgscyuXiDVaghgoQe3hIvoJYLFVtSaCpgKGh/t+CLT+Ch3zsj1MIr6xAbRRwmEP2cMz5L+XUWBbQVFBmqPf7AsRe2uaVFaiVAsQcsVdufWUDTQXi2N9hPFK/H7dzN4PgNi+sQBgK9I/bsNFhzkfpvoCmcgcGe38Ao2PvwnHq+M64RELwGp4CUv5zZHTsnYODPT/yW4lvoKmCgeGBpwey9juwf/Mz2ueVFQhKAWTqF8jW8uHhgb9XUmZFQE9U1P9aJtu7Fs8+H57Y529WoDoFcHj4y8jUaoD+1yotqQqgnSrtTKZnuy3tVTi08lcnhL9YAZ8KEDvEUCbTewNmrWokrVqgsX6AbLbv55lsT6ct5cfQuBedQP5iBUopIOVzthz/MLFDDJVKXk58IEBPVmRns72PoHGLEOxdALJnMpx/WIGzFJA9yMjugWzvW7PZ/m9hZFVHZcyfW4IEmgqldSib7b1/ICMX4kjI/VLKEQrklRVwWJDyOLGBjBxDRQJnIwyg0U5a+nrwL3BXJitn4V/jVuzwP4qhGVx5iZcCGfT995GB64iFgWzvToC+0P57hwj0lNf6evCv8euZTO/mgUxPuy3tNdKWD0kJ/5pKwb/RUgB9+4IE+/O2HF9HPkffb0IGvhYmyFMK1gDoqaqc35Fstu9UZrD3ZuxrnzeQGUfA5TK8+ni1BPlpkHAUxfgOpvwt/v5HShlY3wrL5CUABaTEw5GE/2BR5KPvOD4j39ny6nFbLofM2Ez07Zsymb6bsH/8U0wXeLcCy/Rc/g8AAP//1sHqIgAAAAZJREFUAwCsCZwFE5DHxQAAAABJRU5ErkJggg==">
+<meta property="og:title" content="HYROX RDU">
+<meta property="og:description" content="The North Carolina HYROX club index: every official HYROX Training Club with verified membership prices, intro offers, hours and booking links.">
+<meta property="og:image" content="https://hyroxrdu.com/brand/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+<title>HYROX RDU</title>
+<link rel="canonical" href="https://hyroxrdu.com/">
+<meta name="description" content="Find your HYROX club in Raleigh, Durham and across North Carolina: map, intro deals, prices, hours and a race analyser. Independent community guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<script>window.SITE = {"brand": "HYROX RDU", "tagline": "Find your HYROX club in the Triangle", "domain": "hyroxrdu.com", "supabaseUrl": "", "supabaseAnonKey": "", "tiles": true, "raceUrl": "race/", "pageSuffix": "", "gaId": "", "gscVerification": ""}; window.SITE = Object.assign({ brand: "HYROX RDU", tagline: "Find your HYROX club in the Triangle", tiles: false, pageSuffix: "index.html", raceUrl: "https://claude.ai/artifact/NJ6yJp4mNduQRUvfK8Gk5z" }, window.SITE || {});</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/rdu.js"></script>
+<style>
+.leaflet-image-layer,.leaflet-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane,.leaflet-pane>canvas,.leaflet-pane>svg,.leaflet-tile,.leaflet-tile-container,.leaflet-zoom-box{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:0 0}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:url(#default#VML);display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}svg.leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-pan-anim .leaflet-tile,.leaflet-zoom-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-control,.leaflet-popup-pane{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-image-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-image-layer.leaflet-interactive,.leaflet-marker-icon.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a{color:#0078a8}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;font-size:12px;font-size:.75rem;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:focus,.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:url(images/layers.png);width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:url(images/layers-2x.png);background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:13px;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:url(images/marker-icon.png)}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:focus,.leaflet-control-attribution a:hover{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;white-space:nowrap;-moz-box-sizing:border-box;box-sizing:border-box;background:rgba(255,255,255,.8);text-shadow:1px 1px #fff}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers{box-shadow:none}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-layers{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;font-size:1.08333em;min-height:1px}.leaflet-popup-content p{margin:17px 0;margin:1.3em 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:0 0}.leaflet-container a.leaflet-popup-close-button:focus,.leaflet-container a.leaflet-popup-close-button:hover{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto}.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before,.leaflet-tooltip-top:before{position:absolute;pointer-events:none;border:6px solid transparent;background:0 0;content:""}.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}@media print{.leaflet-control{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.leaflet-cluster-anim .leaflet-marker-icon,.leaflet-cluster-anim .leaflet-marker-shadow{-webkit-transition:-webkit-transform .3s ease-out,opacity .3s ease-in;-moz-transition:-moz-transform .3s ease-out,opacity .3s ease-in;-o-transition:-o-transform .3s ease-out,opacity .3s ease-in;transition:transform .3s ease-out,opacity .3s ease-in}.leaflet-cluster-spider-leg{-webkit-transition:-webkit-stroke-dashoffset .3s ease-out,-webkit-stroke-opacity .3s ease-in;-moz-transition:-moz-stroke-dashoffset .3s ease-out,-moz-stroke-opacity .3s ease-in;-o-transition:-o-stroke-dashoffset .3s ease-out,-o-stroke-opacity .3s ease-in;transition:stroke-dashoffset .3s ease-out,stroke-opacity .3s ease-in}
+</style>
+<style>
+/* Layout: sticky brand bar → compact hero (title, live stats, search) → deals strip → filter rail → map + club list workspace → footer.
+   Identity: the race itself. A 16-segment strip (8 runs, 8 stations) is the logo and recurring rule; condensed caps read like race bibs; turf green comes from the sled lane. */
+:root {
+  /* Race-day theme: black arena, charcoal surfaces, high-visibility race yellow. One committed dark look. */
+  --bg: #0d0c11;
+  --surface: #15141b;
+  --raised: #1e1d25;
+  --fg: #ffffff;
+  --muted: #9b9ca8;
+  --line: #2a2933;
+  --ink: #000000;
+  --ink-fg: #ffffff;
+  --turf: #eafb04;
+  --turf-soft: #2e2b00;
+  --turf-fg: #000000;
+  --signal: #ff5a1f;
+  --deal: #eafb04;
+  --price: #6aabf1;
+  --c0: #1d1d1d; --c1: #3a3713; --c2: #635d12; --c3: #9a9010; --c4: #d4c606; --c5: #eafb04;
+  --county-line: #0d0c11;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 30px rgb(0 0 0 / 0.45);
+  --font-display: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Hanken Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 14px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.gut { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1440px; margin: 0 auto; }
+h1, h2, h3, .display { font-family: var(--font-display); font-weight: 900; letter-spacing: -0.01em; text-transform: uppercase; margin: 0; text-wrap: balance; line-height: 1; }
+a { color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--font-display); font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--turf); }
+.label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--turf); outline-offset: 2px; }
+
+/* Race strip: 8 runs + 8 stations */
+.strip { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; }
+.strip i { display: block; height: 100%; border-radius: 1px; background: var(--turf); }
+.strip i:nth-child(even) { background: #ffffff; }
+
+/* Top bar */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 1001; background: var(--ink); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 1000; background: var(--ink); color: var(--ink-fg); border-bottom: 1px solid #262626; }
+.bar .wrap { display: flex; align-items: center; gap: 16px; padding-block: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand .strip { width: 56px; height: 18px; }
+.brand .strip i:nth-child(even) { background: var(--ink-fg); }
+.brand b { font-family: var(--font-display); font-size: 21px; font-weight: 900; letter-spacing: 0; text-transform: uppercase; }
+.nav { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+.nav a { text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; opacity: 0.8; }
+.nav a:hover { opacity: 1; background: rgb(255 255 255 / 0.08); }
+.nav a[aria-current=page] { opacity: 1; background: var(--turf); color: var(--turf-fg); font-weight: 800; }
+
+/* Hero */
+.hero { padding-block: 36px 24px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 48px; align-items: end; }
+.hero h1 { font-size: clamp(40px, 6.6vw, 86px); font-weight: 900; line-height: 0.95; margin-top: 10px; }
+.hero h1 em { font-style: normal; color: var(--turf); }
+.hero p.lede { color: var(--muted); font-size: 17px; max-width: 54ch; margin: 16px 0 0; }
+.hero .strip { height: 10px; margin-top: 22px; max-width: 520px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 4px solid var(--turf); }
+.stat { padding: 14px 14px 0 0; }
+.stat + .stat { padding-left: 14px; border-left: 1px solid var(--line); }
+.stat .v { font-family: var(--font-display); font-size: clamp(38px, 4.6vw, 58px); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat .k { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.searchbig { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
+.searchbig .box { flex: 1 1 340px; display: flex; align-items: center; gap: 10px; background: var(--surface); border: 2px solid var(--turf); border-radius: 6px; padding: 4px 6px 4px 14px; box-shadow: var(--shadow); min-width: 0; }
+.searchbig input { flex: 1; min-width: 0; border: 0; background: none; font-size: 17px; padding: 10px 0; outline: none; }
+.searchbig .go { border: 0; border-radius: 4px; background: var(--turf); color: var(--turf-fg); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; padding: 10px 16px; cursor: pointer; white-space: nowrap; }
+.chipbtn { border: 2px solid var(--turf); background: transparent; color: var(--turf); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 800; border-radius: 6px; padding: 0 16px; min-height: 52px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow); }
+
+/* Deals strip */
+.deals { padding-block: 4px 18px; }
+.deals .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.deals h2 { font-size: 26px; }
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
+.dealcard { scroll-snap-align: start; text-align: left; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: grid; gap: 8px; align-content: start; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.dealcard::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--turf); }
+.dealcard .t { font-weight: 600; font-size: 15px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.dealcard .g { font-family: var(--font-display); font-size: 16px; font-weight: 900; text-transform: uppercase; line-height: 1.05; }
+.dealcard .c { font-size: 12px; color: var(--muted); }
+.dealcard:hover { border-color: var(--turf); }
+
+/* Filter rail */
+.filters { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: grid; gap: 12px; box-shadow: var(--shadow); }
+.frow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.frow > .label { min-width: 84px; }
+select { background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-height: 40px; font-weight: 500; }
+.pill { font-size: 13px; font-weight: 600; padding: 7px 13px; border-radius: 999px; cursor: pointer; border: 1px solid var(--line); background: var(--raised); white-space: nowrap; transition: background 0.12s, border-color 0.12s; }
+.pill:hover { border-color: var(--turf); }
+.pill[aria-pressed=true] { background: var(--turf); color: var(--turf-fg); border-color: var(--turf); }
+.pill .c { color: var(--muted); margin-left: 6px; font-variant-numeric: tabular-nums; font-weight: 500; }
+.pill[aria-pressed=true] .c { color: inherit; opacity: 0.7; }
+.linkbtn { font-size: 13px; font-weight: 600; color: var(--turf); background: none; border: 0; cursor: pointer; padding: 4px; }
+
+/* Workspace */
+.work { padding-block: 14px 8px; }
+.main { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(360px, 1fr); gap: 14px; height: min(78vh, 860px); min-height: 560px; }
+.mapwrap { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; min-width: 0; box-shadow: var(--shadow); }
+#map { position: absolute; inset: 0; background: var(--raised); }
+.leaflet-container { font-family: var(--font-body); background: var(--raised); }
+.maptools { position: absolute; z-index: 500; top: 12px; right: 12px; display: grid; gap: 8px; justify-items: end; }
+.tool { font-size: 13px; font-weight: 700; padding: 9px 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; box-shadow: var(--shadow); }
+.tool[aria-pressed=true] { background: var(--turf); color: var(--turf-fg); border-color: var(--turf); }
+.radius { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; box-shadow: var(--shadow); display: grid; gap: 6px; min-width: 190px; }
+.radius input { accent-color: var(--turf); }
+.legend { position: absolute; z-index: 500; left: 12px; bottom: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12px; box-shadow: var(--shadow); }
+.ramp { display: flex; gap: 2px; margin-top: 6px; }
+.ramp span { display: grid; place-items: center; width: 32px; height: 18px; border-radius: 3px; font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hint { position: absolute; z-index: 500; left: 50%; top: 12px; transform: translateX(-50%); background: var(--turf); color: var(--turf-fg); font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; box-shadow: var(--shadow); }
+
+.side { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; min-width: 0; box-shadow: var(--shadow); }
+.sidehead { padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sidehead b { font-family: var(--font-display); font-size: 19px; text-transform: uppercase; }
+.note { font-size: 12px; color: var(--muted); }
+.list { overflow-y: auto; flex: 1; }
+.card { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 14px 16px; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; background: none; text-align: left; width: 100%; }
+.card:hover, .card.on { background: var(--raised); }
+.card.on { box-shadow: inset 4px 0 0 var(--turf); }
+.mono { width: 48px; height: 48px; border-radius: 6px; display: grid; place-items: center; font-family: var(--font-display); font-size: 17px; font-weight: 900; letter-spacing: 0.02em; background: var(--fg); color: var(--bg); }
+.mono.indie { background: var(--turf); color: var(--turf-fg); }
+.card .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.card .name { font-weight: 700; font-size: 15px; line-height: 1.3; }
+.card .city { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.card .addr { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.card .offer { font-size: 13px; color: var(--deal); font-weight: 600; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--raised); border: 1px solid var(--line); color: var(--muted); letter-spacing: 0.01em; }
+.tag.official { background: var(--turf-soft); border-color: transparent; color: var(--turf); }
+.tag.htcx { background: var(--turf); color: var(--turf-fg); border-color: transparent; }
+.tag.deal { color: var(--deal); border-color: color-mix(in srgb, var(--deal) 45%, transparent); }
+.tag.price { color: var(--price); border-color: color-mix(in srgb, var(--price) 45%, transparent); }
+.empty { padding: 28px 16px; color: var(--muted); }
+
+/* Detail sheet */
+.detail { position: fixed; z-index: 1500; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); background: var(--surface); overflow-y: auto; overscroll-behavior: contain; box-shadow: -30px 0 80px rgb(0 0 0 / 0.55); border-left: 1px solid var(--line); }
+.scrim { position: fixed; z-index: 1490; inset: 0; background: rgb(5 5 8 / 0.6); backdrop-filter: blur(2px); }
+html.locked { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .detail:not([hidden]) { animation: drawerIn 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .scrim:not([hidden]) { animation: fadeIn 0.25s ease-out both; }
+  @keyframes drawerIn { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+}
+.dhead .toprow { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.dhead .x { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.25); background: transparent; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+.dhead .x:hover { background: rgb(255 255 255 / 0.1); }
+.bigacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bigacts .act { display: flex; align-items: center; justify-content: flex-start; padding: 13px 14px; font-size: 14px; border-radius: 12px; min-height: 52px; }
+.bigacts .act small { display: block; font-weight: 500; font-size: 11px; opacity: 0.7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.bigacts .act > span { min-width: 0; text-align: left; }
+.bigacts .act.page { grid-column: 1 / -1; justify-content: center; background: #ffffff; color: #0d0c11; border-color: #ffffff; }
+.sidehead .showall { font-size: 12px; font-weight: 800; border-radius: 999px; padding: 6px 12px; border: 1px solid var(--line); background: var(--raised); color: var(--fg); cursor: pointer; }
+.sidehead .showall:hover { border-color: var(--turf); }
+.mapctl { display: grid; gap: 6px; }
+.mapctl button { display: flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; font-weight: 800; padding: 8px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; box-shadow: var(--shadow); white-space: nowrap; }
+.mapctl button:hover { border-color: var(--turf); }
+.mapctl button[aria-busy=true] { opacity: 0.6; }
+.tool .fs { display: none; }
+@media (max-width: 1000px) {
+  .leaflet-control-zoom, .boundsopt { display: none !important; }
+  .mapctl { display: flex; gap: 6px; }
+  .tool .fl { display: none; } .tool .fs { display: inline; }
+  .tool, .mapctl button { font-size: 12px; padding: 8px 10px; border-radius: 999px; }
+  .maptools { top: 10px; right: 10px; }
+  .leaflet-top.leaflet-left .leaflet-control { margin: 10px 0 0 10px; }
+}
+.leaflet-touch .leaflet-bar a { width: 36px; height: 36px; line-height: 36px; }
+.leaflet-bar a { background: var(--surface); color: var(--fg); border-color: var(--line); }
+.leaflet-bar a:hover { background: var(--raised); color: var(--fg); }
+.leaflet-bar { border: 1px solid var(--line) !important; box-shadow: var(--shadow) !important; border-radius: 10px !important; overflow: hidden; }
+.leaflet-popup-content-wrapper { background: var(--surface); color: var(--fg); border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 18px 50px rgb(0 0 0 / 0.5); }
+.leaflet-popup-tip { background: var(--surface); }
+.leaflet-popup-content { margin: 14px 16px; font-family: var(--font-body); font-size: 13px; line-height: 1.4; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted); top: 6px; right: 6px; font-size: 20px; }
+.pop { display: grid; gap: 6px; min-width: 210px; }
+.pop b { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1; text-transform: uppercase; padding-right: 16px; }
+.pop .a { color: var(--muted); }
+.pop .d { color: var(--deal); font-weight: 700; }
+.pop .row { display: flex; gap: 6px; margin-top: 4px; }
+.pop button, .pop a.dir { flex: 1; text-align: center; font: inherit; font-weight: 800; font-size: 13px; padding: 9px 10px; border-radius: 999px; cursor: pointer; text-decoration: none; }
+.pop button { background: var(--turf); color: var(--turf-fg); border: 0; }
+.pop a.dir { border: 1px solid var(--line); color: var(--fg) !important; }
+.mewrap { width: 18px; height: 18px; border-radius: 50%; background: #3b8cff; border: 3px solid #fff; box-shadow: 0 0 0 6px rgb(59 140 255 / 0.25); }
+details.legend > summary { cursor: pointer; list-style: none; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+details.legend > summary::-webkit-details-marker { display: none; }
+details.legend > summary::after { content: " +"; } details.legend[open] > summary::after { content: " –"; }
+details.legend[open] > summary { margin-bottom: 6px; }
+.dhead { position: sticky; top: 0; z-index: 1; background: var(--ink); color: var(--ink-fg); padding: 16px; display: grid; gap: 10px; }
+.dhead .back { justify-self: start; color: var(--ink-fg); opacity: 0.8; background: none; border: 0; cursor: pointer; font-weight: 600; font-size: 13px; padding: 0; }
+.dhead h2 { font-size: clamp(24px, 2.6vw, 32px); }
+.dhead { border-bottom: 4px solid var(--turf); }
+.dhead .where { font-size: 13px; opacity: 0.75; }
+.dhead .strip { height: 6px; }
+.dhead .strip i:nth-child(even) { background: #ffffff; }
+.dbody { padding: 16px; display: grid; gap: 22px; }
+.sec { display: grid; gap: 8px; }
+.sec h3 { font-size: 16px; letter-spacing: 0.02em; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.act { font-size: 13px; font-weight: 700; text-decoration: none; padding: 9px 14px; border-radius: 4px; border: 1px solid var(--line); background: var(--raised); }
+.act:hover { border-color: var(--fg); }
+.act.primary { background: var(--turf); color: var(--turf-fg); border-color: var(--turf); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 800; }
+.act:not(.primary) { color: var(--fg); }
+.offers { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.offers li { padding: 10px 12px; border-radius: 10px; background: var(--raised); border-left: 4px solid var(--deal); font-size: 14px; font-weight: 500; }
+.offers.p li { border-left-color: var(--price); }
+.offers li a { display: inline-block; margin-top: 4px; color: var(--muted); font-size: 12px; font-weight: 400; }
+.kv { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 12px; font-size: 14px; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.kv a { color: var(--turf); font-weight: 600; text-decoration: none; }
+.copy { font-size: 12px; font-weight: 600; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 0 0 0 8px; }
+.hours { display: grid; grid-template-columns: 96px 1fr; gap: 3px 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.hours .today { font-weight: 700; color: var(--turf); }
+.desc { max-width: 62ch; margin: 0; }
+
+/* Map marks */
+.pin { width: 16px; height: 16px; border-radius: 50%; background: #ffffff; border: 3px solid #000000; box-shadow: 0 1px 5px rgb(0 0 0 / 0.4); }
+.pin.deal { background: var(--turf); }
+.pin.on { background: var(--signal); width: 26px; height: 26px; margin: -5px 0 0 -5px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--signal) 35%, transparent), 0 2px 8px rgb(0 0 0 / 0.5); }
+.pinlab { position: absolute; left: 20px; top: -1px; font-size: 12px; font-weight: 700; white-space: nowrap; text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 3px var(--surface); pointer-events: none; color: var(--fg); }
+.cl { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--turf); color: #000000; font-family: var(--font-display); font-weight: 900; font-size: 14px; border: 3px solid #000000; box-shadow: 0 2px 8px rgb(0 0 0 / 0.35); }
+.city { font-family: var(--font-display); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--fg); text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 3px var(--surface); white-space: nowrap; pointer-events: none; }
+.leaflet-tooltip { background: var(--surface); color: var(--fg); border: 1px solid var(--line); box-shadow: var(--shadow); font-family: var(--font-body); border-radius: 8px; }
+.leaflet-tooltip-top:before { border-top-color: var(--line); }
+.leaflet-control-zoom a { background: var(--surface) !important; color: var(--fg) !important; border-color: var(--line) !important; }
+.leaflet-bar { border: 1px solid var(--line) !important; box-shadow: var(--shadow) !important; border-radius: 10px !important; overflow: hidden; }
+.leaflet-control-attribution { background: color-mix(in srgb, var(--surface) 85%, transparent) !important; color: var(--muted) !important; }
+.leaflet-control-attribution a { color: var(--muted) !important; }
+.tiles-on .leaflet-tile-pane { filter: saturate(0.3) brightness(0.9); }
+
+/* Search suggestions */
+.searchwrap { position: relative; flex: 1 1 340px; min-width: 0; display: flex; }
+.searchwrap .box { flex: 1; }
+.suggest { position: absolute; z-index: 1100; top: calc(100% + 6px); left: 0; right: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 6px; max-height: 360px; overflow-y: auto; }
+.sopt { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: none; padding: 9px 10px; border-radius: 8px; cursor: pointer; }
+.sopt:hover, .sopt[aria-selected=true] { background: var(--raised); }
+.sopt .k { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--turf); min-width: 52px; }
+.sopt .n { font-weight: 600; }
+.sopt .m { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+/* Active filters */
+.active { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.achip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 5px 6px 5px 10px; border-radius: 999px; background: var(--turf); color: var(--turf-fg); border: 0; cursor: pointer; }
+.achip span { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: rgb(127 127 127 / 0.35); font-size: 12px; line-height: 1; }
+.filtertoggle { display: none; }
+.morefilters { display: grid; gap: 12px; }
+
+/* Map view toggle (phones) */
+.viewbar { display: none; }
+.seg { display: inline-flex; background: var(--ink); color: var(--ink-fg); border: 1px solid #333; border-radius: 999px; padding: 4px; box-shadow: 0 8px 28px rgb(0 0 0 / 0.3); }
+.seg button { border: 0; background: none; color: inherit; font-weight: 700; font-size: 14px; padding: 10px 20px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed=true] { background: var(--turf); color: var(--turf-fg); }
+
+.boundsopt { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow); cursor: pointer; }
+.boundsopt input { accent-color: var(--turf); width: 16px; height: 16px; margin: 0; }
+.dist { font-size: 12px; font-weight: 700; color: var(--fg); white-space: nowrap; }
+.status { font-size: 12px; font-weight: 600; }
+.status.open { color: var(--deal); }
+.status.closed { color: var(--muted); }
+.pin.hover { transform: scale(1.35); background: var(--signal); }
+.pin { transition: transform 0.12s; }
+.railbtn { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--turf); background: transparent; color: var(--turf); cursor: pointer; font-size: 20px; font-weight: 800; line-height: 1; }
+.railbtn:hover { background: var(--turf); color: var(--turf-fg); }
+.skel { height: 84px; margin: 12px 16px; border-radius: 12px; background: linear-gradient(90deg, var(--raised), var(--line), var(--raised)); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.toast { position: fixed; z-index: 2000; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--ink-fg); padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; box-shadow: var(--shadow); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Site layout ---------- */
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+.announce { background: #eafb04; color: #0d0c11; font-size: 14px; font-weight: 500; }
+.announce .wrap { padding-block: 9px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.announce a { font-weight: 700; color: inherit; text-underline-offset: 3px; }
+.topnav { position: sticky; z-index: 1000; top: calc(10px + env(safe-area-inset-top, 0px)); padding-top: 10px; }
+.navpill { display: flex; align-items: center; gap: 16px; background: #ffffff; color: #0d0c11; border-radius: 12px; padding: 6px 6px 6px 16px; box-shadow: 0 1px 0 rgb(0 0 0 / 0.06), 0 12px 32px rgb(0 0 0 / 0.28); }
+.navpill .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.navpill .brand .mark { height: 30px; width: auto; display: block; }
+.footlogo { height: 44px; width: auto; display: block; margin-bottom: 12px; }
+.navpill .brand b { font-family: var(--font-display); font-size: 27px; font-weight: 400; letter-spacing: 0.02em; color: #0d0c11; white-space: nowrap; line-height: 1; padding-top: 3px; }
+.navpill .brand .strip i { background: #0d0c11; } .navpill .brand .strip i:nth-child(even) { background: #c8d900; }
+.navlinks { margin-left: auto; display: flex; align-items: center; gap: 2px; }
+.navlinks a { color: #0d0c11; text-decoration: none; font-size: 15px; font-weight: 500; padding: 9px 13px; border-radius: 8px; white-space: nowrap; }
+.navlinks a:hover { background: #f1f1f4; }
+.navlinks .navcta { background: #0d0c11; color: #fff; font-weight: 700; font-size: 14px; padding: 11px 18px; margin-left: 6px; }
+.navlinks .navcta:hover { background: #2b2a33; }
+
+.hero { padding-block: 44px 56px; background: var(--bg); }
+.herogrid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center; }
+.crumb { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 14px; font-weight: 600; color: #c9cad3; }
+.crumb .dot { width: 8px; height: 8px; border-radius: 50%; background: #eafb04; box-shadow: 0 0 0 4px rgb(234 251 4 / 0.15); }
+.hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(54px, 6.6vw, 96px); line-height: 0.92; letter-spacing: 0.005em; text-transform: none; margin: 0; max-width: 11ch; }
+.hero .lede { font-size: 19px; line-height: 1.55; color: #b9bac4; max-width: 46ch; margin: 22px 0 28px; }
+.hero .searchbig { display: block; max-width: 560px; }
+.hero .searchwrap { display: block; }
+.hero .searchbig .box { display: flex; align-items: center; gap: 10px; background: #ffffff; color: #6d6e7a; border: 0; border-radius: 12px; padding: 6px 6px 6px 16px; box-shadow: 0 1px 0 rgb(255 255 255 / 0.1), 0 16px 44px rgb(0 0 0 / 0.45); }
+.hero .searchbig input { color: #0d0c11; font-size: 17px; padding: 12px 0; }
+.hero .searchbig input::placeholder { color: #7b7c88; }
+.hero .searchbig .go { border-radius: 9px; background: #0d0c11; color: #ffffff; padding: 13px 22px; font-weight: 700; text-transform: none; letter-spacing: 0; }
+.suggest { text-align: left; }
+.cityquick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 16px; font-size: 14px; color: var(--muted); }
+.cityquick button { font: inherit; font-size: 14px; color: #e6e6ec; background: none; border: 0; border-bottom: 1px solid #4a4955; padding: 2px 1px; cursor: pointer; }
+.cityquick button:hover { color: #eafb04; border-color: #eafb04; }
+.herophoto { position: relative; margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 562 / 520; max-width: 100%; background: #1a1920; }
+.herophoto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.herophoto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(13 12 17 / 0.55), transparent 45%); pointer-events: none; }
+.photocard { position: absolute; z-index: 1; left: 16px; bottom: 16px; background: #ffffff; color: #0d0c11; border-radius: 12px; padding: 10px 14px; display: grid; gap: 1px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); }
+.photocard b { font-size: 14px; }
+.photocard span { font-size: 13px; color: #55565f; }
+
+.proof { border-block: 1px solid var(--line); }
+.proofrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.proofrow > div { padding: 22px 18px; display: grid; gap: 2px; }
+.proofrow > div + div { border-left: 1px solid var(--line); }
+.proofrow b { font-family: var(--font-display); font-weight: 400; font-size: 44px; line-height: 1; }
+.proofrow span { font-size: 14px; color: var(--muted); }
+
+.marquee { background: #0d0c11; overflow: hidden; padding-block: 22px; border-bottom: 1px solid var(--line); }
+.marquee .track { display: flex; gap: 56px; width: max-content; animation: slide 44s linear infinite; }
+.marquee span { font-family: var(--font-display); font-size: clamp(28px, 3.2vw, 40px); letter-spacing: 0.03em; text-transform: uppercase; color: #6f6f7b; white-space: nowrap; display: flex; align-items: center; gap: 56px; }
+.marquee span::after { content: ""; width: 7px; height: 7px; background: #eafb04; border-radius: 50%; }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee .track { animation: none; } }
+
+.sechead { display: grid; gap: 8px; margin-bottom: 26px; }
+.sechead h2, .story h2, .split h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(42px, 4.6vw, 64px); line-height: 0.95; letter-spacing: 0.005em; margin: 0; }
+.sechead p { margin: 0; color: var(--muted); font-size: 17px; max-width: 60ch; }
+.ways { padding-block: 72px 24px; }
+.waygrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.way { display: grid; grid-template-rows: auto 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; transition: border-color 0.15s, transform 0.15s; }
+.way:hover { border-color: #4a4955; transform: translateY(-2px); }
+.way img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; max-width: 100%; }
+.wayt { display: grid; gap: 6px; padding: 18px 18px 20px; align-content: start; }
+.wayt b { font-size: 20px; font-weight: 700; }
+.wayt span { color: var(--muted); font-size: 15px; }
+.wayt em { font-style: normal; font-weight: 700; font-size: 14px; margin-top: 6px; color: #eafb04; }
+
+.deals { padding-top: 48px; }
+.deals h2 { font-family: var(--font-display); font-weight: 400; font-size: 44px; letter-spacing: 0.005em; }
+.dealcard { border-radius: 14px; }
+.dealcard::before { width: 3px; }
+.dealcard .g { font-family: var(--font-body); font-weight: 700; font-size: 16px; text-transform: none; letter-spacing: 0; }
+.sidehead b, .dhead h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.01em; }
+.sidehead b { font-size: 30px; }
+.dhead h2 { font-size: clamp(34px, 3.2vw, 44px); text-transform: none; }
+.sec h3 { font-family: var(--font-body); font-weight: 700; font-size: 17px; text-transform: none; letter-spacing: 0; }
+.filters, .mapwrap, .side { border-radius: 16px; }
+.mono { font-family: var(--font-display); font-weight: 400; font-size: 22px; border-radius: 10px; }
+.act, .act.primary { border-radius: 10px; }
+.act.primary { text-transform: none; letter-spacing: 0; }
+
+.story { padding-block: 80px 24px; }
+.storygrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.storyphoto { margin: 0; border-radius: 18px; overflow: hidden; }
+.storyphoto img { display: block; width: 100%; height: auto; aspect-ratio: 1023 / 576; object-fit: cover; max-width: 100%; }
+.story p { color: var(--muted); font-size: 17px; line-height: 1.6; max-width: 56ch; margin: 18px 0; }
+.story p.small { font-size: 14px; margin: 12px 0 0; }
+.rclist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; counter-reset: st; }
+.rclist li { counter-increment: st; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.rclist li span::before { content: counter(st); display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 10px; border-radius: 50%; border: 1px solid #4a4955; font-size: 12px; font-weight: 700; color: #c9cad3; }
+.rclist b { font-weight: 700; font-variant-numeric: tabular-nums; color: #ffffff; white-space: nowrap; }
+
+.faq { padding-block: 80px 24px; }
+.cities { padding-block: 72px 8px; }
+.hub { padding-block: 80px 0; }
+.livepanel { display: grid; gap: 18px; align-content: start; padding: 24px; border-radius: 22px; background: linear-gradient(160deg, #1b1a22, #121117); border: 1px solid #2a2933; box-shadow: 0 30px 80px rgb(0 0 0 / 0.45); }
+.lphead { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.live { display: inline-flex; align-items: center; gap: 8px; color: #eafb04; } .live i { width: 8px; height: 8px; border-radius: 50%; background: #eafb04; box-shadow: 0 0 0 0 rgb(234 251 4 / 0.6); }
+@media (prefers-reduced-motion: no-preference) { .live i { animation: pulse 1.8s ease-out infinite; } @keyframes pulse { to { box-shadow: 0 0 0 10px rgb(234 251 4 / 0); } } }
+.lpgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #2a2933; border-radius: 14px; overflow: hidden; }
+.lpgrid > div { background: #16151c; padding: 16px; display: grid; gap: 2px; }
+.lpgrid b { font-family: var(--font-display); font-weight: 400; font-size: 48px; line-height: 0.9; color: #fff; } .lpgrid > div:nth-child(3) b { color: #eafb04; }
+.lpgrid span { font-size: 12px; color: var(--muted); }
+.lpbars { display: grid; gap: 6px; }
+.lpbars a { display: grid; grid-template-columns: 96px minmax(0, 1fr) 26px; gap: 10px; align-items: center; font-size: 13px; font-weight: 600; text-decoration: none; color: #d8d8de; }
+.lpbars a:hover { color: #fff; } .lpbars a:hover i { background: #fff; }
+.lpbars i { display: block; height: 10px; border-radius: 0 4px 4px 0; background: #eafb04; transform-origin: 0 50%; transition: background 0.15s; }
+.lpbars b { text-align: right; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) { .lpbars i { animation: grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; } @keyframes grow { from { transform: scaleX(0); } } }
+.lplink { font-weight: 800; color: #eafb04; text-decoration: none; font-size: 14px; }
+.glance { padding-block: 72px 8px; }
+.glancegrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.gl { padding: 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 10px; }
+.gl b { font-family: var(--font-display); font-weight: 400; font-size: 44px; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.gl span { font-size: 13px; color: var(--muted); }
+.gl .m { height: 6px; border-radius: 999px; background: var(--raised); overflow: hidden; } .gl .m i { display: block; height: 100%; background: var(--turf); border-radius: 999px; }
+@media (max-width: 1000px) { .glancegrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hub h2 { font-size: clamp(40px, 5vw, 64px); margin-bottom: 22px; }
+.hubgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hubcard { position: relative; display: grid; gap: 10px; align-content: start; padding: 22px; min-height: 220px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; overflow: hidden; transition: transform 0.2s, border-color 0.2s; }
+.hubcard::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--turf); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.3s; }
+.hubcard:hover { transform: translateY(-4px); border-color: var(--turf); } .hubcard:hover::after { transform: scaleX(1); }
+.hubcard .k { font-family: var(--font-display); font-size: 18px; color: var(--muted); }
+.hubcard b { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1; }
+.hubcard span:not(.k) { color: var(--muted); font-size: 14px; } .hubcard i { font-style: normal; font-weight: 800; color: var(--turf); margin-top: auto; }
+.recent { display: grid; gap: 8px; margin-bottom: 36px; }
+.recentrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.recentrow a { padding: 9px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; font-weight: 700; font-size: 14px; }
+.recentrow a:hover { border-color: var(--turf); }
+@media (max-width: 1000px) { .hubgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .hubgrid { grid-template-columns: minmax(0, 1fr); } .hubcard { min-height: 0; } }
+.cityhead { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.cityhead h2 { font-size: clamp(40px, 5vw, 64px); }
+.dirall { font-weight: 800; color: var(--turf); text-decoration: none; }
+.citygrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.citychip { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; font-weight: 700; transition: border-color 0.15s, transform 0.15s; }
+.citychip:hover { border-color: var(--turf); transform: translateY(-2px); }
+.citychip span { font-family: var(--font-display); font-size: 22px; font-weight: 400; color: var(--turf); }
+.plans { width: 100%; border-collapse: collapse; font-size: 14px; }
+.plans th, .plans td { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 600; vertical-align: top; }
+.plans td { text-align: right; white-space: nowrap; font-family: var(--font-display); font-weight: 400; font-size: 20px; color: var(--turf); padding-left: 12px; }
+.inwords { margin: 0; border-left: 4px solid var(--turf); padding-left: 14px; font-size: 15px; line-height: 1.5; }
+.act.hx { background: #ffffff; color: #0d0c11 !important; border-color: #ffffff; }
+.faqgrid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
+.faqlist { border-top: 1px solid var(--line); }
+.faqlist details { border-bottom: 1px solid var(--line); }
+.faqlist summary { cursor: pointer; list-style: none; padding: 20px 40px 20px 0; font-size: 18px; font-weight: 600; position: relative; }
+.faqlist summary::-webkit-details-marker { display: none; }
+.faqlist summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 400; color: var(--muted); transition: transform 0.15s; }
+.faqlist details[open] summary::after { transform: translateY(-50%) rotate(45deg); color: #eafb04; }
+.faqlist p { margin: 0 0 20px; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 62ch; }
+.faqlist a { color: #ffffff; }
+.inlinelink { font: inherit; color: #ffffff; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.split { padding-block: 80px 32px; }
+.splitgrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; }
+.joincard, .ownercard { border-radius: 18px; padding: 34px; border: 1px solid var(--line); }
+.joincard { background: #eafb04; color: #0d0c11; border-color: #eafb04; }
+.joincard .eyebrow { color: #0d0c11; }
+.joincard p { color: #33323b; }
+.ownercard { background: var(--surface); }
+.split p { color: var(--muted); font-size: 16px; margin: 14px 0 22px; max-width: 52ch; }
+.split .eyebrow { font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.split .joincard .eyebrow { color: #0d0c11; }
+.split .joincard p { color: #33323b; }
+.joinform { display: flex; gap: 8px; flex-wrap: wrap; }
+.joinform input { flex: 1 1 220px; min-width: 0; border: 0; border-radius: 10px; padding: 14px 16px; font-size: 16px; background: #ffffff; color: #0d0c11; }
+.pillbtn { display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; padding: 13px 22px; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; border: 1.5px solid #ffffff; background: #ffffff; color: #0d0c11; white-space: nowrap; font-family: var(--font-body); }
+.pillbtn.ghost { background: transparent; color: #ffffff; border-color: #4a4955; }
+.pillbtn.ghost:hover { border-color: #ffffff; }
+.joinform .pillbtn { background: #0d0c11; color: #ffffff; border-color: #0d0c11; }
+.formnote { font-size: 14px; font-weight: 600; margin: 10px 0 0 !important; min-height: 1.4em; }
+
+.helpfab { position: fixed; z-index: 950; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); border: 0; border-radius: 999px; background: #ffffff; color: #0d0c11; font-weight: 700; padding: 13px 18px; box-shadow: 0 12px 34px rgb(0 0 0 / 0.45); cursor: pointer; transition: opacity 0.2s, transform 0.2s; }
+.helpfab.away { opacity: 0; transform: translateY(12px); pointer-events: none; }
+.helppanel { position: fixed; z-index: 960; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: min(360px, calc(100vw - 32px)); background: #ffffff; color: #0d0c11; border-radius: 16px; padding: 18px; box-shadow: 0 24px 60px rgb(0 0 0 / 0.55); }
+.helppanel p { font-size: 14px; color: #4a4a55; margin: 6px 0 12px; }
+.hphead { display: flex; justify-content: space-between; align-items: center; }
+.hphead b { font-size: 18px; }
+.hphead button { border: 0; background: #f1f1f4; border-radius: 50%; width: 32px; height: 32px; font-size: 20px; cursor: pointer; color: #0d0c11; }
+#helpForm { display: grid; gap: 6px; }
+#helpForm label { font-size: 13px; font-weight: 600; color: #55565f; margin-top: 4px; }
+#helpForm input, #helpForm select, #helpForm textarea { border: 1px solid #d9d9e0; border-radius: 10px; padding: 10px 12px; background: #ffffff; color: #0d0c11; font: inherit; }
+#helpForm .pillbtn { margin-top: 8px; background: #0d0c11; color: #ffffff; border-color: #0d0c11; }
+.favbtn[aria-pressed=true] { background: #eafb04; color: #0d0c11; border-color: #eafb04; }
+.ownerbadge { font-size: 11px; font-weight: 700; color: #0d0c11; background: #ffffff; border-radius: 999px; padding: 3px 8px; }
+
+footer { margin-top: 56px; background: #08070b; color: #d6d7de; border-top: 1px solid var(--line); }
+footer .footgrid { padding-block: 48px 28px; display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+footer .footbrand h3 { font-family: var(--font-display); font-weight: 400; font-size: 34px; letter-spacing: 0.02em; margin: 12px 0 8px; color: #ffffff; }
+footer h4 { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8b8c97; margin: 0 0 12px; }
+footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+footer a, footer .inlinelink { color: #e6e6ec; text-decoration: none; font-size: 15px; }
+footer a:hover, footer .inlinelink:hover { color: #eafb04; }
+footer .footbrand p { font-size: 14px; color: #8b8c97; max-width: 36ch; margin: 0; }
+footer .strip { height: 10px; max-width: 120px; }
+footer .strip i:nth-child(even) { background: #ffffff; }
+.footbottom { border-top: 1px solid var(--line); padding-block: 20px 28px; display: grid; gap: 8px; }
+.footbottom p { margin: 0; font-size: 13px; color: #7b7c88; max-width: none; }
+.footbottom a { font-size: 13px; color: #a3a4ae; text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 960px) {
+  .herogrid, .storygrid, .faqgrid, .splitgrid { grid-template-columns: minmax(0, 1fr); }
+  .herogrid { gap: 32px; }
+  .herophoto { aspect-ratio: 16 / 11; }
+  .waygrid { grid-template-columns: minmax(0, 1fr); }
+  .way { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: none; }
+  .way img { aspect-ratio: auto; height: 100%; }
+  .proofrow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proofrow > div:nth-child(3) { border-left: 0; }
+  .proofrow > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .navlinks .hidephone { display: none; }
+  footer .footgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  footer .footbrand { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .announce { font-size: 13px; }
+  .navpill { gap: 6px; padding-left: 10px; }
+  .navpill .brand .mark { height: 24px; }
+  .navpill .brand b { font-size: 22px; }
+  .navlinks a { padding: 8px 6px; font-size: 14px; }
+  .navlinks .navcta { padding: 10px 12px; font-size: 13px; margin-left: 2px; }
+  .navlinks #acctLink, .navlinks a[href="#clubs"]:not(.navcta) { display: none; }
+  .navlinks .long { display: none; }
+  .navlinks #raceLink { display: none; }
+  .navpill .brand .wordmark { height: 21px; }
+  .hero { padding-block: 28px 40px; }
+  .hero .lede { font-size: 17px; }
+  .hero .searchbig .go { padding: 12px 16px; }
+  .way { grid-template-columns: minmax(0, 1fr); }
+  .way img { aspect-ratio: 16 / 9; height: auto; }
+  .rclist { grid-template-columns: minmax(0, 1fr); }
+  .joincard, .ownercard { padding: 24px; }
+  .helpfab { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .proofrow b { font-size: 36px; }
+}
+
+
+/* ---------- Motion ---------- */
+.navpill .brand .wordmark { height: 30px; width: auto; display: block; }
+.footlogo { height: 40px; width: auto; display: block; margin-bottom: 14px; }
+.progress { position: fixed; z-index: 1100; left: 0; top: 0; height: 3px; width: 100%; background: #eafb04; transform-origin: 0 50%; transform: scaleX(0); }
+.topnav .navpill { transition: padding 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; }
+.topnav.scrolled .navpill { padding-top: 3px; padding-bottom: 3px; box-shadow: 0 14px 40px rgb(0 0 0 / 0.45); }
+.typed { color: #eafb04; white-space: nowrap; }
+.caret { display: inline-block; width: 0.06em; height: 0.78em; margin-left: 0.04em; background: #eafb04; vertical-align: -0.04em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes kenburns { from { transform: scale(1.14); } to { transform: scale(1.02); } }
+@keyframes cardup { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes drift { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.07) translate(-1.5%, -1%); } }
+.herotext > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.herotext > :nth-child(1) { animation-delay: 0.05s; } .herotext > :nth-child(2) { animation-delay: 0.15s; }
+.herotext > :nth-child(3) { animation-delay: 0.27s; } .herotext > :nth-child(4) { animation-delay: 0.39s; } .herotext > :nth-child(5) { animation-delay: 0.5s; }
+.navpill .brand .wordmark { animation: wipe 0.9s cubic-bezier(0.7, 0, 0.2, 1) 0.1s both; }
+.herophoto { animation: wipe 1.1s cubic-bezier(0.7, 0, 0.2, 1) 0.15s both; }
+.herophoto img { animation: kenburns 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both, drift 18s ease-in-out 2s infinite alternate; }
+.photocard { animation: cardup 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 1s both; }
+.reveal-pending { opacity: 0; transform: translateY(28px); }
+.revealed { opacity: 1; transform: none; transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.revealed .way { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.revealed .way:nth-child(2) { animation-delay: 0.1s; } .revealed .way:nth-child(3) { animation-delay: 0.2s; }
+.revealed .rclist li { animation: rise 0.5s ease both; }
+.revealed .rclist li:nth-child(2) { animation-delay: 0.05s; } .revealed .rclist li:nth-child(3) { animation-delay: 0.1s; } .revealed .rclist li:nth-child(4) { animation-delay: 0.15s; }
+.revealed .rclist li:nth-child(5) { animation-delay: 0.2s; } .revealed .rclist li:nth-child(6) { animation-delay: 0.25s; } .revealed .rclist li:nth-child(7) { animation-delay: 0.3s; } .revealed .rclist li:nth-child(8) { animation-delay: 0.35s; }
+.sechead h2, .story h2, .deals h2 { position: relative; padding-bottom: 14px; }
+.sechead h2::after, .story h2::after, .deals h2::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 64px; background: #eafb04; transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.7s cubic-bezier(0.7, 0, 0.2, 1) 0.2s; }
+.revealed h2::after, h2.drawn::after { transform: scaleX(1); }
+.way img { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.way:hover img { transform: scale(1.06); }
+.way { overflow: hidden; }
+.wayt em { transition: letter-spacing 0.25s ease; }
+.way:hover .wayt em { letter-spacing: 0.02em; }
+.wayt em::after { content: ""; }
+.pillbtn, .act, .navcta, .go, .tool, .pill { transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
+.pillbtn:hover, .act:hover, .navlinks .navcta:hover, .go:hover { transform: translateY(-1px); }
+.pillbtn:active, .act:active, .go:active, .pill:active { transform: translateY(0) scale(0.98); }
+.hero .searchbig .box { transition: box-shadow 0.2s ease; }
+.hero .searchbig .box:focus-within { box-shadow: 0 0 0 4px rgb(234 251 4 / 0.55), 0 16px 44px rgb(0 0 0 / 0.45); }
+.marquee:hover .track { animation-play-state: paused; }
+.marquee span { transition: color 0.2s ease; }
+.marquee span:hover { color: #ffffff; }
+.dealcard { transition: transform 0.2s ease, border-color 0.2s ease; }
+.dealcard:hover { transform: translateY(-3px); }
+.card { transition: background-color 0.15s ease; }
+.proofrow b { font-variant-numeric: tabular-nums; }
+.faqlist details[open] p { animation: rise 0.35s ease both; }
+@media (max-width: 560px) {
+  .navpill .brand .wordmark { height: 19px; }
+  .navpill { padding-right: 5px; }
+  .navlinks .navcta { margin-left: 0; padding: 10px 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .reveal-pending { opacity: 1; transform: none; }
+  .caret { display: none; }
+}
+
+/* Footer */
+footer { margin-top: 28px; background: var(--ink); color: var(--ink-fg); border-top: 4px solid var(--turf); }
+
+footer h3 { font-size: 18px; margin-bottom: 8px; }
+footer p { margin: 0; font-size: 13px; opacity: 0.75; max-width: 52ch; }
+footer a { color: inherit; }
+footer .strip { height: 8px; max-width: 220px; margin-bottom: 14px; }
+footer .strip i:nth-child(even) { background: #ffffff; }
+
+@media (max-width: 1000px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .main { grid-template-columns: minmax(0, 1fr); height: calc(100svh - 150px); min-height: 520px; }
+  .main[data-view=list] .mapwrap { display: none; }
+  .main[data-view=map] .side { display: none; }
+  footer .wrap { grid-template-columns: minmax(0, 1fr); }
+  .viewbar { display: flex; justify-content: center; position: sticky; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 900; margin-top: -64px; pointer-events: none; padding-bottom: 6px; }
+  .viewbar .seg { pointer-events: auto; }
+  .railbtn { display: none; }
+}
+@media (max-width: 760px) {
+  .filtertoggle { display: inline-flex; align-items: center; gap: 6px; }
+  .morefilters[data-open=false] { display: none; }
+}
+@media (max-width: 560px) {
+  .nav { flex-wrap: nowrap; }
+  .nav a { padding: 6px 9px; font-size: 13px; white-space: nowrap; }
+  .nav a[href="#about"] { display: none; }
+  .brand .strip { width: 34px; height: 14px; gap: 1px; }
+  .brand b { font-size: 15px; white-space: nowrap; }
+  .nav .long { display: none; }
+  .bar .wrap { gap: 10px; }
+  .stat .k { font-size: 12px; }
+  .frow > .label { min-width: 0; width: 100%; }
+  .searchwrap { flex-basis: 100%; }
+  .maptools { top: 8px; right: 8px; gap: 6px; }
+  .tool, .boundsopt { font-size: 12px; padding: 7px 10px; }
+  .legend { padding: 7px 9px; bottom: 76px; }
+  .bigacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mapctl button { padding: 7px 9px; }
+  .legend .ramp span { width: 26px; }
+  .chipbtn { width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1, .stats { animation: rise 0.5s ease-out both; }
+  .stats { animation-delay: 0.08s; }
+  @keyframes rise { from { transform: translateY(8px); opacity: 0.2; } to { transform: none; opacity: 1; } }
+}
+</style>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="announce gut"><div class="wrap"><span>New: save your race results and favourite clubs.</span> <a href="account/">Create a free account <span aria-hidden="true">→</span></a></div></div>
+<header class="topnav gut">
+  <nav class="navpill wrap" aria-label="Main">
+    <a class="brand" href="#top" aria-label="HYROX RDU home"><img class="wordmark" src="brand/hyroxrdu-wordmark-on-light-800.png" alt="HYROX RDU" width="800" height="95"></a>
+    <div class="navlinks">
+      <a href="#clubs">Map</a>
+      <a id="raceLink" href="#" target="_blank" rel="noopener">Race<span class="long"> analyser</span></a>
+      <a href="insights/" data-pg="insights">Index</a>
+      <a href="clubs/" class="hidephone" data-dir>All clubs</a>
+      <a href="blog/" data-blog>Blog</a>
+      <a id="acctLink" href="account/" hidden>Sign in</a>
+      <a class="navcta" href="#clubs" id="navFind">Find a club</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero gut" id="top" aria-label="Introduction">
+  <div class="wrap herogrid">
+    <div class="herotext">
+      <p class="crumb"><span class="dot" aria-hidden="true"></span>The North Carolina HYROX club index</p>
+      <h1>Search every HYROX club in<br><span class="typed" id="typed">Raleigh</span><span class="caret" aria-hidden="true"></span></h1>
+      <p class="lede">One searchable index of every official HYROX Training Club in North Carolina: offers, prices, hours, HYROX class pages and booking links, compared side by side and re-checked every week.</p>
+      <div class="searchbig">
+        <div class="searchwrap">
+          <label class="box" for="q">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="q" type="search" placeholder="City, ZIP code or club" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+            <button class="go" type="button" id="goList">Search</button>
+          </label>
+          <div id="suggest" class="suggest" role="listbox" aria-label="Suggestions" hidden></div>
+        </div>
+      </div>
+      <div class="cityquick" aria-label="Popular areas">
+        <span>Popular:</span>
+        <button type="button" data-city="Raleigh">Raleigh</button>
+        <button type="button" data-city="Durham">Durham</button>
+        <button type="button" data-city="Cary">Cary</button>
+        <button type="button" data-city="Chapel Hill">Chapel Hill</button>
+        <button type="button" data-city="Wake Forest">Wake Forest</button>
+        <button type="button" id="nearMe">Near me</button>
+      </div>
+    </div>
+    <aside class="livepanel" aria-label="Live index">
+      <div class="lphead"><span class="live"><i aria-hidden="true"></i>Live index</span><span class="lpdate" id="lpDate"></span></div>
+      <div class="lpgrid">
+        <div><b id="lpClubs" class="num">–</b><span>clubs tracked</span></div>
+        <div><b id="lpCities" class="num">–</b><span>cities</span></div>
+        <div><b id="lpOpen" class="num">–</b><span>open right now</span></div>
+        <div><b id="lpOffers" class="num">–</b><span>free trials or offers</span></div>
+      </div>
+      <div class="lpbars" id="lpBars" aria-label="Clubs by city"></div>
+      <a class="lplink" href="insights/" data-pg="insights">Open the full index →</a>
+    </aside>
+  </div>
+</section>
+
+<section class="proof gut" aria-label="At a glance" data-reveal>
+  <div class="wrap proofrow">
+    <div><b id="sTri">–</b><span>clubs in the Triangle</span></div>
+    <div><b id="sClubs">–</b><span>independent HYROX gyms</span></div>
+    <div><b id="sDeals">–</b><span>with verified prices</span></div>
+    <div><b id="sHx">–</b><span>with a HYROX class page</span></div>
+  </div>
+</section>
+
+
+
+<section class="glance gut" aria-labelledby="glanceTitle" data-reveal>
+  <div class="wrap">
+    <div class="cityhead"><div><div class="eyebrow">The index at a glance</div><h2 id="glanceTitle">What NC clubs publish</h2></div><a class="dirall" href="insights/" data-pg="insights">All metrics →</a></div>
+    <div class="glancegrid" id="glance"></div>
+  </div>
+</section>
+
+<section class="deals gut" aria-labelledby="dealsTitle" data-reveal>
+  <div class="wrap">
+    <div class="head"><h2 id="dealsTitle">Intro deals right now</h2><span style="display:flex;align-items:center;gap:10px"><span class="note" id="dealsNote"></span><button class="railbtn" type="button" id="railL" aria-label="Scroll deals left">‹</button><button class="railbtn" type="button" id="railR" aria-label="Scroll deals right">›</button></span></div>
+    <div class="rail" id="dealRail"></div>
+  </div>
+</section>
+
+<section class="work gut" id="clubs" aria-label="Club finder">
+  <div class="wrap" style="display:grid;gap:14px">
+    <div class="filters">
+      <div class="frow">
+        <select id="area" aria-label="Area"><option value="">All counties</option></select>
+        <select id="sort" aria-label="Sort">
+          <option value="name">Sort: A to Z</option>
+          <option value="deals">Sort: Deals first</option>
+          <option value="near">Sort: Nearest to map center</option>
+        </select>
+        <button id="filterToggle" class="pill filtertoggle" type="button" aria-expanded="false" aria-controls="moreFilters">Filters <span class="c" id="fcount"></span></button>
+        <button id="reset" class="linkbtn" type="button" style="margin-left:auto">Clear all</button>
+      </div>
+      <div class="active" id="activeChips" aria-label="Active filters"></div>
+      <div class="morefilters" id="moreFilters" data-open="false">
+        <div class="frow" id="types"><span class="label">Club type</span></div>
+        <div class="frow" id="feats"><span class="label">Must have</span></div>
+      </div>
+    </div>
+
+    <div class="main" id="main" data-view="list">
+      <div class="mapwrap" id="mapwrap">
+        <div id="map" role="region" aria-label="Map of HYROX clubs in North Carolina"></div>
+        <div class="maptools">
+          <button id="fence" class="tool" type="button" aria-pressed="false"><span class="fl">Draw a search circle</span><span class="fs">◯ Radius</span></button>
+          <label class="boundsopt"><input id="inView" type="checkbox" checked> List follows the map</label>
+          <div id="radiusBox" class="radius" hidden>
+            <label for="radius">Radius <b id="rv" class="num">10 mi</b></label>
+            <input id="radius" type="range" min="2" max="50" value="10">
+            <button id="clearFence" class="linkbtn" type="button" style="padding:0;text-align:left">Remove circle</button>
+          </div>
+        </div>
+        <div id="hint" class="hint" hidden>Tap the map to drop your circle</div>
+        <details class="legend" id="legend" open>
+          <summary>Legend</summary>
+          <div class="label">Clubs per county</div>
+          <div class="ramp" id="ramp"></div>
+          <div style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap">
+            <span><span class="pin" style="display:inline-block;width:12px;height:12px;border-width:2px;vertical-align:-1px"></span> Club</span>
+            <span><span class="pin deal" style="display:inline-block;width:12px;height:12px;border-width:2px;vertical-align:-1px"></span> Intro deal</span>
+          </div>
+        </details>
+      </div>
+
+      <aside class="side" aria-label="Clubs">
+        <div class="sidehead"><b id="count" class="num" aria-live="polite">–</b><span id="scope" class="note"></span></div>
+        <div id="list" class="list" role="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+      </aside>
+    </div>
+    <div class="viewbar"><div class="seg" role="group" aria-label="View"><button type="button" id="vList" aria-pressed="true">List</button><button type="button" id="vMap" aria-pressed="false">Map</button></div></div>
+  </div>
+</section>
+<div id="scrim" class="scrim" hidden></div>
+<div id="detail" class="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<section class="hub gut" aria-labelledby="hubTitle" data-reveal>
+  <div class="wrap">
+    <div class="recent" id="recent" hidden><span class="eyebrow">Recently viewed</span><div class="recentrow" id="recentRow"></div></div>
+    <div class="eyebrow">Tools</div>
+    <h2 id="hubTitle">Search, compare, measure</h2>
+    <div class="hubgrid">
+      <a class="hubcard" href="insights/" data-pg="insights"><span class="k">01</span><b>The NC index</b><span>Clubs by city and type, offers, HYROX class pages and opening hours, counted.</span><i>See the numbers →</i></a>
+      <a class="hubcard" href="free-trials/" data-pg="free-trials"><span class="k">02</span><b>Free classes</b><span>Every club with a free class, trial, drop-in or intro offer, by city.</span><i>See offers →</i></a>
+      <a class="hubcard" href="start/" data-pg="start"><span class="k">03</span><b>Club matcher</b><span>Three questions, three clubs that fit where and when you train.</span><i>Match me →</i></a>
+      <a class="hubcard" href="calculator/" data-pg="calculator"><span class="k">04</span><b>Race-time calculator</b><span>Your finish time and percentile, from 346,000 real race results.</span><i>Calculate →</i></a>
+    </div>
+  </div>
+</section>
+
+<section class="cities gut" id="cities" aria-labelledby="citiesTitle" data-reveal>
+  <div class="wrap">
+    <div class="cityhead"><div><div class="eyebrow">Browse by city</div><h2 id="citiesTitle">HYROX gyms near you</h2></div><a class="dirall" href="clubs/" data-dir>Every club, A to Z →</a></div>
+    <div class="citygrid" id="cityGrid"><a class="citychip" href="cities/charlotte/">Charlotte<span>24</span></a><a class="citychip" href="cities/raleigh/">Raleigh<span>11</span></a><a class="citychip" href="cities/wilmington/">Wilmington<span>8</span></a><a class="citychip" href="cities/chapel-hill/">Chapel Hill<span>5</span></a><a class="citychip" href="cities/wake-forest/">Wake Forest<span>5</span></a><a class="citychip" href="cities/apex/">Apex<span>4</span></a><a class="citychip" href="cities/durham/">Durham<span>4</span></a><a class="citychip" href="cities/greenville/">Greenville<span>4</span></a><a class="citychip" href="cities/fayetteville/">Fayetteville<span>3</span></a><a class="citychip" href="cities/greensboro/">Greensboro<span>3</span></a><a class="citychip" href="cities/huntersville/">Huntersville<span>3</span></a><a class="citychip" href="cities/mooresville/">Mooresville<span>3</span></a><a class="citychip" href="cities/winston-salem/">Winston-Salem<span>3</span></a><a class="citychip" href="cities/cary/">Cary<span>2</span></a><a class="citychip" href="cities/cornelius/">Cornelius<span>2</span></a><a class="citychip" href="cities/denver/">Denver<span>2</span></a><a class="citychip" href="cities/holly-springs/">Holly Springs<span>2</span></a><a class="citychip" href="cities/indian-trail/">Indian Trail<span>2</span></a><a class="citychip" href="cities/jacksonville/">Jacksonville<span>2</span></a><a class="citychip" href="cities/matthews/">Matthews<span>2</span></a><a class="citychip" href="cities/arden/">Arden<span>1</span></a><a class="citychip" href="cities/boone/">Boone<span>1</span></a><a class="citychip" href="cities/concord/">Concord<span>1</span></a><a class="citychip" href="cities/cramerton/">Cramerton<span>1</span></a><a class="citychip" href="cities/fuquay-varina/">Fuquay-Varina<span>1</span></a><a class="citychip" href="cities/harrisburg/">Harrisburg<span>1</span></a><a class="citychip" href="cities/hendersonville/">Hendersonville<span>1</span></a><a class="citychip" href="cities/hickory/">Hickory<span>1</span></a><a class="citychip" href="cities/high-point/">High Point<span>1</span></a><a class="citychip" href="cities/kannapolis/">Kannapolis<span>1</span></a><a class="citychip" href="cities/mint-hill/">Mint Hill<span>1</span></a><a class="citychip" href="cities/pineville/">Pineville<span>1</span></a><a class="citychip" href="cities/youngsville/">Youngsville<span>1</span></a></div>
+  </div>
+</section>
+
+
+<section class="faq gut" id="faq" aria-labelledby="faqTitle" data-reveal>
+  <div class="wrap faqgrid">
+    <div class="sechead"><h2 id="faqTitle">Questions</h2><p>Still deciding? Use the <button type="button" class="inlinelink" id="faqAsk">Ask us</button> form and we'll reply by email.</p></div>
+    <div class="faqlist">
+      <details><summary>What is a HYROX Training Club?</summary><p>A gym that HYROX has approved to run HYROX-style training, with the equipment the race uses: sleds, SkiErgs, rowers and wall balls. Every club on this site appears in HYROX's own training club finder.</p></details>
+      <details><summary>Is HYROX RDU run by HYROX?</summary><p>No. HYROX RDU is an independent community guide for athletes in the Raleigh–Durham area. It isn't affiliated with, endorsed by or sponsored by HYROX.</p></details>
+      <details><summary>Where do the prices and intro offers come from?</summary><p>From each club's own website, re-checked every week, or from the club itself once it has claimed its listing. Prices change, so always confirm with the club before you sign up.</p></details>
+      <details><summary>How do I pick a club?</summary><p>Start with location: you'll train two to four times a week, so a short drive matters most. Then check for an intro offer, class times that fit your schedule, and whether the club runs dedicated HYROX classes or only open gym time.</p></details>
+      <details><summary>I'm a gym owner. How do I update my listing?</summary><p>Claim your club in the <a href="owners/">owner portal</a>. Once we verify you, you can publish your own prices, intro offer, hours and booking link.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="split gut" id="join" aria-label="Join and owners" data-reveal>
+  <div class="wrap splitgrid">
+    <div class="joincard">
+      <div class="eyebrow">Join the crew</div>
+      <h2>Race-week deals in your inbox</h2>
+      <p>New intro offers, Triangle race weekends and simulation workouts. One email a month, unsubscribe any time.</p>
+      <form id="joinForm" class="joinform" novalidate>
+        <label class="sr" for="joinEmail">Email</label>
+        <input id="joinEmail" type="email" required placeholder="you@example.com" autocomplete="email">
+        <button class="pillbtn" type="submit">Join</button>
+      </form>
+      <p class="formnote" id="joinNote" aria-live="polite"></p>
+    </div>
+    <div class="ownercard">
+      <div class="eyebrow">For gym owners</div>
+      <h2>Run a HYROX club?</h2>
+      <p>Claim your listing to add your own prices, intro offer, hours and booking link. Edits go live as soon as your claim is approved.</p>
+      <a class="pillbtn ghost" href="owners/">Claim your club</a>
+    </div>
+  </div>
+</section>
+
+<button class="helpfab away" id="helpFab" type="button" aria-haspopup="dialog" aria-controls="helpPanel" aria-expanded="false">Ask us</button>
+<div class="helppanel" id="helpPanel" role="dialog" aria-modal="false" aria-labelledby="helpTitle" hidden>
+  <div class="hphead"><b id="helpTitle">Ask HYROX RDU</b><button type="button" id="helpClose" aria-label="Close">×</button></div>
+  <p>Not sure which club fits you? Tell us where you live and what you're training for. We'll reply by email.</p>
+  <form id="helpForm" novalidate>
+    <label for="helpEmail">Email</label><input id="helpEmail" type="email" required autocomplete="email">
+    <label for="helpTopic">Topic</label>
+    <select id="helpTopic"><option value="find-a-club">Help me pick a club</option><option value="race-coaching">Race prep and coaching</option><option value="gym-owner">I run a gym</option><option value="other">Something else</option></select>
+    <label for="helpMsg">Message</label><textarea id="helpMsg" rows="4" maxlength="2000" placeholder="I live in Cary and race in Atlanta in March…"></textarea>
+    <button class="pillbtn" type="submit">Send</button>
+    <p class="formnote" id="helpNote" aria-live="polite"></p>
+  </form>
+</div>
+
+<footer class="gut" id="about">
+  <div class="wrap footgrid">
+    <div class="footbrand">
+      <img class="footlogo" src="brand/hyroxrdu-wordmark-on-dark-800.png" alt="HYROX RDU" width="800" height="95">
+      <p>The independent guide to HYROX training in Raleigh, Durham, Chapel Hill and across North Carolina.</p>
+    </div>
+    <div><h4>Explore</h4><ul><li><a href="#clubs">Club finder</a></li><li><a id="raceLink3" href="#">Race analyser</a></li><li><a href="clubs/" data-dir>Every NC club</a></li><li><a href="#cities">Clubs by city</a></li><li><a href="insights/" data-pg="insights">NC HYROX index</a></li><li><a href="start/" data-pg="start">Club matcher</a></li><li><a href="free-trials/" data-pg="free-trials">Free classes</a></li><li><a href="calculator/" data-pg="calculator">Finish-time calculator</a></li><li><a href="blog/" data-blog>Blog and races</a></li><li><a href="#faq">FAQ</a></li><li><a href="account/">My account</a></li></ul></div>
+    <div><h4>For gyms</h4><ul><li><a href="for-gyms/" data-pg="for-gyms">Why list your club</a></li><li><a href="owners/">Claim your club</a></li><li><a href="owners/">Update prices and offers</a></li><li><a href="https://hyrox-training-finder.hyrox.com/">HYROX finder profile</a></li></ul></div>
+    <div><h4>About</h4><ul><li><a href="privacy/">Privacy</a></li><li><a href="terms/">Terms</a></li><li><button type="button" class="inlinelink" id="footAsk">Contact us</button></li></ul></div>
+  </div>
+  <div class="wrap footbottom">
+    <p>© 2026 HYROX RDU. Independent community guide; not affiliated with, endorsed by or sponsored by HYROX. Club details from the HYROX Training Club finder and each club's website, checked <span id="asof"></span>.</p>
+    <p class="credits">Club data from the public HYROX Training Club finder and each club’s own website, re-checked weekly. Map data © OpenStreetMap contributors; counties: US Census Bureau.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const SITE = window.SITE;
+  const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+  const AMEN = { showers: "Showers", parking: "Parking", lockers: "Lockers", towels: "Towels", wifi: "Wi-Fi", bikeStorage: "Bike storage", mats: "Mats" };
+  const SPEC = { beginnerFriendly: "Beginner friendly", seniors: "Seniors", "LGBTQ+": "LGBTQ+ friendly", adaptive: "Adaptive athletes", childPrograms: "Kids programs", postNatal: "Postnatal", womenOnlySessions: "Women-only sessions" };
+  const CITIES = [["Charlotte",35.2271,-80.8431],["Raleigh",35.7796,-78.6382],["Durham",35.994,-78.8986],["Greensboro",36.0726,-79.792],["Winston-Salem",36.0999,-80.2442],["Wilmington",34.2104,-77.8868],["Asheville",35.5951,-82.5515],["Fayetteville",35.0527,-78.8784],["Greenville",35.6127,-77.3664],["Hickory",35.7332,-81.3412],["Boone",36.2168,-81.6746],["Jacksonville",34.7541,-77.4302],["Chapel Hill",35.9132,-79.0558],["Cary",35.7915,-78.7811],["Concord",35.4088,-80.5795],["Gastonia",35.2621,-81.1873],["Outer Banks",35.95,-75.62],["Rocky Mount",35.9382,-77.7905]];
+
+  document.title = SITE.brand;
+  if ($("brandName")) $("brandName").textContent = SITE.brand; if ($("footBrand")) $("footBrand").textContent = SITE.brand;
+  ["raceLink", "raceLink3"].forEach(id => { const el = $(id); if (!el) return; if (SITE.raceUrl) el.href = SITE.raceUrl; else el.hidden = true; });
+  if (!/^https?:/.test(SITE.raceUrl || "")) ["raceLink"].forEach(id => { const el = $(id); if (el) el.removeAttribute("target"); });
+  if (window.RDU) RDU.mountAccountLink($("acctLink"), "");
+
+  const wr = $("wayRace"); if (wr) { if (SITE.raceUrl) wr.href = SITE.raceUrl; if (!/^https?:/.test(SITE.raceUrl || "")) wr.removeAttribute("target"); }
+
+
+  // ---------- motion: typed city, placeholder hints, scroll progress, reveals, count-up
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (function typeCities() {
+    const el = $("typed"); if (!el || still) return;
+    const words = ["Raleigh", "Durham", "Cary", "Chapel Hill", "Wake Forest", "the Triangle"];
+    let w = 0, i = words[0].length, del = true;  // start with "Raleigh" fully shown
+    setTimeout(function tick() {
+      const word = words[w];
+      i += del ? -1 : 1; el.textContent = word.slice(0, i);
+      let wait = del ? 45 : 85;
+      if (!del && i === word.length) { del = true; wait = w === words.length - 1 ? 3200 : 1500; }
+      else if (del && i === 0) { del = false; w = (w + 1) % words.length; wait = 280; }
+      setTimeout(tick, wait);
+    }, 2200);
+  })();
+  (function hintSearch() {
+    const q = $("q"); if (!q || still) return;
+    const hints = ["Try “Durham”", "Try “27605”", "Try “CrossFit”", "Try “Cary”", "City, ZIP code or club"]; let k = 0;
+    setInterval(() => { if (document.activeElement !== q && !q.value) { q.placeholder = hints[k]; k = (k + 1) % hints.length; } }, 2600);
+  })();
+  (function scrollFx() {
+    const bar = $("progress"), nav = document.querySelector(".topnav");
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+      nav.classList.toggle("scrolled", scrollY > 40);
+    };
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  })();
+  function countUp(el) {
+    if (el.dataset.counted) return; el.dataset.counted = "1";
+    const target = parseInt(el.textContent, 10); if (!target || still) return;
+    const t0 = performance.now(), dur = 1100;
+    (function step(now) {
+      const p = Math.min(1, Math.max(0, (now - t0) / dur)); // rAF time can be a hair before t0
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step); else el.textContent = target;
+    })(t0);
+  }
+  function reveal(el) {
+    if (el.classList.contains("revealed")) return;
+    el.classList.remove("reveal-pending"); el.classList.add("revealed");
+    if (el.classList.contains("proof")) el.querySelectorAll("b").forEach(countUp);
+  }
+  function setupReveals() {
+    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } }), { threshold: 0.12 });
+    document.querySelectorAll("[data-reveal]").forEach(el => {
+      // Only hide what starts below the fold, so the first screen is always complete.
+      if (!still && el.getBoundingClientRect().top > innerHeight * 0.9) { el.classList.add("reveal-pending"); io.observe(el); }
+      else reveal(el);
+    });
+    // A jump (anchor link, scrollbar drag) can skip past a section without it ever intersecting:
+    // anything that is in view or already above the viewport is shown right away.
+    const sweep = () => document.querySelectorAll(".reveal-pending").forEach(el => { if (el.getBoundingClientRect().top < innerHeight * 0.92) reveal(el); });
+    addEventListener("scroll", sweep, { passive: true }); addEventListener("hashchange", () => setTimeout(sweep, 50));
+  }
+
+  // ---------- join list + help panel (Supabase leads)
+  async function sendLead(fields, note) {
+    note.textContent = "Sending…";
+    if (!window.RDU || !RDU.connected()) { note.textContent = "Sign-ups open soon. Thanks for your patience!"; return false; }
+    const { error } = await RDU.addLead(fields);
+    note.textContent = error ? "That didn't go through. Check the email address and try again." : "You're in. Thanks!";
+    return !error;
+  }
+  $("joinForm").onsubmit = async e => {
+    e.preventDefault(); const em = $("joinEmail");
+    if (!em.checkValidity() || !em.value) { $("joinNote").textContent = "Enter a valid email address."; em.focus(); return; }
+    if (await sendLead({ email: em.value, interest: "newsletter" }, $("joinNote"))) em.value = "";
+  };
+  const openHelp = on => { $("helpPanel").hidden = !on; $("helpFab").setAttribute("aria-expanded", on); if (on) $("helpEmail").focus(); };
+  $("helpFab").onclick = () => openHelp($("helpPanel").hidden);
+  // Keep the help button out of the hero; it appears once you're browsing.
+  new IntersectionObserver(([e]) => { $("helpFab").classList.toggle("away", e.isIntersecting && $("helpPanel").hidden); }, { threshold: 0.35 }).observe(document.querySelector(".hero"));
+  $("helpClose").onclick = () => { openHelp(false); $("helpFab").focus(); };
+  ["faqAsk", "footAsk"].forEach(id => { const el = $(id); if (el) el.onclick = () => { $("helpFab").classList.remove("away"); openHelp(true); }; });
+  $("helpForm").onsubmit = async e => {
+    e.preventDefault(); const em = $("helpEmail");
+    if (!em.checkValidity() || !em.value) { $("helpNote").textContent = "Enter a valid email address."; em.focus(); return; }
+    if (await sendLead({ email: em.value, interest: $("helpTopic").value, message: $("helpMsg").value, gym_id: selected || null }, $("helpNote"))) $("helpMsg").value = "";
+  };
+
+  let gyms = [], counties = null, map, cluster, countyLayer, fenceCircle = null, fenceMode = false, selected = null, me = null;
+  const slug = g => g.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const isPhone = () => matchMedia("(max-width: 1000px)").matches;
+  let pendingFit = null;
+  // Fit the map to bounds, or remember them until the map is visible (phones hide it behind the list).
+  function fit(b, opts) {
+    if (!$("map").offsetWidth) { pendingFit = [b, opts]; return; }
+    map.fitBounds(b, opts);
+  }
+  function setView(v) {
+    $("main").dataset.view = v; $("vList").setAttribute("aria-pressed", v === "list"); $("vMap").setAttribute("aria-pressed", v === "map");
+    if (v === "map" && map) requestAnimationFrame(() => {
+      map.invalidateSize();
+      if (pendingFit) { map.fitBounds(...pendingFit); pendingFit = null; }
+      if (selected && markers.get(selected)) cluster.zoomToShowLayer(markers.get(selected), () => {});
+    });
+  }
+  $("vList").onclick = () => setView("list"); $("vMap").onclick = () => setView("map");
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2200); }
+  const fmtTime = t => { let [h, m] = t.split(":").map(Number); if (h === 24) h = 0; const ap = h >= 12 ? "PM" : "AM"; const hh = h % 12 || 12; return m ? `${hh}:${String(m).padStart(2, "0")} ${ap}` : `${hh} ${ap}`; };
+  function statusText(g) {
+    const h = g.hours; if (!h) return null;
+    const now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
+    const slots = (h[DAYS[now.getDay()]] || []).map(s => s.split("-"));
+    const toM = t => { const [a, b] = t.split(":").map(Number); return a * 60 + b; };
+    for (const [a, b] of slots) { const end = toM(b) || 1440; if (mins >= toM(a) && mins < end) return { open: true, text: `Open · closes ${fmtTime(b)}` }; }
+    const later = slots.find(([a]) => toM(a) > mins);
+    if (later) return { open: false, text: `Closed · opens ${fmtTime(later[0])}` };
+    for (let i = 1; i <= 7; i++) { const d = DAYS[(now.getDay() + i) % 7]; const s = (h[d] || [])[0]; if (s) return { open: false, text: `Closed · opens ${d[0].toUpperCase() + d.slice(1, 3)} ${fmtTime(s.split("-")[0])}` }; }
+    return null;
+  }
+  const refPoint = () => fenceCircle ? [fenceCircle.getLatLng().lat, fenceCircle.getLatLng().lng] : me;
+  const markers = new Map();
+  const state = { q: "", area: "", sort: "name", types: new Set(), feats: new Set() };
+
+  const FEATS = [
+    ["deals", "Intro deal", g => g.deals.length > 0],
+    ["prices", "Verified prices", g => g.prices.length > 0],
+    ["open", "Open now", g => openNow(g) === true],
+    ["beginner", "Beginner friendly", g => g.specialities.includes("beginnerFriendly")],
+    ["instagram", "Instagram", g => !!g.instagram],
+    ["phone", "Phone", g => !!g.phone],
+    ["showers", "Showers", g => g.amenities.showers],
+    ["parking", "Parking", g => g.amenities.parking],
+    ["lockers", "Lockers", g => g.amenities.lockers],
+    ["htcx", "HTCx certified", g => g.htcx],
+  ];
+  const typeLabel = t => t.replace(/^Also (a|an) /, "").replace(/^Independent HYROX gym$/, "Independent");
+
+  function openNow(g) {
+    const h = g.hours; if (!h) return null;
+    const now = new Date(); const slots = h[DAYS[now.getDay()]];
+    if (!slots) return null;
+    const mins = now.getHours() * 60 + now.getMinutes();
+    return slots.some(s => { const [a, b] = s.split("-").map(t => { const [hh, mm] = t.split(":").map(Number); return hh * 60 + mm; }); return mins >= a && mins < (b === 0 ? 1440 : b); });
+  }
+  const fmtPhone = p => p && p.length === 10 ? `(${p.slice(0, 3)}) ${p.slice(3, 6)}-${p.slice(6)}` : p;
+  const miles = (a, b) => { const R = 3958.8, toR = x => x * Math.PI / 180; const dLat = toR(b[0] - a[0]), dLng = toR(b[1] - a[1]); const h = Math.sin(dLat / 2) ** 2 + Math.cos(toR(a[0])) * Math.cos(toR(b[0])) * Math.sin(dLng / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const initials = n => n.replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter(w => w && !/^(the|of|and|training|fitness|nc|llc)$/i.test(w)).slice(0, 2).map(w => /^\d+$/.test(w) ? w.slice(0, 3) : w[0]).join("").toUpperCase() || "HX";
+  const srcLabel = u => { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + (x.pathname.length > 1 ? x.pathname : ""); } catch { return u; } };
+
+  // ---------- filtering
+  function passes(g, skip) {
+    if (state.q) { const h = `${g.name} ${g.street} ${g.city} ${g.zip} ${g.county} ${g.type}`.toLowerCase(); if (!state.q.toLowerCase().split(/\s+/).every(w => h.includes(w))) return false; }
+    if (state.area && g.county !== state.area) return false;
+    if (skip !== "types" && state.types.size && !state.types.has(g.type)) return false;
+    if (skip !== "feats") for (const f of state.feats) { const def = FEATS.find(x => x[0] === f); if (def && !def[2](g)) return false; }
+    if (fenceCircle && miles([g.lat, g.lng], [fenceCircle.getLatLng().lat, fenceCircle.getLatLng().lng]) > +$("radius").value) return false;
+    if (skip !== "view" && $("inView").checked && map && $("map").offsetWidth && !map.getBounds().contains([g.lat, g.lng])) return false;
+    return true;
+  }
+  function visible() {
+    const list = gyms.filter(g => passes(g));
+    if (state.sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+    else if (state.sort === "deals") list.sort((a, b) => (b.deals.length > 0) - (a.deals.length > 0) || b.prices.length - a.prices.length || a.name.localeCompare(b.name));
+    else { const r = refPoint(); const c = r ? { lat: r[0], lng: r[1] } : map.getCenter(); list.sort((a, b) => miles([a.lat, a.lng], [c.lat, c.lng]) - miles([b.lat, b.lng], [c.lat, c.lng])); }
+    return list.filter(g => g.featured).concat(list.filter(g => !g.featured));
+  }
+
+  // ---------- pills
+  function buildPills() {
+    const types = [...new Set(gyms.map(g => g.type))].sort((a, b) => gyms.filter(g => g.type === b).length - gyms.filter(g => g.type === a).length);
+    $("types").innerHTML = `<span class="label">Club type</span>` + types.map(t => `<button type="button" class="pill" data-type="${esc(t)}" aria-pressed="false" title="${esc(t === "Independent HYROX gym" ? "HYROX clubs that aren't part of a CrossFit box or studio chain" : "HYROX Training Club that is " + t.replace(/^Also /, ""))}">${esc(typeLabel(t))}<span class="c"></span></button>`).join("");
+    $("feats").innerHTML = `<span class="label">Must have</span>` + FEATS.map(([k, l]) => `<button type="button" class="pill" data-feat="${k}" aria-pressed="false">${l}<span class="c"></span></button>`).join("");
+    $("types").onclick = e => { const b = e.target.closest("[data-type]"); if (!b) return; const t = b.dataset.type; state.types.has(t) ? state.types.delete(t) : state.types.add(t); update(); };
+    $("feats").onclick = e => { const b = e.target.closest("[data-feat]"); if (!b) return; const f = b.dataset.feat; state.feats.has(f) ? state.feats.delete(f) : state.feats.add(f); update(); };
+  }
+  function renderActive() {
+    const chips = [];
+    if (state.q) chips.push(["q", `“${state.q}”`]);
+    if (state.area) chips.push(["area", `${state.area} County`]);
+    if (fenceCircle) chips.push(["fence", `Within ${$("radius").value} mi`]);
+    state.types.forEach(t => chips.push(["type:" + t, typeLabel(t)]));
+    state.feats.forEach(f => chips.push(["feat:" + f, FEATS.find(x => x[0] === f)[1]]));
+    $("activeChips").innerHTML = chips.map(([k, l]) => `<button type="button" class="achip" data-k="${esc(k)}" aria-label="Remove filter ${esc(l)}">${esc(l)}<span aria-hidden="true">×</span></button>`).join("");
+    $("activeChips").hidden = !chips.length;
+    $("fcount").textContent = state.types.size + state.feats.size || "";
+  }
+  $("activeChips").onclick = e => {
+    const b = e.target.closest(".achip"); if (!b) return; const k = b.dataset.k;
+    if (k === "q") { state.q = ""; $("q").value = ""; }
+    else if (k === "area") { state.area = ""; $("area").value = ""; }
+    else if (k === "fence") $("clearFence").click();
+    else if (k === "view") $("inView").checked = false;
+    else if (k.startsWith("type:")) state.types.delete(k.slice(5));
+    else if (k.startsWith("feat:")) state.feats.delete(k.slice(5));
+    update();
+  };
+  $("filterToggle").onclick = () => { const m = $("moreFilters"); const open = m.dataset.open !== "true"; m.dataset.open = open; $("filterToggle").setAttribute("aria-expanded", open); };
+  $("inView").onchange = () => update();
+  function updatePills() {
+    const baseT = gyms.filter(g => passes(g, "types")), baseF = gyms.filter(g => passes(g, "feats"));
+    document.querySelectorAll("[data-type]").forEach(b => { b.setAttribute("aria-pressed", state.types.has(b.dataset.type)); b.querySelector(".c").textContent = baseT.filter(g => g.type === b.dataset.type).length; });
+    document.querySelectorAll("[data-feat]").forEach(b => { const def = FEATS.find(x => x[0] === b.dataset.feat); const n = baseF.filter(def[2]).length; b.setAttribute("aria-pressed", state.feats.has(b.dataset.feat)); b.querySelector(".c").textContent = n; b.hidden = n === 0 && !state.feats.has(b.dataset.feat) && b.dataset.feat === "htcx"; });
+  }
+
+  // ---------- deals rail
+  function renderDeals() {
+    const withDeals = gyms.filter(g => g.deals.length).sort((a, b) => (/\$|%|free|trial|week/i.test(b.deals[0].text) - /\$|%|free|trial|week/i.test(a.deals[0].text)) || a.name.localeCompare(b.name));
+    $("dealsNote").textContent = `${withDeals.length} clubs · from their own websites`;
+    $("dealRail").innerHTML = withDeals.slice(0, 18).map(g => `
+      <button type="button" class="dealcard" data-id="${g.id}">
+        <span class="g">${esc(g.name)}</span>
+        <span class="t">${esc(g.deals[0].text)}</span>
+        <span class="c">${esc(g.city)} · ${esc(g.county)} County</span>
+      </button>`).join("");
+    $("railL").onclick = () => $("dealRail").scrollBy({ left: -620, behavior: "smooth" });
+    $("railR").onclick = () => $("dealRail").scrollBy({ left: 620, behavior: "smooth" });
+    $("dealRail").onclick = e => { const c = e.target.closest(".dealcard"); if (!c) return; openGym(c.dataset.id, true); };
+  }
+
+  // ---------- map
+  function shade(n) { return n === 0 ? css("--c0") : n === 1 ? css("--c1") : n <= 3 ? css("--c2") : n <= 7 ? css("--c3") : n <= 15 ? css("--c4") : css("--c5"); }
+  const BINS = [["0", 0], ["1", 1], ["2–3", 2], ["4–7", 4], ["8–15", 8], ["16+", 16]];
+  function drawRamp() {
+    $("ramp").innerHTML = BINS.map(([l, n], i) => `<span style="background:${shade(n)};color:${i >= 4 ? "#000" : "#fff"}">${l}</span>`).join("");
+  }
+  function styleCounties() {
+    const counts = {}; gyms.filter(g => passes(g, "view")).forEach(g => counts[g.county] = (counts[g.county] || 0) + 1);
+    const z = map.getZoom();
+    const base = SITE.tiles ? (z >= 10 ? 0.08 : z >= 8.5 ? 0.35 : 0.65) : (z >= 11 ? 0.2 : z >= 9.5 ? 0.6 : 1);
+    countyLayer.eachLayer(l => {
+      const n = counts[l.feature.properties.name] || 0;
+      const on = state.area === l.feature.properties.name;
+      l.setStyle({ fillColor: shade(n), fillOpacity: base, color: on ? css("--signal") : css("--county-line"), weight: on ? 3 : SITE.tiles ? 0.8 : 1, opacity: SITE.tiles && z >= 10 ? 0.5 : 1 });
+      l.setTooltipContent(`<b>${esc(l.feature.properties.name)} County</b><br>${n} HYROX club${n === 1 ? "" : "s"}${n ? " · click to zoom in" : ""}`);
+      if (on) l.bringToFront();
+    });
+  }
+  const TRIANGLE = L.latLngBounds([35.55, -79.25], [36.15, -78.35]);
+  let meMarker = null;
+  function locateMe() {
+    const b = $("cLocate");
+    if (!navigator.geolocation) { toast("Location isn't available here. Tap “Draw a search circle” instead."); return; }
+    b.setAttribute("aria-busy", "true"); b.textContent = "Finding you…";
+    navigator.geolocation.getCurrentPosition(p => {
+      b.removeAttribute("aria-busy"); b.textContent = "◎ Near me";
+      me = [p.coords.latitude, p.coords.longitude];
+      if (meMarker) meMarker.setLatLng(me); else meMarker = L.marker(me, { interactive: false, keyboard: false, icon: L.divIcon({ className: "", html: '<div class="mewrap"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }) }).addTo(map);
+      state.sort = "near"; $("sort").value = "near";
+      const near = gyms.slice().sort((a, c) => miles(me, [a.lat, a.lng]) - miles(me, [c.lat, c.lng])).slice(0, 6);
+      fit(L.latLngBounds([me, ...near.map(g => [g.lat, g.lng])]).pad(0.15), { maxZoom: 13 });
+      update();
+    }, () => { b.removeAttribute("aria-busy"); b.textContent = "◎ Near me"; toast("Couldn't get your location. Tap “Draw a search circle” instead."); }, { timeout: 8000 });
+  }
+  function popHtml(g) {
+    const st = statusText(g);
+    return `<div class="pop"><b>${esc(g.name)}</b><span class="a">${esc(g.street)}, ${esc(g.city)}</span>${st ? `<span class="status ${st.open ? "open" : "closed"}">${esc(st.text)}</span>` : ""}${g.deals.length ? `<span class="d">${esc(g.deals[0].text)}</span>` : ""}<div class="row"><button type="button" data-open="${g.id}">View club</button><a class="dir" href="https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lng}" target="_blank" rel="noopener">Directions</a></div></div>`;
+  }
+  function selectPin(id) {
+    if (selected && selected !== id && markers.get(selected)) markers.get(selected).setIcon(pinIcon(gyms.find(x => x.id === selected), false));
+    selected = id; const m = markers.get(id); if (m) m.setIcon(pinIcon(gyms.find(x => x.id === id), true));
+    document.querySelectorAll(".card.on").forEach(c => c.classList.remove("on"));
+    const c = document.querySelector(`.card[data-id="${id}"]`); if (c) { c.classList.add("on"); c.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  }
+  function initMap() {
+    map = L.map("map", { zoomControl: true, minZoom: 6, maxZoom: 17, zoomSnap: SITE.tiles ? 0.5 : 0.25, zoomDelta: 1, wheelPxPerZoomLevel: 90, attributionControl: true, scrollWheelZoom: true, tap: false });
+    map.attributionControl.setPrefix(false);
+    if (SITE.tiles) {
+      $("mapwrap").classList.add("tiles-on");
+      const dark = true;
+      const canvas = dark ? "Dark_Gray" : "Light_Gray";
+      L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${canvas}_Base/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16, attribution: "Basemap &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors" }).addTo(map);
+      L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${canvas}_Reference/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16, pane: "shadowPane" }).addTo(map);
+    }
+    map.attributionControl.addAttribution("Counties: US Census Bureau");
+    countyLayer = L.geoJSON(counties, {
+      style: { fillOpacity: 1, weight: 1 },
+      onEachFeature: (f, l) => {
+        if (matchMedia("(hover: hover)").matches) l.bindTooltip("", { sticky: true, direction: "top" });
+        l.on("click", e => {
+          if (fenceMode) { placeFence(e.latlng); return; }
+          if (map.getZoom() < 9.5) fit(l.getBounds(), { padding: [30, 30] });
+        });
+      },
+    }).addTo(map);
+    fit(TRIANGLE, { padding: [10, 10] }); // open on the Triangle
+    map.on("click", e => { if (fenceMode) placeFence(e.latlng); });
+
+    const cityLayer = L.layerGroup(CITIES.map(([n, lat, lng]) => L.marker([lat, lng], { interactive: false, icon: L.divIcon({ className: "", html: `<div class="city">${esc(n)}</div>`, iconSize: [0, 0], iconAnchor: [-8, 8] }) })));
+    const syncCities = () => (!SITE.tiles && map.getZoom() >= 7 && map.getZoom() < 11.5) ? cityLayer.addTo(map) : cityLayer.remove();
+    map.on("zoomend", () => { syncCities(); styleCounties(); refreshPins(); }); syncCities();
+
+    cluster = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 46, spiderfyOnMaxZoom: true,
+      iconCreateFunction: c => L.divIcon({ className: "", html: `<div class="cl">${c.getChildCount()}</div>`, iconSize: [38, 38] }) });
+    gyms.forEach(g => {
+      const m = L.marker([g.lat, g.lng], { icon: pinIcon(g, false), title: g.name, keyboard: true, riseOnHover: true });
+      if (matchMedia("(hover: hover)").matches) m.bindTooltip(`<b>${esc(g.name)}</b><br>${esc(g.city)}${g.deals.length ? ` · <span style="color:var(--deal);font-weight:600">Intro deal</span>` : ""}`, { direction: "top", offset: [0, -10] });
+      m.bindPopup(() => popHtml(g), { maxWidth: 280, minWidth: 220, autoPanPaddingTopLeft: isPhone() ? [12, 64] : [140, 110], autoPanPaddingBottomRight: isPhone() ? [12, 90] : [24, 24], offset: [0, -4] });
+      m.on("popupopen", () => { m.closeTooltip(); selectPin(g.id); });
+      markers.set(g.id, m);
+    });
+    map.addLayer(cluster);
+    $("map").addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) { map.closePopup(); openGym(b.dataset.open, false); } });
+    const Ctl = L.Control.extend({ onAdd() {
+      const d = L.DomUtil.create("div", "mapctl");
+      d.innerHTML = `<button type="button" id="cLocate" title="Show clubs near me">◎ Near me</button><button type="button" id="cTri" title="Zoom to Raleigh, Durham and Chapel Hill">Triangle</button><button type="button" id="cNC" title="Show all of North Carolina">All NC</button>`;
+      L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d); return d;
+    } });
+    new Ctl({ position: "topleft" }).addTo(map);
+    $("cTri").onclick = () => fit(TRIANGLE, { padding: [10, 10] });
+    $("cNC").onclick = () => fit(countyLayer.getBounds(), { padding: [10, 10] });
+    $("cLocate").onclick = locateMe;
+    if (isPhone()) $("legend").open = false;
+    map.on("moveend", () => { if ($("inView").checked) update(); else if (state.sort === "near") renderList(); });
+  }
+  function pinIcon(g, on) {
+    const lab = map && map.getZoom() >= 12 ? `<span class="pinlab">${esc(g.name)}</span>` : "";
+    return L.divIcon({ className: "", html: `<div style="position:relative"><div class="pin${g.deals.length ? " deal" : ""}${on ? " on" : ""}"></div>${lab}</div>`, iconSize: [16, 16], iconAnchor: [8, 8] });
+  }
+  function refreshPins() { markers.forEach((m, id) => m.setIcon(pinIcon(gyms.find(x => x.id === id), id === selected))); }
+
+  function placeFence(latlng) {
+    if (fenceCircle) fenceCircle.setLatLng(latlng);
+    else fenceCircle = L.circle(latlng, { radius: +$("radius").value * 1609.34, color: css("--signal"), weight: 2, dashArray: "6 6", fillColor: css("--signal"), fillOpacity: 0.08, interactive: false }).addTo(map);
+    setFenceMode(false); $("radiusBox").hidden = false;
+    fit(fenceCircle.getBounds(), { padding: [20, 20] });
+    update();
+  }
+  function setFenceMode(on) { fenceMode = on; $("fence").setAttribute("aria-pressed", on); $("hint").hidden = !on; $("map").style.cursor = on ? "crosshair" : ""; }
+  $("fence").onclick = () => setFenceMode(!fenceMode);
+  $("radius").oninput = () => { $("rv").textContent = `${$("radius").value} mi`; if (fenceCircle) { fenceCircle.setRadius(+$("radius").value * 1609.34); update(); } };
+  $("clearFence").onclick = () => { if (fenceCircle) { fenceCircle.remove(); fenceCircle = null; } $("radiusBox").hidden = true; update(); };
+
+  // ---------- list + detail
+  function renderList() {
+    const list = visible();
+    $("count").textContent = `${list.length} club${list.length === 1 ? "" : "s"}`;
+    const bits = [];
+    if (state.area) bits.push(`${state.area} County`);
+    if (fenceCircle) bits.push(`within ${$("radius").value} mi of your circle`);
+    if (state.q) bits.push(`matching “${state.q}”`);
+    const outside = gyms.filter(g => passes(g, "view")).length - list.length;
+    if (outside > 0) bits.unshift("in this map area");
+    $("scope").innerHTML = esc(bits.join(" · ") || "Across North Carolina") + (outside > 0 ? ` <button type="button" class="showall" id="showAll">+${outside} more · show all</button>` : "");
+    const sa = $("showAll"); if (sa) sa.onclick = showAll;
+    $("list").innerHTML = list.length ? list.map(g => `
+      <button type="button" class="card${selected === g.id ? " on" : ""}" role="listitem" data-id="${g.id}">
+        <span class="mono${g.type === "Independent HYROX gym" ? " indie" : ""}" aria-hidden="true">${esc(initials(g.name))}</span>
+        <span>
+          <span class="top"><span class="name">${esc(g.name)}</span>${refPoint() ? `<span class="dist">${miles(refPoint(), [g.lat, g.lng]).toFixed(1)} mi</span>` : `<span class="city">${esc(g.city)}</span>`}</span>
+          <span class="addr" style="display:block">${esc(g.street)}${g.zip ? ", " + esc(g.zip) : ""}</span>
+          ${(st => st ? `<span class="status ${st.open ? "open" : "closed"}" style="display:block;margin-top:2px">${esc(st.text)}</span>` : "")(statusText(g))}
+          ${g.deals.length ? `<span class="offer">${esc(g.deals[0].text)}</span>` : ""}
+          <span class="tags">${g.featured ? `<span class="tag htcx">★ Featured</span>` : ""}<span class="tag official">HYROX Training Club</span>${g.links && g.links.hyrox ? `<span class="tag htcx">HYROX classes</span>` : ""}${g.htcx ? `<span class="tag htcx">HTCx</span>` : ""}${g.type !== "Independent HYROX gym" ? `<span class="tag">${esc(typeLabel(g.type))}</span>` : ""}${g.prices.length ? `<span class="tag price">Prices ✓</span>` : ""}</span>
+        </span>
+      </button>`).join("") : `<div class="empty">No clubs match these filters. <button type="button" class="linkbtn" id="reset2">Clear all filters</button></div>`;
+    const r2 = $("reset2"); if (r2) r2.onclick = resetAll;
+  }
+  function showAll() {
+    const all = gyms.filter(g => passes(g, "view"));
+    if (all.length) fit(L.latLngBounds(all.map(g => [g.lat, g.lng])).pad(0.12), { maxZoom: 12 });
+    if (!$("map").offsetWidth) update();
+  }
+  $("list").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openGym(c.dataset.id, true); });
+  const hoverPin = (id, on) => { const el = markers.get(id)?.getElement()?.querySelector(".pin"); if (el) el.classList.toggle("hover", on); };
+  $("list").addEventListener("mouseover", e => { const c = e.target.closest(".card"); if (c) hoverPin(c.dataset.id, true); });
+  $("list").addEventListener("mouseout", e => { const c = e.target.closest(".card"); if (c) hoverPin(c.dataset.id, false); });
+
+  function openGym(id, fly) {
+    const g = gyms.find(x => x.id === id); if (!g) return;
+    selectPin(id);
+    const m = markers.get(id);
+    if (fly && $("map").offsetWidth) cluster.zoomToShowLayer(m, () => map.setView([g.lat, g.lng], Math.max(map.getZoom(), 13), { animate: false }));
+    lastFocus = document.activeElement;
+    const today = DAYS[new Date().getDay()];
+    const amen = Object.entries(g.amenities).filter(([, v]) => v).map(([k]) => AMEN[k] || k);
+    const social = [["instagram", "Instagram", h => `https://www.instagram.com/${h}/`], ["facebook", "Facebook", h => `https://www.facebook.com/${h}`], ["tiktok", "TikTok", h => `https://www.tiktok.com/@${h}`], ["youtube", "YouTube", h => `https://www.youtube.com/@${h}`]].filter(([k]) => g[k]);
+    const L = g.links || {};
+    const offNote = k => g.official && g.official[k] ? ` <span class="note">from their HYROX profile</span>` : "";
+    const on = openNow(g); const st = statusText(g);
+    try { history.replaceState(null, "", "#" + slug(g)); } catch {}
+    const strip = `<div class="strip" aria-hidden="true">${"<i></i>".repeat(16)}</div>`;
+    $("detail").innerHTML = `
+      <div class="dhead">
+        <div class="toprow"><button type="button" class="back" id="back">← Back to the map</button><button type="button" class="x" id="dClose" aria-label="Close">×</button></div>
+        <div class="tags" style="margin:0"><span class="tag official">Official HYROX Training Club</span>${g.htcx ? `<span class="tag htcx">HTCx certified</span>` : ""}${g.type !== "Independent HYROX gym" ? `<span class="tag">${esc(typeLabel(g.type))}</span>` : `<span class="tag">Independent</span>`}</div>
+        <h2 id="dTitle">${esc(g.name)}</h2>
+        <div class="where">${esc(g.street)}, ${esc(g.city)}, NC ${esc(g.zip || "")} · ${esc(g.county)} County${refPoint() ? ` · ${miles(refPoint(), [g.lat, g.lng]).toFixed(1)} mi away` : ""}</div>
+        ${st ? `<div class="where" style="opacity:1;font-weight:700;color:${st.open ? "var(--turf)" : "inherit"}">${esc(st.text)}</div>` : ""}
+        ${strip}
+      </div>
+      <div class="dbody">
+        <div class="bigacts">
+          ${g.website ? `<a class="act primary" href="${esc(g.website)}" target="_blank" rel="noopener"><span>Learn more<small>${esc(srcLabel(g.website).split("/")[0])}</small></span></a>` : ""}
+          ${L.hyrox ? `<a class="act hx" href="${esc(L.hyrox)}" target="_blank" rel="noopener"><span>HYROX classes<small>On their website</small></span></a>` : ""}
+          ${L.trial ? `<a class="act" href="${esc(L.trial)}" target="_blank" rel="noopener"><span>Try a class<small>Intro, trial or drop-in</small></span></a>` : ""}
+          ${g.bookingUrl || L.book ? `<a class="act" href="${esc(g.bookingUrl || L.book)}" target="_blank" rel="noopener"><span>${!g.bookingUrl && /pric|rate|member|join|plan/i.test(L.book) ? "Memberships" : "Book a class"}<small>${!g.bookingUrl && /pric|rate|member|join|plan/i.test(L.book) ? "Prices and plans" : "Their booking page"}</small></span></a>` : ""}
+          ${L.schedule ? `<a class="act" href="${esc(L.schedule)}" target="_blank" rel="noopener"><span>Class schedule<small>Times and classes</small></span></a>` : ""}
+          ${g.phone ? `<a class="act" href="tel:+1${esc(g.phone)}"><span>Call<small>${esc(fmtPhone(g.phone))}</small></span></a>` : ""}
+          <a class="act" href="https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lng}" target="_blank" rel="noopener"><span>Directions<small>${esc(g.city)}</small></span></a>
+          ${social.map(([k, l, u]) => `<a class="act" href="${esc(u(g[k]))}" target="_blank" rel="noopener"><span>${l}<small>${k === "facebook" ? "" : "@"}${esc(g[k])}</small></span></a>`).join("")}
+          ${g.finderUrl ? `<a class="act" href="${esc(g.finderUrl)}" target="_blank" rel="noopener"><span>HYROX listing<small>Official finder</small></span></a>` : ""}
+          <button type="button" class="act favbtn" id="fav" style="cursor:pointer" aria-pressed="${favs.has(g.id)}"><span>${favs.has(g.id) ? "Saved" : "Save club"}<small>To your account</small></span></button>
+          <button type="button" class="act" id="share" style="cursor:pointer"><span>Share<small>Copy the link</small></span></button>
+          <button type="button" class="act cmpbtn" data-compare="${g.id}" data-name="${esc(g.name)}" style="cursor:pointer"><span>+ Compare<small>Up to 3 clubs</small></span></button>
+          <a class="act page" href="clubs/${slug(g)}/${SITE.pageSuffix || ""}"><span>Open the full club page →</span></a>
+        </div>
+        ${g.deals.length ? `<div class="sec"><h3>Intro deals</h3><ul class="offers">${g.deals.map(d => `<li>${esc(d.text)}<br><a href="${esc(d.source)}" target="_blank" rel="noopener">Source: ${esc(srcLabel(d.source))}</a></li>`).join("")}</ul></div>` : ""}
+        <div class="sec"><h3>Membership prices</h3>
+          ${g.ownerEdited && g.prices.length ? `<ul class="offers p">${g.prices.map(p => `<li>${esc(p.text)}</li>`).join("")}</ul><p class="note" style="margin:0"><span class="ownerbadge">Updated by the club</span></p>`
+            : g.plansStatus === "verified" && (g.plans || []).length ? `<table class="plans"><tbody>${g.plans.map(p => `<tr><th scope="row">${esc(p.name)}</th><td>${esc(p.label)}</td></tr>`).join("")}</tbody></table><p class="note" style="margin:0">✓ Checked ${esc(g.plansChecked || "")} against <a href="${esc(g.plansSource)}" target="_blank" rel="noopener">${esc(srcLabel(g.plansSource))}</a>. Confirm with the club before you sign up.</p>`
+            : `<p class="note" style="font-size:14px;margin:0">${({ chain: "Pricing is set by each studio; the brand's national offers may not match this location. Ask the studio for its rates.", held: "Prices found on their site couldn't be confirmed as current, so they're not shown yet.", "none-published": "This club doesn't publish membership prices online. Call or message them for rates.", "no-website": "No website found yet. Call them for rates." })[g.plansStatus] || "We haven't verified this club's prices yet. Call or message them for rates."}</p>`}
+        </div>
+        <div class="sec"><h3>Contact</h3>
+          <dl class="kv">
+            <dt>Address</dt><dd>${esc(g.street)}, ${esc(g.city)}, NC ${esc(g.zip || "")}<button type="button" class="copy" data-copy="${esc(`${g.street}, ${g.city}, NC ${g.zip || ""}`)}">Copy</button></dd>
+            ${g.phone ? `<dt>Phone</dt><dd><a href="tel:+1${esc(g.phone)}">${esc(fmtPhone(g.phone))}</a><button type="button" class="copy" data-copy="${esc(fmtPhone(g.phone))}">Copy</button></dd>` : ""}
+            ${g.email ? `<dt>Email</dt><dd>${esc(g.email)}<button type="button" class="copy" data-copy="${esc(g.email)}">Copy</button></dd>` : ""}
+            ${g.website ? `<dt>Website</dt><dd><a href="${esc(g.website)}" target="_blank" rel="noopener">${esc(srcLabel(g.website).split("/")[0])}</a>${offNote("website")}</dd>` : ""}
+            ${g.instagram ? `<dt>Instagram</dt><dd><a href="https://www.instagram.com/${esc(g.instagram)}/" target="_blank" rel="noopener">@${esc(g.instagram)}</a>${offNote("instagram")}</dd>` : ""}
+          </dl>
+        </div>
+        ${g.hours ? `<div class="sec"><h3>Opening hours</h3><div class="hours">${["monday","tuesday","wednesday","thursday","friday","saturday","sunday"].map(d => `<span class="${d === today ? "today" : ""}">${d[0].toUpperCase() + d.slice(1)}</span><span class="${d === today ? "today" : ""}">${(g.hours[d] || []).join(", ") || "Closed"}</span>`).join("")}</div></div>` : ""}
+        ${g.specialities.length ? `<div class="sec"><h3>Good for</h3><div class="tags">${g.specialities.map(k => `<span class="tag">${esc(SPEC[k] || k)}</span>`).join("")}</div></div>` : ""}
+        ${amen.length ? `<div class="sec"><h3>Amenities</h3><div class="tags">${amen.map(a => `<span class="tag">${esc(a)}</span>`).join("")}</div></div>` : ""}
+        ${g.siteBlurb && g.website ? `<div class="sec"><h3>In their words</h3><blockquote class="inwords">${esc(g.siteBlurb)}</blockquote><a class="note" href="${esc(g.website)}" target="_blank" rel="noopener">From ${esc(srcLabel(g.website).split("/")[0])} →</a></div>` : ""}
+        ${g.description ? `<div class="sec"><h3>About the club</h3><p class="desc">${esc(g.description)}</p></div>` : ""}
+      </div>`;
+    if (window.RDU) RDU.track(g.id, "view", null, "finder");
+    try { const R = (JSON.parse(localStorage.getItem("rdu:recent")) || []).filter(x => x.id !== g.id); R.unshift({ id: g.id, name: g.name, path: slug(g) + "/" }); localStorage.setItem("rdu:recent", JSON.stringify(R.slice(0, 6))); } catch {}
+    if (window.RDUCompare) RDUCompare.refresh();
+    $("detail").hidden = false; $("scrim").hidden = false; $("detail").scrollTop = 0; document.documentElement.classList.add("locked");
+    $("back").onclick = closeGym; $("dClose").onclick = closeGym; $("dClose").focus({ preventScroll: true });
+    $("fav").onclick = async () => {
+      const live = window.RDU && RDU.connected();
+      const u = live ? await RDU.user() : null;
+      if (!u) { toast(live ? "Sign in to save clubs" : "Saving clubs opens soon"); if (live) location.href = "account/?next=" + encodeURIComponent("#" + slug(g)); return; }
+      const on = !favs.has(g.id); const { error } = await RDU.setFavorite(g.id, on);
+      if (error) { toast("Couldn't save that. Try again."); return; }
+      on ? favs.add(g.id) : favs.delete(g.id); $("fav").setAttribute("aria-pressed", on); $("fav").firstChild.firstChild.textContent = on ? "Saved" : "Save club"; toast(on ? "Saved to your account" : "Removed");
+    };
+    $("share").onclick = async () => {
+      const url = location.href.split("#")[0] + "#" + slug(g);
+      try { if (navigator.share) { await navigator.share({ title: g.name, url }); return; } } catch {}
+      try { await navigator.clipboard.writeText(url); toast("Link copied"); } catch { toast(url); }
+    };
+    renderList();
+  }
+  let lastFocus = null;
+  $("scrim").onclick = () => closeGym();
+  function closeGym() {
+    if ($("detail").hidden) return;
+    $("detail").hidden = true; $("scrim").hidden = true; document.documentElement.classList.remove("locked");
+    if (selected && markers.get(selected)) markers.get(selected).setIcon(pinIcon(gyms.find(x => x.id === selected), false));
+    const prev = selected; selected = null; renderList();
+    try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+    const c = document.querySelector(`.card[data-id="${prev}"]`);
+    if (lastFocus && document.body.contains(lastFocus) && lastFocus !== document.body) lastFocus.focus({ preventScroll: true }); else if (c) c.focus({ preventScroll: true });
+  }
+  $("detail").addEventListener("click", e => {
+    const a = e.target.closest("a[href]"); if (!a || !selected || !window.RDU) return;
+    const href = a.getAttribute("href"); if (!/^(https?:|tel:|mailto:)/.test(href)) return;
+    RDU.track(selected, "click", RDU.linkKind(gyms.find(x => x.id === selected), href), "finder");
+  });
+  $("detail").addEventListener("click", async e => {
+    const b = e.target.closest("[data-copy]"); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; }
+    catch { const r = document.createRange(); r.selectNodeContents(b.parentElement); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
+    setTimeout(() => b.textContent = "Copy", 1500);
+  });
+
+  let pinKey = "";
+  function update() {
+    // Pins show every club that passes the filters; only the list follows the map view.
+    const ids = gyms.filter(g => passes(g, "view")).map(g => g.id), key = ids.join();
+    if (key !== pinKey) { pinKey = key; const vis = new Set(ids); cluster.clearLayers(); cluster.addLayers([...markers].filter(([id]) => vis.has(id)).map(([, m]) => m)); }
+    styleCounties(); updatePills(); renderActive(); renderList();
+  }
+  function resetAll() {
+    state.q = ""; state.area = ""; state.types.clear(); state.feats.clear(); $("inView").checked = true;
+    $("q").value = ""; $("area").value = "";
+    if (fenceCircle) { fenceCircle.remove(); fenceCircle = null; } $("radiusBox").hidden = true;
+    fit(countyLayer.getBounds(), { padding: [10, 10] });
+    update();
+  }
+  $("reset").onclick = resetAll;
+  document.addEventListener("keydown", e => {
+    if ($("detail").hidden) return;
+    if (e.key === "Escape") closeGym();
+    else if (e.key === "Tab") {
+      const f = [...$("detail").querySelectorAll("a[href], button")]; if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  let sugg = [], sIdx = -1;
+  function buildSuggest(v) {
+    const q = v.trim().toLowerCase(); if (q.length < 2) return [];
+    const out = [];
+    const cityNames = [...new Set(gyms.map(g => g.city))];
+    cityNames.filter(c => c.toLowerCase().includes(q)).slice(0, 4).forEach(c => { const gs = gyms.filter(g => g.city === c); out.push({ kind: "City", name: c, meta: `${gs.length} club${gs.length === 1 ? "" : "s"}`, lat: gs.reduce((s, g) => s + g.lat, 0) / gs.length, lng: gs.reduce((s, g) => s + g.lng, 0) / gs.length }); });
+    [...new Set(gyms.map(g => g.county))].filter(c => c.toLowerCase().includes(q)).slice(0, 3).forEach(c => out.push({ kind: "County", name: `${c} County`, county: c, meta: `${gyms.filter(g => g.county === c).length} clubs` }));
+    gyms.filter(g => g.name.toLowerCase().includes(q) || (g.zip || "").startsWith(q)).slice(0, 6).forEach(g => out.push({ kind: "Club", name: g.name, id: g.id, meta: g.city }));
+    return out;
+  }
+  function showSuggest() {
+    sugg = buildSuggest($("q").value); sIdx = -1;
+    $("suggest").innerHTML = sugg.map((s, i) => `<button type="button" class="sopt" role="option" data-i="${i}"><span class="k">${s.kind}</span><span class="n">${esc(s.name)}</span><span class="m">${esc(s.meta)}</span></button>`).join("");
+    $("suggest").hidden = !sugg.length; $("q").setAttribute("aria-expanded", !!sugg.length);
+  }
+  function pickSuggest(s) {
+    $("suggest").hidden = true; $("q").setAttribute("aria-expanded", "false");
+    state.q = ""; $("q").value = "";
+    if (s.kind === "Club") { $("clubs").scrollIntoView({ behavior: "smooth" }); update(); openGym(s.id, true); return; }
+    if (s.kind === "County") { state.area = s.county; $("area").value = s.county; $("area").onchange(); }
+    if (s.kind === "City") { if (isPhone()) setView("list"); $("radius").value = 15; $("rv").textContent = "15 mi"; placeFence(L.latLng(s.lat, s.lng)); state.sort = "near"; $("sort").value = "near"; renderList(); }
+    $("clubs").scrollIntoView({ behavior: "smooth" });
+  }
+  document.querySelector(".cityquick").addEventListener("click", e => {
+    const btn = e.target.closest("[data-city]"); if (!btn) return;
+    const c = btn.dataset.city.toLowerCase(), gs = gyms.filter(g => g.city.toLowerCase() === c);
+    if (!gs.length) { $("q").value = btn.dataset.city; state.q = btn.dataset.city; update(); $("clubs").scrollIntoView({ behavior: "smooth" }); return; }
+    pickSuggest({ kind: "City", name: btn.dataset.city, lat: gs.reduce((s, g) => s + g.lat, 0) / gs.length, lng: gs.reduce((s, g) => s + g.lng, 0) / gs.length });
+  });
+  $("q").oninput = () => { state.q = $("q").value.trim(); showSuggest(); update(); };
+  $("q").onkeydown = e => {
+    const opts = $("suggest").querySelectorAll(".sopt");
+    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && opts.length) { e.preventDefault(); sIdx = (sIdx + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length; opts.forEach((o, i) => o.setAttribute("aria-selected", i === sIdx)); }
+    else if (e.key === "Enter") { e.preventDefault(); if (sIdx >= 0 && sugg[sIdx]) pickSuggest(sugg[sIdx]); else { $("suggest").hidden = true; $("goList").click(); } }
+    else if (e.key === "Escape") { $("suggest").hidden = true; }
+  };
+  $("suggest").onclick = e => { const b = e.target.closest(".sopt"); if (b) pickSuggest(sugg[+b.dataset.i]); };
+  document.addEventListener("click", e => { if (!e.target.closest(".searchwrap")) $("suggest").hidden = true; });
+  $("navFind").onclick = e => { e.preventDefault(); $("clubs").scrollIntoView({ behavior: "smooth" }); };
+  $("goList").onclick = () => {
+    $("suggest").hidden = true;
+    const vis = gyms.filter(g => passes(g, "view"));
+    if (vis.length && vis.length < gyms.length) fit(L.latLngBounds(vis.map(g => [g.lat, g.lng])).pad(0.3), { maxZoom: 13 });
+    $("clubs").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  $("nearMe").onclick = () => {
+    const done = (lat, lng) => { if (isPhone()) setView("list"); $("radius").value = 15; $("rv").textContent = "15 mi"; placeFence(L.latLng(lat, lng)); state.sort = "near"; $("sort").value = "near"; renderList(); $("clubs").scrollIntoView({ behavior: "smooth" }); };
+    if (!navigator.geolocation) { setFenceMode(true); $("clubs").scrollIntoView({ behavior: "smooth" }); return; }
+    $("nearMe").textContent = "Finding you…";
+    navigator.geolocation.getCurrentPosition(p => { $("nearMe").textContent = "Clubs near me"; me = [p.coords.latitude, p.coords.longitude]; done(p.coords.latitude, p.coords.longitude); },
+      () => { $("nearMe").textContent = "Tap the map instead"; setFenceMode(true); $("clubs").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("nearMe").textContent = "Clubs near me", 2500); }, { timeout: 8000 });
+  };
+  $("area").onchange = () => {
+    state.area = $("area").value;
+    if (state.area) countyLayer.eachLayer(l => { if (l.feature.properties.name === state.area) fit(l.getBounds(), { padding: [30, 30] }); });
+    else fit(countyLayer.getBounds(), { padding: [10, 10] });
+    update();
+  };
+  $("sort").onchange = () => { state.sort = $("sort").value; renderList(); };
+  const repaint = () => { drawRamp(); styleCounties(); };
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repaint);
+  new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  let favs = new Set();
+  const ovP = window.RDU ? RDU.overrides() : Promise.resolve({});
+  const ftP = window.RDU ? RDU.featured() : Promise.resolve({});
+  Promise.all([fetch("data/gyms.json").then(r => r.json()), fetch("data/nc_counties.geojson").then(r => r.json()), ovP.catch(() => ({}))]).then(([data, geo, ov]) => {
+    data.gyms = data.gyms.map(g => window.RDU ? RDU.applyOverride(g, ov[g.id]) : g);
+    ftP.then(f => { if (!Object.keys(f).length) return; gyms.forEach(g => g.featured = !!f[g.id]); renderList(); }).catch(() => { });
+    if (window.RDU) RDU.onAuth(async u => { favs = new Set(u ? await RDU.favorites() : []); });
+    gyms = data.gyms; window.ASOF = data.asOf; $("asof").textContent = data.asOf; counties = geo;
+    const TRI = ["Wake", "Durham", "Orange", "Chatham", "Johnston"];
+    $("sTri").textContent = gyms.filter(g => TRI.includes(g.county)).length;
+    $("sClubs").textContent = gyms.filter(g => g.type === "Independent HYROX gym").length; $("sDeals").textContent = gyms.filter(g => g.prices.length).length;
+    const areas = [...new Set(gyms.map(g => g.county))].sort();
+    $("area").innerHTML = `<option value="">All counties</option>` + areas.map(a => `<option value="${esc(a)}">${esc(a)} County · ${gyms.filter(g => g.county === a).length}</option>`).join("");
+    const sfx = SITE.pageSuffix || "";
+    document.querySelectorAll("[data-dir]").forEach(a => a.href = "clubs/" + sfx);
+    document.querySelectorAll("[data-blog]").forEach(a => a.href = "blog/" + sfx);
+    document.querySelectorAll("[data-pg]").forEach(a => a.href = a.dataset.pg + "/" + sfx);
+    try {
+      const R = JSON.parse(localStorage.getItem("rdu:recent")) || [];
+      if (R.length) { $("recent").hidden = false; $("recentRow").innerHTML = R.map(r => `<a href="clubs/${esc(r.path.replace(/index\.html$/, ""))}${sfx}">${esc(r.name)}</a>`).join(""); }
+    } catch {}
+    if (!$("cityGrid").querySelector("a")) {
+      const cc = {}; gyms.forEach(g => cc[g.city] = (cc[g.city] || 0) + 1);
+      $("cityGrid").innerHTML = Object.entries(cc).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([c, n]) => `<a class="citychip" href="cities/${slug({ name: c })}/${sfx}">${esc(c)}<span>${n}</span></a>`).join("");
+    }
+    (() => {
+      const L = (g, k) => !!(g.links || {})[k], n = gyms.length, cc = {};
+      gyms.forEach(g => cc[g.city] = (cc[g.city] || 0) + 1);
+      const top = Object.entries(cc).sort((a, b) => b[1] - a[1]).slice(0, 6), mx = top[0][1];
+      $("lpClubs").textContent = n; $("lpCities").textContent = Object.keys(cc).length;
+      $("lpOpen").textContent = gyms.filter(g => openNow(g) === true).length;
+      $("lpOffers").textContent = gyms.filter(g => g.deals.length || L(g, "trial")).length;
+      $("lpDate").textContent = "Checked " + data.asOf;
+      $("lpBars").innerHTML = top.map(([c, v]) => `<a href="cities/${slug({ name: c })}/${sfx}"><span>${esc(c)}</span><i style="width:${v / mx * 100}%"></i><b>${v}</b></a>`).join("");
+      $("sHx").textContent = gyms.filter(g => L(g, "hyrox")).length;
+      const G = [["Website", g => !!g.website], ["HYROX class page", g => L(g, "hyrox")], ["Free trial or offer", g => g.deals.length || L(g, "trial")], ["Verified prices", g => g.prices.length], ["Opening hours", g => !!g.hours]];
+      $("glance").innerHTML = G.map(([l, f]) => { const v = gyms.filter(f).length; return `<div class="gl"><b>${Math.round(v / n * 100)}%</b><span>${l} · ${v} of ${n}</span><div class="m"><i style="width:${v / n * 100}%"></i></div></div>`; }).join("");
+    })();
+    buildPills(); drawRamp(); renderDeals(); initMap(); update(); setupReveals();
+    const openFromHash = () => {
+      const h = decodeURIComponent(location.hash.slice(1));
+      if (h.startsWith("search=")) { const q = h.slice(7); $("q").value = q; state.q = q; update(); $("goList").click(); try { history.replaceState(null, "", location.pathname + location.search); } catch {} return; }
+      if (h.startsWith("city-")) {
+        const gs = gyms.filter(g => slug({ name: g.city }) === h.slice(5));
+        if (gs.length) { $("clubs").scrollIntoView(); pickSuggest({ kind: "City", name: gs[0].city, lat: gs.reduce((a, g) => a + g.lat, 0) / gs.length, lng: gs.reduce((a, g) => a + g.lng, 0) / gs.length }); }
+        return;
+      }
+      const hit = h && gyms.find(g => slug(g) === h);
+      if (hit && (hit.id !== selected || $("detail").hidden)) { $("clubs").scrollIntoView(); openGym(hit.id, true); }
+    };
+    openFromHash(); addEventListener("hashchange", openFromHash);
+  }).catch(() => { $("count").textContent = "Couldn't load clubs"; $("scope").textContent = "Reload the page to try again."; });
+})();
+</script>
+<script>window.RDU_ROOT = ""; window.RDU_SUFFIX = (window.SITE || {}).pageSuffix || "";</script>
+<script src="assets/compare.js"></script>
+
+</body>
+</html>

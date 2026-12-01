@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJIWVJPWCBSRFUiPjx0aXRsZT5IWVJPWCBSRFU8L3RpdGxlPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSIjMEQwQzExIi8+CiAgPHBhdGggZD0iTTg0LjAwIDQxNi4wMCBMODQuMDAgMzg5LjYwIEwxMTcuMTQgMzMxLjEwIEwxMTcuMTQgNDE2LjAwIFoiIGZpbGw9IiNGRkZGRkYiLz4KICA8cGF0aCBkPSJNMTI4LjQxIDQxNi4wMCBMMTI4LjQxIDMxMS4yMSBMMTYxLjU1IDI1Mi43MiBMMTYxLjU1IDQxNi4wMCBaIiBmaWxsPSIjRkZFRDAwIi8+CiAgPHBhdGggZD0iTTE3Mi44MiA0MTYuMDAgTDE3Mi44MiAyMzIuODMgTDIwNS45NiAxNzQuMzMgTDIwNS45NiA0MTYuMDAgWiIgZmlsbD0iI0ZGRkZGRiIvPgogIDxwYXRoIGQ9Ik0yMTcuMjMgNDE2LjAwIEwyMTcuMjMgMTU0LjQ0IEwyNTAuMzcgOTUuOTQgTDI1MC4zNyA0MTYuMDAgWiIgZmlsbD0iI0ZGRUQwMCIvPgogIDxwYXRoIGQ9Ik0yNjEuNjMgNDE2LjAwIEwyNjEuNjMgOTUuOTQgTDI5NC43NyAxNTQuNDQgTDI5NC43NyA0MTYuMDAgWiIgZmlsbD0iI0ZGRkZGRiIvPgogIDxwYXRoIGQ9Ik0zMDYuMDQgNDE2LjAwIEwzMDYuMDQgMTc0LjMzIEwzMzkuMTggMjMyLjgzIEwzMzkuMTggNDE2LjAwIFoiIGZpbGw9IiNGRkVEMDAiLz4KICA8cGF0aCBkPSJNMzUwLjQ1IDQxNi4wMCBMMzUwLjQ1IDI1Mi43MiBMMzgzLjU5IDMxMS4yMSBMMzgzLjU5IDQxNi4wMCBaIiBmaWxsPSIjRkZGRkZGIi8+CiAgPHBhdGggZD0iTTM5NC44NiA0MTYuMDAgTDM5NC44NiAzMzEuMTAgTDQyOC4wMCAzODkuNjAgTDQyOC4wMCA0MTYuMDAgWiIgZmlsbD0iI0ZGRUQwMCIvPgo8L3N2Zz4K">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta property="og:title" content="HYROX RDU">
+<meta property="og:description" content="The North Carolina HYROX club index: every official HYROX Training Club with verified membership prices, intro offers, hours and booking links.">
+<meta property="og:image" content="https://hyroxrdu.com/brand/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+<title>Gym owners · HYROX RDU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script>window.SITE = {"brand": "HYROX RDU", "tagline": "Find your HYROX club in the Triangle", "domain": "hyroxrdu.com", "supabaseUrl": "", "supabaseAnonKey": "", "tiles": true, "raceUrl": "race/", "pageSuffix": "", "gaId": "", "gscVerification": ""};</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../assets/rdu.js"></script>
+
+<header class="topnav gut"><nav class="navpill wrap" aria-label="Main">
+  <a class="brand" href="../"><img src="../brand/hyroxrdu-wordmark-on-light-800.png" alt="HYROX RDU" width="800" height="95" style="height:28px;width:auto;display:block"></a>
+  <div class="navlinks"><a href="../#clubs">Clubs</a><a href="../account/">Account</a><a href="./" aria-current="page">Owners</a></div>
+</nav></header>
+
+<main class="gut"><div class="wrap" style="display:grid;gap:28px">
+  <div>
+    <div class="eyebrow">Gym owner portal</div>
+    <h1>Own your listing</h1>
+    <p class="muted">Claim your HYROX Training Club to publish your own prices, intro offer, hours and booking link. We verify each claim before edits go live, usually within two business days.</p>
+  </div>
+
+  <div class="banner" id="offline" hidden>The owner portal opens soon. In the meantime, update your profile in the official HYROX finder; it flows through to this site on the next refresh.</div>
+
+  <section class="card" id="signin" hidden aria-labelledby="siTitle">
+    <h2 id="siTitle">Sign in with your work email</h2>
+    <p class="note">Use an address at your gym's domain if you can. It makes verification faster.</p>
+    <form id="siForm" class="row" novalidate>
+      <input id="siEmail" type="email" required placeholder="owner@yourgym.com" autocomplete="email" aria-label="Work email">
+      <button class="pillbtn accent" type="submit">Email me a link</button>
+    </form>
+    <p class="formnote" id="siNote" aria-live="polite"></p>
+  </section>
+
+  <div id="portal" hidden style="display:grid;gap:20px">
+    <section class="card" aria-labelledby="cTitle">
+      <h2 id="cTitle">Your clubs</h2>
+      <ul class="list" id="claims"></ul>
+    </section>
+
+    <section class="card" id="statsCard" hidden aria-labelledby="sTitle">
+      <div class="row" style="justify-content:space-between"><h2 id="sTitle">Your listing, last 30 days</h2><select id="statsGym" aria-label="Club" style="width:auto"></select></div>
+      <div class="kpis" id="kpis"></div>
+      <div id="taps" class="note"></div>
+      <h3 style="margin-top:6px">Questions from athletes</h3>
+      <ul class="list" id="qs"></ul>
+      <div class="banner" style="display:grid;gap:10px">
+        <b style="color:var(--fg)">Get featured</b>
+        <span>Featured clubs show first in the club list, carry a Featured badge on the map and their club page, and get a spot in the weekly blog roundup.</span>
+        <div class="row"><button class="pillbtn accent small" type="button" id="wantFeatured">I'm interested</button><span class="formnote" id="featNote" aria-live="polite"></span></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="nTitle">
+      <h2 id="nTitle">Claim a club</h2>
+      <div class="field"><label for="gymSearch">Find your club</label><input id="gymSearch" type="search" placeholder="Type your club's name" autocomplete="off"></div>
+      <div class="suggest" id="gymResults" hidden></div>
+      <form id="claimForm" hidden style="display:grid;gap:12px" novalidate>
+        <p class="note" id="claimGym"></p>
+        <div class="grid2">
+          <div class="field"><label for="cRole">Your role</label><input id="cRole" required placeholder="Owner, head coach, manager…" maxlength="80"></div>
+          <div class="field"><label for="cPhone">Phone at the club</label><input id="cPhone" type="tel" maxlength="40" placeholder="(919) 555-0100"></div>
+        </div>
+        <div class="field"><label for="cEvidence">How can we verify you?</label><textarea id="cEvidence" rows="3" maxlength="1000" placeholder="e.g. I'm listed on our website's team page, or email me at the gym's address."></textarea></div>
+        <div class="row"><button class="pillbtn accent" type="submit">Submit claim</button><span class="formnote" id="claimNote" aria-live="polite"></span></div>
+      </form>
+    </section>
+
+    <section class="card" id="editor" hidden aria-labelledby="eTitle">
+      <div class="row" style="justify-content:space-between"><h2 id="eTitle">Edit listing</h2><a class="pillbtn small ghost" id="viewLive" href="../" target="_blank" rel="noopener">View on site</a></div>
+      <form id="editForm" style="display:grid;gap:14px" novalidate>
+        <div class="field"><label for="eDesc">About the club</label><textarea id="eDesc" rows="4" maxlength="2000"></textarea></div>
+        <div class="grid2">
+          <div class="field"><label for="ePhone">Phone</label><input id="ePhone" type="tel" maxlength="40"></div>
+          <div class="field"><label for="eInsta">Instagram handle</label><input id="eInsta" maxlength="60" placeholder="@yourgym"></div>
+          <div class="field"><label for="eWeb">Website</label><input id="eWeb" type="url" maxlength="300" placeholder="https://"></div>
+          <div class="field"><label for="eBook">Booking link</label><input id="eBook" type="url" maxlength="300" placeholder="https://"></div>
+        </div>
+        <div class="field"><label for="eDeals">Intro offers (one per line)</label><textarea id="eDeals" rows="3" placeholder="First week free for Triangle residents"></textarea></div>
+        <div class="field"><label for="ePrices">Prices and packages (one per line)</label><textarea id="ePrices" rows="4" placeholder="Unlimited membership: $189/month"></textarea></div>
+        <div class="field"><label>Opening hours (24-hour, e.g. 05:00-21:00; leave blank if closed)</label><div class="hours" id="eHours"></div></div>
+        <div class="row"><button class="pillbtn accent" type="submit">Publish changes</button><span class="formnote" id="editNote" aria-live="polite"></span></div>
+      </form>
+    </section>
+    <div class="row"><span class="note" id="who"></span><button class="pillbtn small ghost" type="button" id="signOut">Sign out</button></div>
+  </div>
+</div></main>
+
+<footer class="gut"><div class="wrap">HYROX RDU is an independent community guide and is not affiliated with HYROX. Only official HYROX Training Clubs can be claimed.</div></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const toast = m => { $("toast").textContent = m; $("toast").hidden = false; setTimeout(() => $("toast").hidden = true, 2400); };
+  const DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+  if (!RDU.connected()) { $("offline").hidden = false; return; }
+
+  let gyms = [], picked = null, editing = null;
+  fetch("../data/gyms.json").then(r => r.json()).then(d => { gyms = d.gyms; });
+
+  $("siForm").onsubmit = async e => {
+    e.preventDefault(); const em = $("siEmail");
+    if (!em.checkValidity() || !em.value) { $("siNote").textContent = "Enter a valid email address."; return; }
+    $("siNote").textContent = "Sending…";
+    const { error } = await RDU.signIn(em.value, location.origin + location.pathname);
+    $("siNote").textContent = error ? "We couldn't send that link. Check the address and try again." : "Check your inbox for the sign-in link.";
+  };
+  $("signOut").onclick = async () => { await RDU.signOut(); toast("Signed out"); };
+
+  $("gymSearch").oninput = () => {
+    const q = $("gymSearch").value.trim().toLowerCase();
+    const hits = q.length < 2 ? [] : gyms.filter(g => g.name.toLowerCase().includes(q)).slice(0, 8);
+    $("gymResults").innerHTML = hits.map(g => `<button type="button" data-id="${g.id}"><span>${esc(g.name)}</span><span class="note">${esc(g.city)}</span></button>`).join("");
+    $("gymResults").hidden = !hits.length;
+  };
+  $("gymResults").onclick = e => {
+    const b = e.target.closest("[data-id]"); if (!b) return;
+    picked = gyms.find(g => g.id === b.dataset.id);
+    $("gymResults").hidden = true; $("gymSearch").value = picked.name;
+    $("claimGym").textContent = `Claiming ${picked.name}, ${picked.street}, ${picked.city}.`; $("claimForm").hidden = false; $("cRole").focus();
+  };
+  $("claimForm").onsubmit = async e => {
+    e.preventDefault();
+    if (!picked || !$("cRole").value.trim()) { $("claimNote").textContent = "Pick your club and add your role."; return; }
+    const { error } = await RDU.submitClaim({ gym_id: picked.id, gym_name: picked.name, role: $("cRole").value.trim(), contact_phone: $("cPhone").value.trim() || null, evidence: $("cEvidence").value.trim() || null });
+    $("claimNote").textContent = error ? (/duplicate/i.test(error.message) ? "You've already claimed this club." : "That didn't go through. Try again.") : "Claim sent. We'll email you once it's approved.";
+    if (!error) { $("claimForm").reset(); $("claimForm").hidden = true; $("gymSearch").value = ""; render(await RDU.user()); }
+  };
+
+  $("eHours").innerHTML = DAYS.map(d => `<span class="note" style="text-transform:capitalize">${d}</span><input id="h_${d}" placeholder="05:00-21:00" maxlength="40" aria-label="${d} hours">`).join("");
+  function openEditor(gymId) {
+    const g = gyms.find(x => x.id === gymId); if (!g) return;
+    editing = g; $("editor").hidden = false; $("eTitle").textContent = `Edit ${g.name}`; $("viewLive").href = "../clubs/" + slug(g.name) + "/";
+    $("eDesc").value = g.description || ""; $("ePhone").value = g.phone || ""; $("eInsta").value = g.instagram ? "@" + g.instagram : "";
+    $("eWeb").value = g.website || ""; $("eBook").value = g.bookingUrl || "";
+    $("eDeals").value = (g.deals || []).map(d => d.text).join("\n"); $("ePrices").value = (g.prices || []).map(p => p.text).join("\n");
+    DAYS.forEach(d => $("h_" + d).value = ((g.hours || {})[d] || []).join(", "));
+    $("editor").scrollIntoView({ behavior: "smooth" });
+  }
+  $("editForm").onsubmit = async e => {
+    e.preventDefault(); if (!editing) return;
+    const lines = v => v.split("\n").map(t => t.trim()).filter(Boolean).slice(0, 8).map(text => ({ text: text.slice(0, 200) }));
+    const url = v => { v = v.trim(); return /^https?:\/\//.test(v) ? v : (v ? "https://" + v : null); };
+    const hours = {}; let bad = false;
+    DAYS.forEach(d => { const v = $("h_" + d).value.trim(); if (!v) return; const slots = v.split(",").map(s => s.trim()); if (!slots.every(s => /^\d{2}:\d{2}-\d{2}:\d{2}$/.test(s))) bad = true; hours[d] = slots; });
+    if (bad) { $("editNote").textContent = "Hours should look like 05:00-21:00 (add more with commas)."; return; }
+    const { error } = await RDU.saveOverride({
+      gym_id: editing.id, description: $("eDesc").value.trim() || null, phone: $("ePhone").value.trim() || null,
+      instagram: $("eInsta").value.trim().replace(/^@/, "") || null, website: url($("eWeb").value), booking_url: url($("eBook").value),
+      deals: lines($("eDeals").value), prices: lines($("ePrices").value), hours,
+    });
+    $("editNote").textContent = error ? "Couldn't publish. Check the links start with https:// and try again." : "Published. Your listing is live.";
+  };
+
+  async function render(u) {
+    $("signin").hidden = !!u; $("portal").hidden = !u;
+    if (!u) return;
+    $("who").textContent = `Signed in as ${u.email}`;
+    const [cl, ov] = await Promise.all([RDU.claims(), RDU.overrides()]);
+    if (!gyms.length) gyms = (await (await fetch("../data/gyms.json")).json()).gyms;
+    gyms = gyms.map(g => RDU.applyOverride(g, ov[g.id]));
+    const ok = cl.filter(c => c.status === "approved");
+    $("statsCard").hidden = !ok.length;
+    if (ok.length) { $("statsGym").innerHTML = ok.map(c => `<option value="${esc(c.gym_id)}">${esc(c.gym_name || c.gym_id)}</option>`).join(""); $("statsGym").hidden = ok.length < 2; showStats(ok[0].gym_id); }
+    $("claims").innerHTML = cl.length ? cl.map(c => `<li><span><span class="t">${esc(c.gym_name || c.gym_id)}</span><br><span class="s">Claimed ${new Date(c.created_at).toLocaleDateString()}</span></span><span class="row"><span class="badge ${c.status}">${c.status}</span>${c.status === "approved" ? `<button class="pillbtn small" type="button" data-edit="${esc(c.gym_id)}">Edit listing</button>` : ""}</span></li>`).join("")
+      : `<li class="empty">You haven't claimed a club yet.</li>`;
+  }
+  const LABEL = { website: "Website", book: "Booking / memberships", hyrox: "HYROX page", trial: "Free trial", schedule: "Schedule", call: "Calls", directions: "Directions", email: "Email", instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube", "hyrox-listing": "HYROX listing", contact: "Contact page", other: "Other links" };
+  async function showStats(gymId) {
+    const rows = await RDU.stats(gymId, 30);
+    const sum = k => rows.filter(r => r.kind === k).reduce((a, r) => a + Number(r.n), 0);
+    $("kpis").innerHTML = [["Listing views", sum("view")], ["Taps on your links", sum("click")], ["Questions sent", sum("lead")]]
+      .map(([l, n]) => `<div class="kpi"><b class="num">${n}</b><span>${l}</span></div>`).join("");
+    const taps = rows.filter(r => r.kind === "click").sort((a, b) => b.n - a.n);
+    $("taps").textContent = taps.length ? "Most tapped: " + taps.slice(0, 5).map(r => `${LABEL[r.target] || r.target} ${r.n}`).join(" · ") : "No link taps yet. Counts start once visitors open your listing.";
+    const qs = await RDU.clubLeads(gymId);
+    $("qs").innerHTML = qs.length ? qs.map(q => `<li><span><span class="t">${esc(q.name || q.email)}</span><br><span class="s">${esc((q.message || "").replace(/^\[[^\]]*\]\s*/, ""))}</span></span><span class="row"><span class="s">${new Date(q.created_at).toLocaleDateString()}</span><a class="pillbtn small" href="mailto:${esc(q.email)}">Reply</a></span></li>`).join("")
+      : `<li class="empty">No questions yet. Athletes can ask from your club page.</li>`;
+  }
+  $("statsGym").onchange = () => showStats($("statsGym").value);
+  $("wantFeatured").onclick = async () => {
+    const u = await RDU.user(); const id = $("statsGym").value; const gname = $("statsGym").selectedOptions[0]?.textContent || id;
+    const { error } = await RDU.addLead({ email: u.email, interest: "gym-owner", gym_id: id, message: `Featured listing interest: ${gname}` });
+    $("featNote").textContent = error ? "That didn't go through. Try again." : "Thanks. We'll email you the options.";
+  };
+  $("claims").onclick = e => { const b = e.target.closest("[data-edit]"); if (b) openEditor(b.dataset.edit); };
+  RDU.onAuth(render);
+})();
+</script>
+
+</body>
+</html>

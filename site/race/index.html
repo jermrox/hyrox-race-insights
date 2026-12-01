@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJIWVJPWCBSRFUiPjx0aXRsZT5IWVJPWCBSRFU8L3RpdGxlPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSIjMEQwQzExIi8+CiAgPHBhdGggZD0iTTg0LjAwIDQxNi4wMCBMODQuMDAgMzg5LjYwIEwxMTcuMTQgMzMxLjEwIEwxMTcuMTQgNDE2LjAwIFoiIGZpbGw9IiNGRkZGRkYiLz4KICA8cGF0aCBkPSJNMTI4LjQxIDQxNi4wMCBMMTI4LjQxIDMxMS4yMSBMMTYxLjU1IDI1Mi43MiBMMTYxLjU1IDQxNi4wMCBaIiBmaWxsPSIjRkZFRDAwIi8+CiAgPHBhdGggZD0iTTE3Mi44MiA0MTYuMDAgTDE3Mi44MiAyMzIuODMgTDIwNS45NiAxNzQuMzMgTDIwNS45NiA0MTYuMDAgWiIgZmlsbD0iI0ZGRkZGRiIvPgogIDxwYXRoIGQ9Ik0yMTcuMjMgNDE2LjAwIEwyMTcuMjMgMTU0LjQ0IEwyNTAuMzcgOTUuOTQgTDI1MC4zNyA0MTYuMDAgWiIgZmlsbD0iI0ZGRUQwMCIvPgogIDxwYXRoIGQ9Ik0yNjEuNjMgNDE2LjAwIEwyNjEuNjMgOTUuOTQgTDI5NC43NyAxNTQuNDQgTDI5NC43NyA0MTYuMDAgWiIgZmlsbD0iI0ZGRkZGRiIvPgogIDxwYXRoIGQ9Ik0zMDYuMDQgNDE2LjAwIEwzMDYuMDQgMTc0LjMzIEwzMzkuMTggMjMyLjgzIEwzMzkuMTggNDE2LjAwIFoiIGZpbGw9IiNGRkVEMDAiLz4KICA8cGF0aCBkPSJNMzUwLjQ1IDQxNi4wMCBMMzUwLjQ1IDI1Mi43MiBMMzgzLjU5IDMxMS4yMSBMMzgzLjU5IDQxNi4wMCBaIiBmaWxsPSIjRkZGRkZGIi8+CiAgPHBhdGggZD0iTTM5NC44NiA0MTYuMDAgTDM5NC44NiAzMzEuMTAgTDQyOC4wMCAzODkuNjAgTDQyOC4wMCA0MTYuMDAgWiIgZmlsbD0iI0ZGRUQwMCIvPgo8L3N2Zz4K">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta property="og:title" content="HYROX RDU">
+<meta property="og:description" content="The North Carolina HYROX club index: every official HYROX Training Club with verified membership prices, intro offers, hours and booking links.">
+<meta property="og:image" content="https://hyroxrdu.com/brand/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+<title>Race analyser · HYROX RDU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Bebas+Neue&display=swap">
+<style>
+/* Layout: one working column — race picker on top, then a report that reads summary → per-event detail. */
+:root {
+  --bg: #f3f4f2;
+  --surface: #ffffff;
+  --fg: #17191c;
+  --muted: #5d636b;
+  --line: #e1e4e6;
+  --ink: #17191c;
+  --ink-fg: #ffffff;
+  --faster: #257de0;
+  --slower: #ec4647;
+  --neutral: #9aa0a6;
+  --mark: #f2a600;
+  --font-display: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Hanken Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121416; --surface: #1b1e21; --fg: #eceef0; --muted: #9ba1a8; --line: #2c3035;
+    --ink: #eceef0; --ink-fg: #121416; --faster: #338ced; --slower: #eb6263; --neutral: #6b7178; --mark: #d28e05;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121416; --surface: #1b1e21; --fg: #eceef0; --muted: #9ba1a8; --line: #2c3035;
+  --ink: #eceef0; --ink-fg: #121416; --faster: #338ced; --slower: #eb6263; --neutral: #6b7178; --mark: #d28e05;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 40px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 20px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: 0.005em; text-transform: uppercase; }
+.sitebar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 3px solid var(--fg); }
+.sitebar a { color: inherit; text-decoration: none; font-weight: 600; font-size: 14px; }
+.sitebar .b { font-family: var(--font-display); font-size: 26px; font-weight: 400; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+.sitebar .s { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; width: 48px; height: 16px; }
+.sitebar .s i { background: #0b7a55; border-radius: 1px; } .sitebar .s i:nth-child(even) { background: var(--fg); }
+.sitebar nav { margin-left: auto; display: flex; gap: 14px; }
+h1 { font-size: clamp(28px, 5vw, 40px); }
+h2 { font-size: 18px; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 62ch; margin-top: 6px; }
+.num { font-variant-numeric: tabular-nums; }
+.label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; min-width: 0; }
+.panel > p.sub { color: var(--muted); font-size: 13px; margin: 2px 0 14px; }
+
+/* Picker */
+.picker { display: grid; grid-template-columns: 110px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.6fr); gap: 12px; align-items: end; }
+.field { display: grid; gap: 4px; min-width: 0; position: relative; }
+select, input[type=text] {
+  width: 100%; font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 8px; padding: 9px 10px; min-height: 40px;
+}
+select:focus-visible, input:focus-visible, button:focus-visible, .opt:focus-visible { outline: 2px solid var(--faster); outline-offset: 1px; }
+.suggest { position: absolute; top: 100%; left: 0; right: 0; z-index: 5; margin-top: 4px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); max-height: 300px; overflow-y: auto; }
+.opt { display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; cursor: pointer; border: 0; width: 100%; background: none; font: inherit; color: var(--fg); text-align: left; }
+.opt:hover, .opt[aria-selected=true] { background: var(--bg); }
+.opt span:last-child { color: var(--muted); white-space: nowrap; }
+.row2 { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 14px; font-size: 13px; color: var(--muted); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { font: inherit; font-size: 13px; padding: 6px 12px; background: var(--surface); color: var(--fg); border: 0; cursor: pointer; }
+.seg button[aria-pressed=true] { background: var(--ink); color: var(--ink-fg); }
+.seg button:disabled { color: var(--neutral); cursor: not-allowed; }
+.upload { font: inherit; font-size: 13px; padding: 6px 12px; border: 1px dashed var(--neutral); border-radius: 8px; cursor: pointer; color: var(--fg); background: none; }
+.status { font-size: 13px; color: var(--muted); }
+
+/* Report */
+.who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.chip { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--mark); color: #17191c; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpi .v { font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 1.15; margin-top: 4px; }
+.kpi .n { font-size: 13px; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; align-items: start; }
+.stack { display: grid; gap: 20px; min-width: 0; }
+.splits3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.split { padding-left: 12px; border-left: 4px solid var(--neutral); }
+.split .v { font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+.split .n { font-size: 12px; color: var(--muted); }
+ol.opps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+ol.opps li { padding: 10px 0; border-top: 1px solid var(--line); }
+ol.opps li:first-child { border-top: 0; padding-top: 0; }
+.opp-head { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
+.opp-tip { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.note { font-size: 13px; margin-bottom: 10px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--muted); font-family: var(--font-body); font-size: 12px; }
+svg .ev { fill: var(--fg); }
+.legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td.f { color: var(--faster); font-weight: 600; }
+td.s { color: var(--slower); font-weight: 600; }
+.tip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface); color: var(--fg); border: 1px solid var(--line);
+  border-radius: 8px; padding: 6px 9px; font-size: 13px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.15); max-width: 260px; }
+footer { font-size: 12px; color: var(--muted); }
+footer a { color: inherit; }
+
+@media (max-width: 820px) {
+  .picker { grid-template-columns: 1fr 1fr; }
+  .picker .wide { grid-column: 1 / -1; }
+  .grid2 { grid-template-columns: minmax(0, 1fr); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) { .splits3 { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: no-preference) { .report { animation: in 0.25s ease-out; } @keyframes in { from { opacity: 0.4; } to { opacity: 1; } } }
+
+:root:root, :root:root[data-theme] {
+  --bg: #0b0b0b; --surface: #161616; --fg: #ffffff; --muted: #a3a3a3; --line: #2e2e2e;
+  --ink: #eafb04; --ink-fg: #000000; --faster: #338ced; --slower: #eb6263; --neutral: #6b6b6b; --mark: #eafb04;
+  color-scheme: dark;
+}
+h1, h2, h3 { font-weight: 400; letter-spacing: 0.01em; } h1 { font-size: clamp(44px, 6vw, 72px); } .kpi .v, .split .v { font-weight: 400; font-size: 34px; }
+.panel { border-radius: 6px; }
+.sitebar { border-bottom-color: #eafb04 !important; }
+.sitebar .s i { background: #eafb04 !important; } .sitebar .s i:nth-child(even) { background: #ffffff !important; }
+.stats { border-top-color: #eafb04; }
+select, input[type=text] { border-radius: 4px; }
+.savebtn { margin-left: auto; border-radius: 999px; border: 1.5px solid #eafb04; background: #eafb04; color: #000; font-weight: 800; padding: 8px 16px; cursor: pointer; font: inherit; font-weight: 800; }
+</style>
+
+<div class="wrap">
+  <div class="sitebar"><a class="b" href="../"><img src="../brand/hyroxrdu-wordmark-on-dark-800.png" alt="HYROX RDU" width="800" height="95" style="height:30px;width:auto;display:block"></a><nav><a href="../">Club finder</a><a href="./" aria-current="page">Race analyser</a><a href="../account/">My account</a></nav></div>
+  <header>
+    <h1>Race analyser</h1>
+    <p class="lede">Pick your race, type your name, and see exactly where you gained and lost time against everyone in your category.</p>
+  </header>
+
+  <section class="panel" aria-label="Find a race">
+    <div class="picker">
+      <label class="field"><span class="label">Season</span><select id="season"></select></label>
+      <label class="field"><span class="label">Race</span><select id="race"></select></label>
+      <label class="field"><span class="label">Category</span><select id="cat"></select></label>
+      <div class="field wide">
+        <label class="label" for="name">Athlete</label>
+        <input id="name" type="text" autocomplete="off" placeholder="Type a name, any order (e.g. jane smith)" role="combobox" aria-expanded="false" aria-controls="suggest">
+        <div id="suggest" class="suggest" role="listbox" hidden></div>
+      </div>
+    </div>
+    <div class="row2">
+      <span>Compare against</span>
+      <span class="seg" role="group" aria-label="Comparison field">
+        <button id="cmp-all" type="button" aria-pressed="true">Whole category</button>
+        <button id="cmp-age" type="button" aria-pressed="false">Age group</button>
+      </span>
+      <label class="upload" for="hr">Add heart-rate CSV</label>
+      <input id="hr" type="file" accept=".csv,text/csv" hidden>
+      <span id="status" class="status" aria-live="polite">Loading races…</span>
+    </div>
+  </section>
+
+  <main id="report" class="report"></main>
+
+  <footer>
+    Results come from the public Hyrox results via <a href="https://vmatei2.github.io/pyrox-client/">pyrox-client</a>, the latest two seasons, refreshed weekly.
+    Analysis from <a href="https://github.com/jermrox/hyrox-race-insights">Hyrox Race Insights</a>; results refresh weekly. Not endorsed by, associated with, or affiliated with Hyrox.
+  </footer>
+</div>
+<div id="tip" class="tip" hidden></div>
+
+<script>
+(() => {
+  const EVENTS = ["Run 1","SkiErg","Run 2","Sled Push","Run 3","Sled Pull","Run 4","Burpee Broad Jump","Run 5","RowErg","Run 6","Farmer's Carry","Run 7","Sandbag Lunges","Run 8","Wall Balls","Roxzone"];
+  const IS_RUN = EVENTS.map(e => e.startsWith("Run"));
+  const TIPS = {
+    "Run": "Add one threshold session a week (e.g. 4–6 × 1 km at goal pace) and practise running straight out of a station.",
+    "SkiErg": "Long, hip-driven pulls at a steady stroke rate. 4 × 500 m intervals build pacing.",
+    "Sled Push": "Low body angle and short, fast steps. Heavy pushes over short distances build leg drive.",
+    "Sled Pull": "Sit back and use your legs and body weight, not just your arms. Hand-over-hand rope work helps.",
+    "Burpee Broad Jump": "Find a rhythm you can hold without stopping. Step-up burpees save energy.",
+    "RowErg": "Legs first, hold about 26–30 strokes a minute, and use the row to bring your heart rate down.",
+    "Farmer's Carry": "Grip endurance is the limiter: heavy carries and dead hangs. Don't put the kettlebells down.",
+    "Sandbag Lunges": "Train walking lunges under fatigue; keep the bag high and the steps even.",
+    "Wall Balls": "Break sets before you fail (sets of 15–20) and train wall balls straight after a hard run.",
+    "Roxzone": "Free time. Rehearse transitions, learn the layout, and jog between stations instead of walking.",
+  };
+  const CAT_LABEL = { male: "Men", female: "Women", mixed: "Mixed" };
+  const DIV_LABEL = { open: "Open", pro: "Pro", doubles: "Doubles", pro_doubles: "Pro Doubles" };
+  const FLAGS = { USA:"🇺🇸", GBR:"🇬🇧", GER:"🇩🇪", SWE:"🇸🇪", AUS:"🇦🇺", CAN:"🇨🇦", NED:"🇳🇱", ESP:"🇪🇸", FRA:"🇫🇷", ITA:"🇮🇹", IRL:"🇮🇪", POL:"🇵🇱", SUI:"🇨🇭", AUT:"🇦🇹", BEL:"🇧🇪", DEN:"🇩🇰", NOR:"🇳🇴", FIN:"🇫🇮", NZL:"🇳🇿", RSA:"🇿🇦", MEX:"🇲🇽", BRA:"🇧🇷", ARG:"🇦🇷", HKG:"🇭🇰", SIN:"🇸🇬", JPN:"🇯🇵", KOR:"🇰🇷", CHN:"🇨🇳", THA:"🇹🇭", UAE:"🇦🇪", POR:"🇵🇹", CZE:"🇨🇿", HUN:"🇭🇺", ISR:"🇮🇱", IND:"🇮🇳", TUR:"🇹🇷", GRE:"🇬🇷", PHI:"🇵🇭", MAS:"🇲🇾", INA:"🇮🇩", TPE:"🇹🇼", CHI:"🇨🇱", COL:"🇨🇴", LUX:"🇱🇺", EST:"🇪🇪", LAT:"🇱🇻", LTU:"🇱🇹", ROU:"🇷🇴", UKR:"🇺🇦", SVK:"🇸🇰", SLO:"🇸🇮", CRO:"🇭🇷", SRB:"🇷🇸", ISL:"🇮🇸", KSA:"🇸🇦", QAT:"🇶🇦" };
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const fmt = sec => { if (sec == null) return "–"; sec = Math.round(sec); const h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s = sec%60; return h ? `${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}` : `${m}:${String(s).padStart(2,"0")}`; };
+  const fmtD = sec => { const sign = sec < 0 ? "−" : "+"; const a = Math.round(Math.abs(sec)); return a >= 60 ? `${sign}${Math.floor(a/60)}:${String(a%60).padStart(2,"0")}` : `${sign}${a}s`; };
+  const raceName = r => r.location.split("-").map(w => w[0].toUpperCase() + w.slice(1)).join(" ");
+  const flag = nat => (nat || "").split(",").map(n => FLAGS[n.trim().toUpperCase()] || "").join(" ").trim();
+
+  let index = [], raceData = null, rows = [], athlete = null, cmpAge = false, hr = null, example = false;
+  const cache = new Map();
+
+  // --- tooltip
+  const tip = $("tip");
+  document.addEventListener("pointermove", e => {
+    const t = e.target.closest?.("[data-tip]");
+    if (!t) { tip.hidden = true; return; }
+    tip.innerHTML = t.dataset.tip; tip.hidden = false;
+    const x = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+    const y = Math.min(e.clientY + 14, window.innerHeight - tip.offsetHeight - 8);
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  });
+
+  // --- loading
+  async function loadIndex() {
+    const res = await fetch("data/index.json");
+    index = await res.json();
+    const seasons = [...new Set(index.map(r => r.season))].sort((a, b) => b - a);
+    $("season").innerHTML = seasons.map(s => `<option value="${s}">Season ${s}</option>`).join("");
+    const start = index.find(r => r.id === "s8-stockholm-2025") || index[0];
+    $("season").value = start.season;
+    fillRaces(start.id);
+    await selectRace(start.id, "male|open", true);
+  }
+  function fillRaces(selectedId) {
+    const s = +$("season").value;
+    const list = index.filter(r => r.season === s);
+    const counts = {}; list.forEach(r => counts[r.location] = (counts[r.location] || 0) + 1);
+    $("race").innerHTML = list.map(r => `<option value="${r.id}">${esc(raceName(r))}${counts[r.location] > 1 ? ` (${r.year})` : ""}</option>`).join("");
+    if (selectedId) $("race").value = selectedId;
+  }
+  async function selectRace(id, preferCat, showExample) {
+    const meta = index.find(r => r.id === id);
+    $("status").textContent = `Loading ${raceName(meta)}…`;
+    if (!cache.has(id)) cache.set(id, await (await fetch(`data/${id}.json`)).json());
+    raceData = cache.get(id);
+    const order = ["male|open","female|open","male|pro","female|pro","male|doubles","female|doubles","mixed|doubles","male|pro_doubles","female|pro_doubles","mixed|pro_doubles"];
+    const keys = Object.keys(raceData).sort((a, b) => (order.indexOf(a) + 99) % 109 - (order.indexOf(b) + 99) % 109);
+    $("cat").innerHTML = keys.map(k => { const [g, d] = k.split("|"); return `<option value="${k}">${CAT_LABEL[g] || g} ${DIV_LABEL[d] || d} · ${raceData[k].length.toLocaleString()}</option>`; }).join("");
+    $("cat").value = keys.includes(preferCat) ? preferCat : keys[0];
+    selectCat(showExample);
+  }
+  function selectCat(showExample) {
+    rows = raceData[$("cat").value] || [];
+    $("status").textContent = `${rows.length.toLocaleString()} finishers loaded.`;
+    hr = null; $("hr").value = "";
+    if (showExample) {
+      const sorted = [...rows].sort((a, b) => a[3] - b[3]);
+      setAthlete(sorted[Math.floor(sorted.length / 2)], true);
+    } else {
+      athlete = null; $("name").value = ""; render();
+    }
+  }
+
+  // --- athlete search (word order doesn't matter)
+  const nameInput = $("name"), sugg = $("suggest");
+  let active = -1, matches = [];
+  function search(q) {
+    const words = q.toLowerCase().replace(/,/g, " ").split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    return rows.filter(r => { const h = r[0].toLowerCase().replace(/,/g, " "); return words.every(w => h.includes(w)); })
+      .sort((a, b) => a[3] - b[3]).slice(0, 40);
+  }
+  function showSuggest() {
+    matches = search(nameInput.value); active = -1;
+    if (!nameInput.value.trim()) { sugg.hidden = true; nameInput.setAttribute("aria-expanded", "false"); return; }
+    sugg.innerHTML = matches.length
+      ? matches.map((r, i) => `<button type="button" class="opt" role="option" data-i="${i}"><span>${esc(r[0])}</span><span class="num">${fmt(r[3])}${r[1] ? " · " + esc(r[1]) : ""}</span></button>`).join("")
+      : `<div class="opt" aria-disabled="true"><span>No athlete with that name in this category</span></div>`;
+    sugg.hidden = false; nameInput.setAttribute("aria-expanded", "true");
+  }
+  nameInput.addEventListener("input", showSuggest);
+  nameInput.addEventListener("focus", () => { if (example) { nameInput.select(); } });
+  nameInput.addEventListener("keydown", e => {
+    const opts = sugg.querySelectorAll(".opt[data-i]");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault(); if (!opts.length) return;
+      active = (active + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length;
+      opts.forEach((o, i) => o.setAttribute("aria-selected", i === active));
+    } else if (e.key === "Enter") {
+      e.preventDefault(); const pick = matches[active >= 0 ? active : 0]; if (pick) setAthlete(pick);
+    } else if (e.key === "Escape") { sugg.hidden = true; }
+  });
+  sugg.addEventListener("click", e => { const b = e.target.closest(".opt[data-i]"); if (b) setAthlete(matches[+b.dataset.i]); });
+  document.addEventListener("click", e => { if (!e.target.closest(".field.wide")) sugg.hidden = true; });
+
+  function setAthlete(r, isExample = false) {
+    athlete = r; example = isExample;
+    nameInput.value = r[0]; sugg.hidden = true; nameInput.setAttribute("aria-expanded", "false");
+    $("cmp-age").disabled = !r[2];
+    if (!r[2]) setCmp(false); else render();
+  }
+  function setCmp(age) {
+    cmpAge = age;
+    $("cmp-all").setAttribute("aria-pressed", !age); $("cmp-age").setAttribute("aria-pressed", age);
+    render();
+  }
+  $("cmp-all").onclick = () => setCmp(false);
+  $("cmp-age").onclick = () => setCmp(true);
+  $("season").onchange = () => { fillRaces(); selectRace($("race").value, $("cat").value, false); };
+  $("race").onchange = () => selectRace($("race").value, $("cat").value, false);
+  $("cat").onchange = () => selectCat(false);
+
+  // --- heart rate CSV
+  $("hr").onchange = async e => {
+    const file = e.target.files[0]; if (!file) return;
+    const text = await file.text();
+    const lines = text.trim().split(/\r?\n/);
+    const head = lines[0].split(",").map(h => h.trim().replace(/^"|"$/g, ""));
+    const ai = head.indexOf("Avg (count/min)"), mi = head.indexOf("Max (count/min)");
+    if (ai < 0 || mi < 0) { hr = { error: "That CSV needs the columns “Avg (count/min)” and “Max (count/min)”." }; render(); return; }
+    const avg = [], max = [];
+    lines.slice(1).forEach(l => { const c = l.split(","); const a = parseFloat(c[ai]), m = parseFloat(c[mi]); if (!isNaN(a) && !isNaN(m)) { avg.push(a); max.push(m); } });
+    hr = { avg, max, name: file.name }; render();
+  };
+
+  // --- analysis
+  function analyse() {
+    let field = rows;
+    if (cmpAge && athlete[2]) field = rows.filter(r => r[2] === athlete[2]);
+    const ev = EVENTS.map((name, i) => {
+      const times = field.map(r => r[4 + i]).filter(t => t != null).sort((a, b) => a - b);
+      const you = athlete[4 + i];
+      const avg = times.length ? times.reduce((a, b) => a + b, 0) / times.length : null;
+      if (you == null || avg == null) return null;
+      const faster = times.filter(t => t < you).length;
+      return { name, i, you, avg, best: times[0], delta: you - avg, pct: (you - avg) / avg * 100, beat: (times.length - faster - times.filter(t => t === you).length) / times.length * 100, below: faster / times.length * 100 };
+    }).filter(Boolean);
+    const totals = field.map(r => r[3]).sort((a, b) => a - b);
+    const place = totals.filter(t => t < athlete[3]).length + 1;
+    const avgTotal = totals.reduce((a, b) => a + b, 0) / totals.length;
+    return { field, ev, place, n: totals.length, avgTotal };
+  }
+
+  // --- charts (hand-drawn SVG, one linear scale each)
+  function divergingBars(ev) {
+    const rowH = 26, labelW = 150, w = 640, padR = 56, top = 4;
+    const h = top + ev.length * rowH + 30;
+    const maxAbs = Math.max(30, ...ev.map(e => Math.abs(e.delta)));
+    const step = niceStep(maxAbs * 1.3);
+    const lim = Math.ceil(maxAbs * 1.3 / step) * step;
+    const x0 = labelW, x1 = w - padR, zero = x0 + (x1 - x0) / 2;
+    const sx = v => zero + v / lim * (x1 - x0) / 2;
+    let g = "";
+    for (let t = -lim; t <= lim + 1e-9; t += step) {
+      g += `<line x1="${sx(t)}" x2="${sx(t)}" y1="${top}" y2="${h - 26}" stroke="var(--line)" ${t === 0 ? 'stroke="var(--neutral)"' : ""}/>`;
+      g += `<text x="${sx(t)}" y="${h - 10}" text-anchor="middle" class="num">${t === 0 ? "0" : (t > 0 ? "+" : "−") + Math.abs(t) + "s"}</text>`;
+    }
+    g += `<line x1="${zero}" x2="${zero}" y1="${top}" y2="${h - 26}" stroke="var(--neutral)" stroke-width="1.5"/>`;
+    ev.forEach((e, k) => {
+      const y = top + k * rowH + 5, bh = rowH - 10;
+      const xa = Math.min(sx(e.delta), zero), bw = Math.max(Math.abs(sx(e.delta) - zero), 2);
+      const color = e.delta < 0 ? "var(--faster)" : "var(--slower)";
+      const t = `<b>${esc(e.name)}</b><br>You ${fmt(e.you)} · field avg ${fmt(e.avg)}<br>${fmtD(e.delta)} (${e.pct > 0 ? "+" : ""}${e.pct.toFixed(1)}%)`;
+      g += `<g data-tip="${esc(t)}"><rect x="${labelW - 150}" y="${y - 5}" width="${w}" height="${rowH}" fill="transparent"/>`;
+      g += `<text x="${labelW - 10}" y="${y + bh - 3}" text-anchor="end" class="ev">${esc(e.name)}</text>`;
+      g += `<rect x="${xa}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="${color}"/>`;
+      const lx = e.delta < 0 ? xa - 6 : xa + bw + 6;
+      g += `<text x="${lx}" y="${y + bh - 3}" text-anchor="${e.delta < 0 ? "end" : "start"}" class="num">${fmtD(e.delta)}</text></g>`;
+    });
+    return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Seconds faster or slower than the field average for each event">${g}</svg>`;
+  }
+  function niceStep(max) { const raw = max / 3, p = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 5, 10].map(m => m * p).find(s => s >= raw); }
+
+  function momentum(ev) {
+    const w = 960, h = 300, l = 60, r = 16, t = 24, b = 70;
+    let run = 0; const pts = ev.map(e => (run += e.delta, { name: e.name, v: run }));
+    const maxAbs = Math.max(30, ...pts.map(p => Math.abs(p.v)));
+    const step = niceStep(maxAbs), lim = Math.ceil(maxAbs / step) * step;
+    const lo = Math.min(0, ...pts.map(p => p.v)) < 0 ? -lim : 0, hi = Math.max(0, ...pts.map(p => p.v)) > 0 ? lim : 0;
+    const top = lo === 0 && hi === 0 ? 1 : hi, bottom = lo;
+    // ahead (negative) is drawn upward
+    const sy = v => t + ( (v - bottom) / (top - bottom || 1) ) * (h - t - b);
+    const sx = k => l + k * (w - l - r) / (pts.length - 1);
+    let g = "";
+    for (let v = bottom; v <= top + 1e-9; v += step) {
+      g += `<line x1="${l}" x2="${w - r}" y1="${sy(v)}" y2="${sy(v)}" stroke="${v === 0 ? "var(--neutral)" : "var(--line)"}" ${v === 0 ? 'stroke-dasharray="4 4"' : ""}/>`;
+      g += `<text x="${l - 8}" y="${sy(v) + 4}" text-anchor="end" class="num">${v === 0 ? "0" : fmtD(v)}</text>`;
+    }
+    g += `<text x="${w - r}" y="${sy(0) - 6}" text-anchor="end">field average</text>`;
+    g += `<polyline fill="none" stroke="var(--fg)" stroke-width="2" points="${pts.map((p, k) => `${sx(k)},${sy(p.v)}`).join(" ")}"/>`;
+    pts.forEach((p, k) => {
+      const color = p.v < 0 ? "var(--faster)" : "var(--slower)";
+      const tp = `<b>After ${esc(p.name)}</b><br>${fmtD(p.v)} — ${p.v < 0 ? "ahead of" : "behind"} the average`;
+      g += `<g data-tip="${esc(tp)}"><rect x="${sx(k) - 18}" y="${t}" width="36" height="${h - t - b}" fill="transparent"/>`;
+      g += `<circle cx="${sx(k)}" cy="${sy(p.v)}" r="5" fill="${color}" stroke="var(--surface)" stroke-width="2"/></g>`;
+      g += `<text transform="translate(${sx(k) + 4},${h - b + 14}) rotate(-40)" text-anchor="end">${esc(p.name)}</text>`;
+    });
+    const last = pts[pts.length - 1];
+    g += `<text x="${sx(pts.length - 1)}" y="${sy(last.v) + (last.v < 0 ? -12 : 20)}" text-anchor="end" class="ev num" font-weight="600">${fmtD(last.v)}</text>`;
+    return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Running gap to the field average through the race">${g}</svg>`;
+  }
+
+  function placement(ev) {
+    const rowH = 26, labelW = 150, w = 640, padR = 48, top = 4, h = top + ev.length * rowH + 30;
+    const sx = v => labelW + v / 100 * (w - labelW - padR);
+    let g = "";
+    [0, 25, 50, 75, 100].forEach(v => {
+      g += `<line x1="${sx(v)}" x2="${sx(v)}" y1="${top}" y2="${h - 26}" stroke="${v === 50 ? "var(--neutral)" : "var(--line)"}" ${v === 50 ? 'stroke-dasharray="4 4"' : ""}/>`;
+      g += `<text x="${sx(v)}" y="${h - 10}" text-anchor="middle" class="num">${v}%</text>`;
+    });
+    ev.forEach((e, k) => {
+      const y = top + k * rowH + 5, bh = rowH - 10, color = e.beat >= 50 ? "var(--faster)" : "var(--slower)";
+      const t = `<b>${esc(e.name)}</b><br>Faster than ${e.beat.toFixed(0)}% of the field`;
+      g += `<g data-tip="${esc(t)}"><rect x="0" y="${y - 5}" width="${w}" height="${rowH}" fill="transparent"/>`;
+      g += `<text x="${labelW - 10}" y="${y + bh - 3}" text-anchor="end" class="ev">${esc(e.name)}</text>`;
+      g += `<rect x="${sx(0)}" y="${y}" width="${Math.max(sx(e.beat) - sx(0), 2)}" height="${bh}" rx="4" fill="${color}"/>`;
+      g += `<text x="${sx(e.beat) + 6}" y="${y + bh - 3}" class="num">${e.beat.toFixed(0)}%</text></g>`;
+    });
+    return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Share of the field beaten at each event">${g}</svg>`;
+  }
+
+  function heartRate(ev) {
+    if (!hr) return "";
+    if (hr.error) return `<section class="panel"><h2>Heart rate by event</h2><p class="sub">${esc(hr.error)}</p></section>`;
+    let cum = 0; const data = [];
+    EVENTS.forEach((name, i) => {
+      const t = athlete[4 + i]; if (t == null) return;
+      const s = Math.floor(cum / 60), e2 = Math.floor((cum + t) / 60); cum += t;
+      if (s >= hr.avg.length || e2 > hr.avg.length) return;
+      const a = hr.avg.slice(s, Math.max(e2, s + 1)), m = hr.max.slice(s, Math.max(e2, s + 1));
+      if (a.length) data.push({ name, avg: a.reduce((x, y) => x + y, 0) / a.length, peak: Math.max(...m) });
+    });
+    if (!data.length) return `<section class="panel"><h2>Heart rate by event</h2><p class="sub">${esc(hr.name)} is shorter than the race, so it couldn't be matched to events. It should start when the race starts, one row per minute.</p></section>`;
+    const w = 720, h = 260, l = 44, r = 12, t = 12, b = 64;
+    const top = Math.ceil(Math.max(...data.map(d => d.peak)) / 20) * 20;
+    const sy = v => h - b - v / top * (h - t - b);
+    const bw = (w - l - r) / data.length;
+    let g = "";
+    for (let v = 0; v <= top; v += 40) g += `<line x1="${l}" x2="${w - r}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)"/><text x="${l - 8}" y="${sy(v) + 4}" text-anchor="end" class="num">${v}</text>`;
+    data.forEach((d, k) => {
+      const x = l + k * bw, cx = x + bw / 2;
+      const tp = `<b>${esc(d.name)}</b><br>Average ${d.avg.toFixed(0)} bpm · peak ${d.peak.toFixed(0)} bpm`;
+      g += `<g data-tip="${esc(tp)}"><rect x="${x}" y="${t}" width="${bw}" height="${h - t - b}" fill="transparent"/>`;
+      g += `<rect x="${x + bw * 0.2}" y="${sy(d.avg)}" width="${bw * 0.6}" height="${sy(0) - sy(d.avg)}" rx="4" fill="var(--faster)"/>`;
+      g += `<rect x="${cx - 5}" y="${sy(d.peak) - 5}" width="10" height="10" transform="rotate(45 ${cx} ${sy(d.peak)})" fill="var(--slower)" stroke="var(--surface)" stroke-width="2"/></g>`;
+      g += `<text transform="translate(${cx + 4},${h - b + 14}) rotate(-40)" text-anchor="end">${esc(d.name)}</text>`;
+    });
+    return `<section class="panel"><h2>Heart rate by event</h2><p class="sub">From ${esc(hr.name)}. Bars show the average, diamonds the peak.</p>
+      <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Average and peak heart rate per event">${g}</svg>
+      <div class="legend"><span><i class="sw" style="background:var(--faster)"></i>Average bpm</span><span><i class="sw" style="background:var(--slower)"></i>Peak bpm</span></div></section>`;
+  }
+
+  // --- render
+  function render() {
+    const out = $("report");
+    if (!athlete) { out.innerHTML = `<section class="panel"><h2>Find your result</h2><p class="sub" style="margin:4px 0 0">Type your name in the Athlete box above. First or last name works, in any order.</p></section>`; return; }
+    const A = analyse();
+    if (!A.ev.length) { out.innerHTML = `<section class="panel"><h2>No splits recorded</h2><p class="sub">This result has no event splits to compare.</p></section>`; return; }
+    const meta = index.find(r => r.id === $("race").value);
+    const [g, d] = $("cat").value.split("|");
+    const fieldLabel = cmpAge ? `age group ${athlete[2]}` : `${CAT_LABEL[g] || g} ${DIV_LABEL[d] || d}`;
+    const net = A.ev.reduce((s, e) => s + e.delta, 0);
+    const topPct = A.place / A.n * 100;
+    const sum = f => A.ev.filter(f).reduce((s, e) => s + e.delta, 0);
+    const runs = sum(e => IS_RUN[e.i]), stations = sum(e => !IS_RUN[e.i] && e.name !== "Roxzone"), rox = sum(e => e.name === "Roxzone");
+    const splitTile = (label, v) => `<div class="split" style="border-left-color:${v < 0 ? "var(--faster)" : "var(--slower)"}"><div class="label">${label}</div><div class="v num">${v < 0 ? "✓" : "✗"} ${fmtD(v)}</div><div class="n">${v < 0 ? "faster" : "slower"} than average</div></div>`;
+
+    const losses = A.ev.filter(e => e.delta > 0).sort((a, b) => b.delta - a.delta).slice(0, 3);
+    let oppIntro = "", opps;
+    if (losses.length) opps = losses.map(e => ({ name: e.name, val: `${fmtD(e.delta)} (+${e.pct.toFixed(1)}%)`, cls: "s" }));
+    else {
+      oppIntro = `<p class="note">You beat the average on every event, so these are your relatively weakest events by placement.</p>`;
+      opps = [...A.ev].sort((a, b) => a.beat - b.beat).slice(0, 3).map(e => ({ name: e.name, val: `beat ${e.beat.toFixed(0)}%`, cls: "" }));
+    }
+    const tipFor = n => TIPS[n.startsWith("Run") ? "Run" : n] || "";
+
+    out.innerHTML = `
+      <div class="stack">
+        <div class="who">
+          <h2 style="font-size:26px">${flag(athlete[1])} ${esc(athlete[0])}</h2>
+          ${example ? `<span class="chip">Example: middle of the field</span>` : ""}
+          <span class="status">${esc(raceName(meta))} ${meta.year} · Season ${meta.season} · compared with ${esc(fieldLabel)} (${A.n.toLocaleString()} finishers)</span>
+        </div>
+        <div class="kpis">
+          <div class="panel kpi"><div class="label">Finish time</div><div class="v num">${fmt(athlete[3])}</div><div class="n num">Field average ${fmt(A.avgTotal)}</div></div>
+          <div class="panel kpi"><div class="label">Place</div><div class="v num">${A.place.toLocaleString()} <span style="font-size:16px;color:var(--muted)">/ ${A.n.toLocaleString()}</span></div><div class="n">in ${esc(fieldLabel)}</div></div>
+          <div class="panel kpi"><div class="label">Top</div><div class="v num">${topPct < 1 ? "<1" : topPct.toFixed(0)}%</div><div class="n">of finishers</div></div>
+          <div class="panel kpi"><div class="label">Splits vs average</div><div class="v num" style="color:${net < 0 ? "var(--faster)" : "var(--slower)"}">${fmtD(net)}</div><div class="n">${net < 0 ? "faster" : "slower"} across all events</div></div>
+        </div>
+        <div class="grid2">
+          <section class="panel"><h2>Where you gained and lost time</h2><p class="sub">Each event against the field average, in race order. Blue is faster, red is slower.</p>${divergingBars(A.ev)}</section>
+          <div class="stack">
+            <section class="panel"><h2>Runs vs stations</h2><p class="sub">Where your overall gap comes from.</p>
+              <div class="splits3">${splitTile("8 × 1 km runs", runs)}${splitTile("8 stations", stations)}${splitTile("Roxzone", rox)}</div></section>
+            <section class="panel"><h2>Biggest opportunities</h2><p class="sub">Where the most time is up for grabs, with a training pointer for each.</p>${oppIntro}
+              <ol class="opps">${opps.map((o, k) => `<li><div class="opp-head"><span>${k + 1}. ${esc(o.name)}</span><span class="num" style="color:${o.cls === "s" ? "var(--slower)" : "var(--fg)"}">${o.val}</span></div><div class="opp-tip">${esc(tipFor(o.name))}</div></li>`).join("")}</ol></section>
+          </div>
+        </div>
+        <section class="panel"><h2>Race momentum</h2><p class="sub">Your running gap to the field average as the race unfolds. Higher is further ahead.</p>${momentum(A.ev)}</section>
+        <div class="grid2">
+          <section class="panel"><h2>Placement per event</h2><p class="sub">How much of the field you beat at each event. The dotted line is the middle of the field.</p>${placement(A.ev)}</section>
+          <section class="panel"><h2>All splits</h2><p class="sub">Your time, the field average and the fastest split for every event.</p>
+            <div class="tablewrap"><table><thead><tr><th>Event</th><th>You</th><th>Avg</th><th>Fastest</th><th>Delta</th></tr></thead><tbody>
+            ${A.ev.map(e => `<tr><td>${esc(e.name)}</td><td>${fmt(e.you)}</td><td>${fmt(e.avg)}</td><td>${fmt(e.best)}</td><td class="${e.delta < 0 ? "f" : "s"}">${fmtD(e.delta)}</td></tr>`).join("")}
+            </tbody></table></div></section>
+        </div>
+        ${heartRate(A.ev)}
+      </div>`;
+    // Let the site layer (accounts) know which result is on screen.
+    window.currentRace = { race_id: meta.id, race_label: `${raceName(meta)} ${meta.year}`, category: ($("cat").selectedOptions[0]?.text || $("cat").value).split(" · ")[0], athlete_name: athlete[0], total_seconds: athlete[3],
+      splits: Object.fromEntries(EVENTS.map((e, i) => [e, athlete[4 + i]])) , example };
+    document.dispatchEvent(new CustomEvent("race:render"));
+  }
+
+  loadIndex().catch(() => { $("status").textContent = "The race list couldn't be loaded. Reload the page to try again."; });
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>window.SITE = {"brand": "HYROX RDU", "tagline": "Find your HYROX club in the Triangle", "domain": "hyroxrdu.com", "supabaseUrl": "", "supabaseAnonKey": "", "tiles": true, "raceUrl": "race/", "pageSuffix": "", "gaId": "", "gscVerification": ""};</script>
+<script src="../assets/rdu.js"></script>
+<script>
+document.addEventListener("race:render", () => {
+  const who = document.querySelector("#report .who"); const r = window.currentRace;
+  if (!who || !r || !window.RDU || !RDU.connected()) return;
+  const b = document.createElement("button"); b.type = "button"; b.className = "savebtn"; b.textContent = r.example ? "Save a result to my account" : "Save to my account";
+  b.disabled = !!r.example; if (r.example) b.title = "Search your own name first";
+  b.onclick = async () => {
+    const u = await RDU.user();
+    if (!u) { location.href = "../account/?next=" + encodeURIComponent("race/"); return; }
+    const { example, ...row } = r; const { error } = await RDU.saveRace(row);
+    b.textContent = error ? "Couldn't save. Try again" : "Saved to your account";
+  };
+  who.appendChild(b);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+ "_note": "Upcoming official HYROX races. Kept by hand from the official event pages (hyrox.com's terms forbid automated scraping). Fields: name, city (must be a key in CITIES in tools/crawl_news.py), start/end as YYYY-MM-DD, url to the official event page.",
+ "races": [
+  {
+   "name": "Centr HYROX Anaheim",
+   "city": "Anaheim",
+   "start": "2026-12-03",
+   "end": "2026-12-06",
+   "url": "https://hyrox.com/event/hyrox-anaheim-26-27/"
+  },
+  {
+   "name": "HYROX Nashville",
+   "city": "Nashville",
+   "start": "2026-12-09",
+   "end": "2026-12-13",
+   "url": "https://hyrox.com/event/hyrox-nashville/"
+  },
+  {
+   "name": "HYROX Vancouver",
+   "city": "Vancouver",
+   "start": "2026-12-17",
+   "end": "2026-12-20",
+   "url": "https://hyrox.com/event/hyrox-vancouver/"
+  },
+  {
+   "name": "Creapure HYROX Chicago",
+   "city": "Chicago",
+   "start": "2027-02-11",
+   "end": "2027-02-15",
+   "url": "https://hyrox.com/event/hyrox-chicago-26-27/"
+  },
+  {
+   "name": "HYROX Cancun",
+   "city": "Cancun",
+   "start": "2027-02-18",
+   "end": "2027-02-21",
+   "url": "https://hyrox.com/event/hyrox-cancun/"
+  },
+  {
+   "name": "InBody HYROX Phoenix",
+   "city": "Phoenix",
+   "start": "2027-02-25",
+   "end": "2027-02-28",
+   "url": "https://hyrox.com/event/inbody-hyrox-phoenix-26-27/"
+  },
+  {
+   "name": "myfitnesspal HYROX Las Vegas",
+   "city": "Las Vegas",
+   "start": "2027-03-12",
+   "end": "2027-03-14",
+   "url": "https://hyrox.com/event/hyrox-las-vegas-26-27/"
+  },
+  {
+   "name": "HYROX Guadalajara",
+   "city": "Guadalajara",
+   "start": "2027-03-19",
+   "end": "2027-03-21",
+   "url": "https://hyrox.com/event/hyrox-guadalajara/"
+  },
+  {
+   "name": "Sweatpals HYROX Miami Beach",
+   "city": "Miami",
+   "start": "2027-03-26",
+   "end": "2027-03-28",
+   "url": "https://hyrox.com/event/sweat-pals-hyrox-miami-beach-26-27/"
+  },
+  {
+   "name": "Academy HYROX Houston",
+   "city": "Houston",
+   "start": "2027-04-01",
+   "end": "2027-04-04",
+   "url": "https://hyrox.com/event/hyrox-houston-26-27/"
+  },
+  {
+   "name": "HYROX Monterrey",
+   "city": "Monterrey",
+   "start": "2027-04-16",
+   "end": "2027-04-18",
+   "url": "https://hyrox.com/event/hyrox-monterrey/"
+  },
+  {
+   "name": "BIOTHERM HYROX Ottawa",
+   "city": "Ottawa",
+   "start": "2027-04-21",
+   "end": "2027-04-25",
+   "url": "https://hyrox.com/event/hyrox-ottawa-26-27/"
+  },
+  {
+   "name": "Factor_ HYROX Atlanta",
+   "city": "Atlanta",
+   "start": "2027-04-23",
+   "end": "2027-04-25",
+   "url": "https://hyrox.com/event/factor_-hyrox-atlanta/"
+  },
+  {
+   "name": "HYROX Minneapolis",
+   "city": "Minneapolis",
+   "start": "2027-05-07",
+   "end": "2027-05-09",
+   "url": "https://hyrox.com/event/hyrox-minneapolis-26-27/"
+  },
+  {
+   "name": "E\u014dS Fitness HYROX San Diego",
+   "city": "San Diego",
+   "start": "2027-05-13",
+   "end": "2027-05-16",
+   "url": "https://hyrox.com/event/hyrox-san-diego-26-27/"
+  },
+  {
+   "name": "The Feed HYROX Portland",
+   "city": "Portland",
+   "start": "2027-05-21",
+   "end": "2027-05-23",
+   "url": "https://hyrox.com/event/hyrox-portland-26-27/"
+  }
+ ]
+}

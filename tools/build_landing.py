@@ -1,4 +1,4 @@
-"""Landing pages and shared interactions for HYROX RDU.
+"""Landing pages and shared interactions for HYROX NC.
 
   /start/        club matcher: 3 questions, the 3 best-fitting clubs
   /free-trials/  every club with a free class, trial, drop-in or intro offer, filterable by city
@@ -164,7 +164,7 @@ def start_page(gyms, bench, root, suffix):
   }));
 })();
 </script>"""
-    return page("HYROX club matcher · Find the right HYROX gym in NC in 3 questions · HYROX RDU",
+    return page("HYROX club matcher · Find the right HYROX gym in NC in 3 questions · HYROX NC",
                 "Answer three questions and get the three North Carolina HYROX Training Clubs that best match your city, schedule and what matters to you: free trials, HYROX classes, beginner-friendly or published prices.",
                 "start/", root, suffix, body, script, "start")
 
@@ -201,7 +201,7 @@ document.querySelector(".filters2").addEventListener("click", e => {
 });
 if (location.hash) { const c = decodeURIComponent(location.hash.slice(1)); const b = [...document.querySelectorAll(".filters2 [data-city]")].find(x => x.dataset.city === c); if (b) b.click(); }
 </script>"""
-    return page(f"Free HYROX classes and intro offers in NC · {len(rows)} clubs · HYROX RDU",
+    return page(f"Free HYROX classes and intro offers in NC · {len(rows)} clubs · HYROX NC",
                 f"{len(rows)} HYROX Training Clubs in North Carolina with a free first class, trial, drop-in or intro offer. Raleigh, Durham, Chapel Hill, Charlotte and more.",
                 "free-trials/", root, suffix, body, script, "trials")
 
@@ -265,7 +265,7 @@ def calculator_page(bench, root, suffix):
   else load("mid");
 })();
 </script>"""
-    return page("HYROX finish-time calculator · Based on real race splits · HYROX RDU",
+    return page("HYROX finish-time calculator · Based on real race splits · HYROX NC",
                 "Estimate your HYROX finish time from your run pace and station times, and see how it compares with real open-division finishers.",
                 "calculator/", root, suffix, body, script, "calc")
 
@@ -276,7 +276,7 @@ def gyms_page(gyms, root, suffix):
 <section class="hero2">
   <div class="eyebrow">For HYROX Training Clubs</div>
   <h1>Turn searches into members</h1>
-  <p class="lede">Athletes across North Carolina use HYROX RDU to compare clubs, find intro offers and book a first class. Your club already has a page. Claim it to control what they see and to know what it's doing for you.</p>
+  <p class="lede">Athletes across North Carolina use HYROX NC to compare clubs, find intro offers and book a first class. Your club already has a page. Claim it to control what they see and to know what it's doing for you.</p>
   <div class="btnrow"><a class="pillbtn accent" href="{root}owners/{suffix}">Claim your club, free</a><a class="pillbtn ghost" href="#featured">Get featured</a></div>
 </section>
 <section class="feat3">
@@ -292,13 +292,13 @@ def gyms_page(gyms, root, suffix):
   </div>
 </section>
 <section class="faq2" aria-labelledby="gfaq"><h2 id="gfaq">Questions from gym owners</h2>
-  <details><summary>Is HYROX RDU part of HYROX?</summary><p>No. HYROX RDU is an independent community guide. Only official HYROX Training Clubs are listed, and we link to your official HYROX listing.</p></details>
+  <details><summary>Is HYROX NC part of HYROX?</summary><p>No. HYROX NC is an independent community guide. Only official HYROX Training Clubs are listed, and we link to your official HYROX listing.</p></details>
   <details><summary>Where does my current listing come from?</summary><p>Your address, contact details and hours come from your public HYROX Training Club listing. Prices, offers and links come from your own website. {n_links} clubs already have their booking, trial or HYROX class pages linked.</p></details>
   <details><summary>How do you verify owners?</summary><p>Sign in with your work email, tell us your role and how we can confirm it. We check and approve claims, usually within two business days.</p></details>
   <details><summary>Can I remove my listing?</summary><p>Yes. Ask from the portal and we'll take it down or correct it.</p></details>
 </section>"""
-    return page("For gym owners · Claim your HYROX Training Club listing · HYROX RDU",
-                "Claim your club's page on HYROX RDU: publish prices and offers, see listing views and clicks, answer athletes' questions, and get featured.",
+    return page("For gym owners · Claim your HYROX Training Club listing · HYROX NC",
+                "Claim your club's page on HYROX NC: publish prices and offers, see listing views and clicks, answer athletes' questions, and get featured.",
                 "for-gyms/", root, suffix, body, "", "gyms")
 
 
@@ -341,7 +341,7 @@ def compare_page(root, suffix):
   });
 })();
 </script>"""
-    return page("Compare HYROX clubs side by side · HYROX RDU", "Compare up to three HYROX Training Clubs in North Carolina: offers, prices, HYROX classes, trials, hours and amenities.",
+    return page("Compare HYROX clubs side by side · HYROX NC", "Compare up to three HYROX Training Clubs in North Carolina: offers, prices, HYROX classes, trials, hours and amenities.",
                 "compare/", root, suffix, body, script, "compare")
 
 
@@ -359,7 +359,7 @@ def build(site_dir, head, bench_path, root="../", suffix="", domain="hyroxnc.com
     for k, html in pages.items():
         path = os.path.join(site_dir, k, "index.html")
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        h = head.replace('<meta property="og:title" content="HYROX RDU">', f'<meta property="og:title" content="{e(titles[k])} · HYROX RDU">')
+        h = head.replace('<meta property="og:title" content="HYROX NC">', f'<meta property="og:title" content="{e(titles[k])} · HYROX NC">')
         open(path, "w", encoding="utf-8").write(h + html + "\n</body>\n</html>\n")
     sm = os.path.join(site_dir, "sitemap.xml")
     if os.path.exists(sm):

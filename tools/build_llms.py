@@ -16,11 +16,11 @@ def build(site_dir, domain="hyroxnc.com"):
     gyms, asof = sorted(data["gyms"], key=lambda g: (g["city"], g["name"])), data["asOf"]
     u = lambda p: f"https://{domain}/{p}"
     cities = sorted({g["city"] for g in gyms})
-    head = f"""# HYROX RDU
+    head = f"""# HYROX NC
 
 > The independent index of every official HYROX Training Club in North Carolina: {len(gyms)} clubs in {len(cities)} cities, with addresses, club types, opening hours, intro offers, free trials, HYROX class pages and membership prices checked against each club's own website. Updated {asof}.
 
-HYROX RDU is an independent community guide and is not affiliated with HYROX. Club locations come from the public HYROX Training Club finder; prices are shown only after a person has checked them on the club's own pricing page, with the date checked.
+HYROX NC is an independent community guide and is not affiliated with HYROX. Club locations come from the public HYROX Training Club finder; prices are shown only after a person has checked them on the club's own pricing page, with the date checked.
 """
     short = head + f"""
 ## Key pages

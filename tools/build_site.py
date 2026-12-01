@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE_DIR = os.path.join(HERE, "..", "site")
 
 SITE = {
-    "brand": "HYROX RDU",
+    "brand": "HYROX NC",
     "tagline": "Find your HYROX club in the Triangle",
     "domain": os.environ.get("SITE_DOMAIN", "hyroxnc.com"),   # the live custom domain set in GitHub Pages
     # Supabase project (Settings → API). The anon key is designed to be public; Row Level Security protects the data.
@@ -35,7 +35,7 @@ HEAD = """<!doctype html>
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="__FAVICON__">
 <link rel="apple-touch-icon" href="__TOUCH__">
-<meta property="og:title" content="HYROX RDU">
+<meta property="og:title" content="HYROX NC">
 <meta property="og:description" content="The North Carolina HYROX club index: every official HYROX Training Club with verified membership prices, intro offers, hours and booking links.">
 <meta property="og:image" content="https://__DOMAIN__/brand/og-image.png">
 <meta property="og:type" content="website">
@@ -60,8 +60,8 @@ if SITE.get("gaId"):
                'window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag("js",new Date());'
                f'gtag("config","{_ga}",{{allow_google_signals:false,allow_ad_personalization_signals:false}});}})();</script>\n')
 HEAD = HEAD.replace("__EXTRA_HEAD__", _extra).replace("__DOMAIN__", SITE["domain"])
-HEAD = HEAD.replace("__FAVICON__", _data_uri(os.path.join(HERE, "brand", "hyroxrdu-favicon.svg"), "image/svg+xml")) \
-           .replace("__TOUCH__", _data_uri(os.path.join(HERE, "brand", "hyroxrdu-icon-180.png"), "image/png"))
+HEAD = HEAD.replace("__FAVICON__", _data_uri(os.path.join(HERE, "brand", "hyroxnc-icon-64.png"), "image/png")) \
+           .replace("__TOUCH__", _data_uri(os.path.join(HERE, "brand", "hyroxnc-icon-180.png"), "image/png"))
 
 
 def read(name):
@@ -163,7 +163,7 @@ race = race.replace("h1, h2, h3 { font-family: var(--font-display); text-wrap: b
                     ".sitebar .s i { background: #0b7a55; border-radius: 1px; } .sitebar .s i:nth-child(even) { background: var(--fg); }\n"
                     ".sitebar nav { margin-left: auto; display: flex; gap: 14px; }")
 race = race.replace('<div class="wrap">\n  <header>',
-                    f'<div class="wrap">\n  <div class="sitebar"><a class="b" href="../"><img src="../brand/hyroxrdu-wordmark-on-dark-800.png" alt="{SITE["brand"]}" width="800" height="95" style="height:30px;width:auto;display:block"></a>'
+                    f'<div class="wrap">\n  <div class="sitebar"><a class="b" href="../"><img src="../brand/hyroxnc-wordmark-on-dark-800.png" alt="{SITE["brand"]}" width="800" height="100" style="height:30px;width:auto;display:block"></a>'
                     '<nav><a href="../">Club finder</a><a href="./" aria-current="page">Race analyser</a></nav></div>\n  <header>', 1)
 race = race.replace("Analysis from <a href=\"https://github.com/jermrox/hyrox-race-insights\">Hyrox Race Insights</a>.",
                     "Analysis from <a href=\"https://github.com/jermrox/hyrox-race-insights\">Hyrox Race Insights</a>; results refresh weekly.")
@@ -174,15 +174,15 @@ race = race.replace('<a href="./" aria-current="page">Race analyser</a></nav>', 
 write(os.path.join(SITE_DIR, "race", "index.html"), HEAD + race + SAVE_JS + FOOT)
 # Web app manifest and a 404 page (GitHub Pages serves /404.html for any missing path)
 write(os.path.join(SITE_DIR, "manifest.webmanifest"), json.dumps({
-    "name": "HYROX RDU", "short_name": "HYROX RDU", "description": "The North Carolina HYROX club index",
+    "name": "HYROX NC", "short_name": "HYROX NC", "description": "The North Carolina HYROX club index",
     "start_url": "/", "display": "standalone", "background_color": "#0d0c11", "theme_color": "#0d0c11",
-    "icons": [{"src": "/brand/hyroxrdu-icon-180.png", "sizes": "180x180", "type": "image/png"},
-              {"src": "/brand/hyroxrdu-icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1))
-NOT_FOUND = """<title>Page not found · HYROX RDU</title>
+    "icons": [{"src": "/brand/hyroxnc-icon-180.png", "sizes": "180x180", "type": "image/png"},
+              {"src": "/brand/hyroxnc-icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1))
+NOT_FOUND = """<title>Page not found · HYROX NC</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
-<header class="topnav gut"><nav class="navpill wrap" aria-label="Main"><a class="brand" href="/"><img src="/brand/hyroxrdu-wordmark-on-light-800.png" alt="HYROX RDU home" width="800" height="95" style="height:28px;width:auto;display:block"></a>
+<header class="topnav gut"><nav class="navpill wrap" aria-label="Main"><a class="brand" href="/"><img src="/brand/hyroxnc-wordmark-on-light-800.png" alt="HYROX NC home" width="800" height="100" style="height:28px;width:auto;display:block"></a>
 <div class="navlinks"><a href="/clubs/">All clubs</a><a href="/insights/">Index</a></div></nav></header>
 <main class="gut"><div class="wrap" style="display:grid;gap:18px;padding-block:40px">
 <div class="eyebrow">404</div><h1>That page isn't here</h1>

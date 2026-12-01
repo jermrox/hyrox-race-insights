@@ -175,13 +175,13 @@ FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com">
 def nav(root, suffix, current=""):
     cur = lambda k: ' aria-current="page"' if k == current else ""
     return f"""<header class="topnav gut"><nav class="navpill wrap" aria-label="Main">
-  <a class="brand" href="{root}"><img src="{root}brand/hyroxrdu-wordmark-on-light-800.png" alt="HYROX RDU home" width="800" height="95" style="height:28px;width:auto;display:block"></a>
+  <a class="brand" href="{root}"><img src="{root}brand/hyroxnc-wordmark-on-light-800.png" alt="HYROX NC home" width="800" height="100" style="height:28px;width:auto;display:block"></a>
   <form class="sitesearch" role="search" data-base="{root}" data-suffix="{suffix}"><input type="search" placeholder="Search clubs or cities" aria-label="Search clubs or cities" autocomplete="off" aria-expanded="false"><div class="sresults" role="listbox" hidden></div></form>
   <div class="navlinks"><a href="{root}insights/{suffix}"{cur("insights")}>Index</a><a href="{root}#clubs">Map</a><a href="{root}clubs/{suffix}"{cur("dir")}>All clubs</a><a href="{root}blog/{suffix}"{cur("blog")}>Blog</a><a href="{root}account/{suffix}">Account</a></div>
 </nav></header>"""
 
 
-FOOTER = """<footer class="gut"><div class="wrap">HYROX RDU is an independent community guide and is not affiliated with HYROX. Club details come from the official HYROX finder and each club's own website. <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></div></footer>
+FOOTER = """<footer class="gut"><div class="wrap">HYROX NC is an independent community guide and is not affiliated with HYROX. Club details come from the official HYROX finder and each club's own website. <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></div></footer>
 <div class="toast" id="toast" role="status" hidden></div>"""
 
 
@@ -296,7 +296,7 @@ def club_page(g, gyms, asof, root, suffix, config):
     meta = f'{g["name"]} is an official HYROX Training Club in {g["city"]}, NC. Address, phone, hours, prices, HYROX classes and links.{deal}'
     data = {k: g.get(k) for k in ("id", "name", "phone", "email", "website", "bookingUrl", "hours", "deals", "prices", "description", "instagram", "links")}
 
-    return f"""<title>{e(g["name"])} · HYROX gym in {e(g["city"])}, NC · HYROX RDU</title>
+    return f"""<title>{e(g["name"])} · HYROX gym in {e(g["city"])}, NC · HYROX NC</title>
 <meta name="description" content="{e(meta[:300])}">
 <link rel="canonical" href="https://{DOMAIN}/clubs/{s}/">
 {FONTS}
@@ -369,7 +369,7 @@ def city_page(city, gyms, root, suffix, config):
     facts = f'<p class="muted" style="margin:0;font-size:14px">{facts} <span style="font-size:12px">Population: {e(C["source"])}.</span></p>' if facts else ""
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": f"HYROX gyms in {city}, NC",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"https://{DOMAIN}/clubs/{slug(g['name'])}/", "name": g["name"]} for i, g in enumerate(here)]}
-    return f"""<title>HYROX gyms in {e(city)}, NC · {n} official clubs · HYROX RDU</title>
+    return f"""<title>HYROX gyms in {e(city)}, NC · {n} official clubs · HYROX NC</title>
 <meta name="description" content="Every official HYROX Training Club in {e(city)}, NC: {n} club{"s" if n != 1 else ""} with intro deals, prices, hours, HYROX classes and links to book.">
 <link rel="canonical" href="https://{DOMAIN}/cities/{s}/">
 {FONTS}
@@ -408,7 +408,7 @@ def directory_page(gyms, root, suffix, config):
         f'<section class="dir" data-city="{e(c.lower())}"><h2 id="{slug(c)}"><a href="{root}cities/{slug(c)}/{suffix}" style="text-decoration:none">{e(c)}</a> <span class="muted" style="font-size:22px">{len(cities[c])}</span></h2><ul class="dirlist">'
         + "".join(f'<li data-q="{e((x["name"] + " " + x["city"] + " " + (x.get("zip") or "") + " " + x["county"]).lower())}"><a href="{root}clubs/{slug(x["name"])}/{suffix}"><b>{e(x["name"])}</b><span>{e(x["street"])}</span>{f"<span class=d>{e(x['deals'][0]['text'][:80])}</span>" if x["deals"] else ""}</a></li>' for x in cities[c])
         + "</ul></section>" for c in order)
-    return f"""<title>Every HYROX gym in North Carolina · {len(gyms)} official clubs · HYROX RDU</title>
+    return f"""<title>Every HYROX gym in North Carolina · {len(gyms)} official clubs · HYROX NC</title>
 <meta name="description" content="The full list of {len(gyms)} official HYROX Training Clubs in North Carolina, by city: Raleigh, Durham, Chapel Hill, Charlotte, Wilmington and more.">
 <link rel="canonical" href="https://{DOMAIN}/clubs/">
 {FONTS}
@@ -470,13 +470,13 @@ def build(site_dir, head, config="", root="../../", suffix="", domain="hyroxnc.c
     def out(rel, text, title=None):
         h = head
         if title:
-            h = h.replace('<meta property="og:title" content="HYROX RDU">', f'<meta property="og:title" content="{e(title)}">')
+            h = h.replace('<meta property="og:title" content="HYROX NC">', f'<meta property="og:title" content="{e(title)}">')
         path = os.path.join(site_dir, rel)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, "w", encoding="utf-8").write(h + text + "\n</body>\n</html>\n")
 
     for g in gyms:
-        out(f"clubs/{slug(g['name'])}/index.html", club_page(g, gyms, data["asOf"], root, suffix, config), f"{g['name']} · HYROX RDU")
+        out(f"clubs/{slug(g['name'])}/index.html", club_page(g, gyms, data["asOf"], root, suffix, config), f"{g['name']} · HYROX NC")
     cities = sorted({g["city"] for g in gyms})
     for c in cities:
         out(f"cities/{slug(c)}/index.html", city_page(c, gyms, root, suffix, config), f"HYROX gyms in {c}, NC")
@@ -587,7 +587,7 @@ def blog_index(posts, news, gyms, root, suffix):
     drive = [r for r in news.get("races", []) if r["band"] == "drive"]
     other = [r for r in news.get("races", []) if r["band"] != "drive"]
     cards = "".join(f'<a class="pcard" href="{root}blog/{p["slug"]}/{suffix}"><span class="meta">{fmt_day(p["date"])}{" · " + e(p["tag"]) if p.get("tag") else ""}</span><h3>{e(p["title"])}</h3><p>{e(p.get("summary", ""))}</p><span class="more" style="font-weight:800">Read →</span></a>' for p in posts)
-    return f"""<title>HYROX RDU Blog · HYROX news, races and club updates for North Carolina</title>
+    return f"""<title>HYROX NC Blog · HYROX news, races and club updates for North Carolina</title>
 <meta name="description" content="HYROX news for Raleigh, Durham and North Carolina: races you can drive to, new club deals, and HYROX posts from NC clubs.">
 <link rel="canonical" href="https://{DOMAIN}/blog/">
 {FONTS}
@@ -598,7 +598,7 @@ def blog_index(posts, news, gyms, root, suffix):
 
 <main class="gut"><div class="wrap" style="display:grid;gap:30px">
   <section class="clubhero">
-    <div class="eyebrow">The HYROX RDU blog</div>
+    <div class="eyebrow">The HYROX NC blog</div>
     <h1>HYROX news for North Carolina</h1>
     <p class="lede">Races you can drive to, new deals at Triangle clubs, and what NC HYROX clubs are posting. Updated every week{f" · last crawl {fmt_day(news['asOf'])}" if news.get("asOf") else ""}.</p>
   </section>
@@ -622,9 +622,9 @@ def blog_index(posts, news, gyms, root, suffix):
 def blog_post(p, news, gyms, root, suffix):
     drive = [r for r in news.get("races", []) if r["band"] == "drive"][:4]
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": p["date"],
-          "description": p.get("summary", ""), "publisher": {"@type": "Organization", "name": "HYROX RDU"}, "mainEntityOfPage": f"https://{DOMAIN}/blog/{p['slug']}/"}
+          "description": p.get("summary", ""), "publisher": {"@type": "Organization", "name": "HYROX NC"}, "mainEntityOfPage": f"https://{DOMAIN}/blog/{p['slug']}/"}
     body = md_to_html(p["body"].replace("{root}", root).replace("{suffix}", suffix))
-    return f"""<title>{e(p["title"])} · HYROX RDU</title>
+    return f"""<title>{e(p["title"])} · HYROX NC</title>
 <meta name="description" content="{e(p.get("summary", "")[:300])}">
 <link rel="canonical" href="https://{DOMAIN}/blog/{p["slug"]}/">
 {FONTS}
@@ -664,10 +664,10 @@ def build_blog(site_dir, head, content_dir, root="../", suffix=""):
     def out(rel, text, title):
         path = os.path.join(site_dir, rel)
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        h = head.replace('<meta property="og:title" content="HYROX RDU">', f'<meta property="og:title" content="{e(title)}">')
+        h = head.replace('<meta property="og:title" content="HYROX NC">', f'<meta property="og:title" content="{e(title)}">')
         open(path, "w", encoding="utf-8").write(h + text + "\n</body>\n</html>\n")
 
-    out("blog/index.html", blog_index(posts, news, gyms, root, suffix), "HYROX RDU Blog")
+    out("blog/index.html", blog_index(posts, news, gyms, root, suffix), "HYROX NC Blog")
     sub = "../" + root
     for p in posts:
         out(f"blog/{p['slug']}/index.html", blog_post(p, news, gyms, sub, suffix), p["title"])

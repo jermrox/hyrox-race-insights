@@ -1,4 +1,4 @@
-/* HYROX RDU · shared styles for the account and owner pages (the home page inlines its own). */
+/* HYROX NC · shared styles for the account and owner pages (the home page inlines its own). */
 :root {
   --bg: #0d0c11; --surface: #15141b; --raised: #1e1d25; --fg: #ffffff; --muted: #9b9ca8; --line: #2a2933;
   --accent: #eafb04; --accent-fg: #0d0c11; --ok: #3fd29c; --warn: #ffb020; --bad: #ff6b6b;

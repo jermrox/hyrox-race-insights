@@ -132,7 +132,7 @@ def page(gyms, asof, root, suffix, domain):
         for r in M["rows"])
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": "North Carolina HYROX Training Club index",
           "description": f"Counts of the {n} official HYROX Training Clubs in North Carolina by city, club type, published information and opening hours.",
-          "url": f"https://{domain}/insights/", "dateModified": asof, "creator": {"@type": "Organization", "name": "HYROX RDU"}}
+          "url": f"https://{domain}/insights/", "dateModified": asof, "creator": {"@type": "Organization", "name": "HYROX NC"}}
     body = f"""
 <section class="clubhero">
   <div class="eyebrow">The NC HYROX index · updated {e(asof)}</div>
@@ -180,7 +180,7 @@ def page(gyms, asof, root, suffix, domain):
   });
 })();
 </script>"""
-    return f"""<title>HYROX in North Carolina by the numbers · {n} clubs, {M["cities"]} cities · HYROX RDU</title>
+    return f"""<title>HYROX in North Carolina by the numbers · {n} clubs, {M["cities"]} cities · HYROX NC</title>
 <meta name="description" content="The NC HYROX index: {n} official HYROX Training Clubs in {M['cities']} cities. Clubs by city and type, intro offers, HYROX class pages, verified membership prices and opening hours.">
 <link rel="canonical" href="https://{domain}/insights/">
 {FONTS}
@@ -201,7 +201,7 @@ def build(site_dir, head, root="../", suffix="", domain="hyroxnc.com"):
     data = json.load(open(os.path.join(site_dir, "data", "gyms.json"), encoding="utf-8"))
     path = os.path.join(site_dir, "insights", "index.html")
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    h = head.replace('<meta property="og:title" content="HYROX RDU">', '<meta property="og:title" content="HYROX in North Carolina, by the numbers · HYROX RDU">')
+    h = head.replace('<meta property="og:title" content="HYROX NC">', '<meta property="og:title" content="HYROX in North Carolina, by the numbers · HYROX NC">')
     open(path, "w", encoding="utf-8").write(h + page(data["gyms"], data["asOf"], root, suffix, domain) + "\n</body>\n</html>\n")
     sm = os.path.join(site_dir, "sitemap.xml")
     if os.path.exists(sm):

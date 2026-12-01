@@ -1,4 +1,4 @@
-"""Pricing review queue for the HYROX RDU agent.
+"""Pricing review queue for the HYROX NC agent.
 
     python tools/pricing_review.py site/data/gyms.json content/pricing/verified.json [--fetch]
 

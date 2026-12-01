@@ -1,4 +1,4 @@
-# HYROX RDU · backend setup (Supabase + hyroxnc.com)
+# HYROX NC · backend setup (Supabase + hyroxnc.com)
 
 The website is static (GitHub Pages). Everything people submit (sign-ups, questions, accounts, saved races, saved clubs,
 gym-owner claims and listing edits) lives in a free Supabase project. Until the project is connected, the site still works

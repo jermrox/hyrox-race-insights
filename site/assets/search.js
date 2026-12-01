@@ -1,4 +1,4 @@
-/* HYROX RDU · site-wide search box for club, city and directory pages.
+/* HYROX NC · site-wide search box for club, city and directory pages.
    <form class="sitesearch" data-base="../../" data-suffix=""> with an <input> and a <div class="sresults">.
    Suggests clubs, cities and counties from data/gyms.json and goes straight to their pages. */
 (() => {

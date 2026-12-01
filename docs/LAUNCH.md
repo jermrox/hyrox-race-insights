@@ -1,4 +1,4 @@
-# HYROX RDU launch checklist
+# HYROX NC launch checklist
 
 > **Status (1 Dec 2026):** live at **https://hyroxnc.com** (GitHub Pages, DNS and HTTPS done). Remaining: Enforce HTTPS tick, the Resend email records below, Supabase, Search Console. The site address is set by `SITE_DOMAIN` (default `hyroxnc.com`) in `tools/build_site.py`. hyroxrdu.com is still parked at Namecheap; to use it too, point it at the same records and add a redirect.
 
@@ -110,7 +110,7 @@ code from `content="…"` into the repository variable `GSC_VERIFICATION`, then 
 ## 8. Analytics (optional)
 
 The site already counts listing views and taps per club in Supabase (no cookies). For site-wide traffic:
-Google Analytics → **Admin → Create → Property** "HYROX RDU" → **Web** stream for `https://hyroxnc.com` →
+Google Analytics → **Admin → Create → Property** "HYROX NC" → **Web** stream for `https://hyroxnc.com` →
 copy the **Measurement ID** (`G-…`) into the repository variable `GA_MEASUREMENT_ID` and redeploy. It loads only
 for visitors without Do Not Track / Global Privacy Control, with ad features off, and the privacy page updates
 itself to say so.

@@ -1,4 +1,4 @@
-/* HYROX RDU · shared site client: Supabase auth + data, used by every page.
+/* HYROX NC · shared site client: Supabase auth + data, used by every page.
    Reads window.SITE.supabaseUrl / supabaseAnonKey. Without them (or without network access) every call
    resolves to a friendly "not connected" result so pages still work as a read-only guide. */
 window.RDU = (() => {

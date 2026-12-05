@@ -314,6 +314,7 @@ def club_page(g, gyms, asof, root, suffix, config):
 <main class="gut"><div class="wrap" style="display:grid;gap:22px">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{root}clubs/{suffix}">All clubs</a><span aria-hidden="true">/</span><a href="{root}cities/{slug(g["city"])}/{suffix}">{e(g["city"])}</a><span aria-hidden="true">/</span><span aria-current="page">{e(g["name"])}</span></nav>
   <section class="clubhero">
+    {logo_tile(g, root, "clogo lg")}
     <div class="tags">{tags}</div>
     <h1>{e(g["name"])}</h1>
     <div class="where">{e(addr)} · {e(g["county"])} County</div>
@@ -334,10 +335,19 @@ def club_page(g, gyms, asof, root, suffix, config):
 """
 
 
+def logo_tile(x, root, cls="clogo"):
+    """The club's own logo (from its website) on a light or dark tile; empty when we have none."""
+    lg = x.get("logo")
+    if not lg:
+        return ""
+    return (f'<span class="{cls}{" lt" if lg.get("tone") == "light" else ""}"><img src="{root}{e(lg["src"])}" alt="{e(x["name"])} logo" '
+            f'width="{lg.get("w", 200)}" height="{lg.get("h", 100)}" loading="lazy" decoding="async"></span>')
+
+
 def club_card(x, root, suffix):
     L = x.get("links") or {}
     tags = (["HYROX classes"] if L.get("hyrox") else []) + (["Free trial"] if L.get("trial") else []) + (["Verified prices"] if x["prices"] else []) + [type_label(x["type"])]
-    return (f'<div class="ccard"><a class="cover" href="{root}clubs/{slug(x["name"])}/{suffix}" aria-label="{e(x["name"])}"></a><h3>{e(x["name"])}</h3><span class="a">{e(x["street"])}, {e(x["city"])}</span>'
+    return (f'<div class="ccard"><a class="cover" href="{root}clubs/{slug(x["name"])}/{suffix}" aria-label="{e(x["name"])}"></a>{logo_tile(x, root, "clogo sm")}<h3>{e(x["name"])}</h3><span class="a">{e(x["street"])}, {e(x["city"])}</span>'
             + (f'<span class="d">{e(x["deals"][0]["text"][:110])}</span>' if x["deals"] else "")
             + '<span class="tags">' + "".join(f'<span class="tag">{e(t)}</span>' for t in tags) + '</span>'
             + f'<span class="row" style="justify-content:space-between"><span class="more">View club →</span><button class="pillbtn ghost small cmpbtn" type="button" data-compare="{e(x["id"])}" data-name="{e(x["name"])}">+ Compare</button></span></div>')

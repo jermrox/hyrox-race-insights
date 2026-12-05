@@ -72,3 +72,12 @@ footer { border-top: 1px solid var(--line); padding-block: 26px; font-size: 13px
 .kpi { background: var(--raised); border-radius: 14px; padding: 14px 16px; display: grid; gap: 2px; }
 .kpi b { font-family: var(--font-display); font-weight: 400; font-size: 42px; line-height: 1; color: var(--accent); }
 .kpi span { font-size: 13px; color: var(--muted); }
+
+/* Club logos, taken from each club's own website */
+.clogo { display: inline-grid; place-items: center; background: #fff; border-radius: 12px; padding: 8px 12px; border: 1px solid rgb(0 0 0 / 0.06); }
+.clogo.lt { background: #15141b; border-color: rgb(255 255 255 / 0.1); }
+.clogo img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.clogo.sm { height: 52px; max-width: 160px; margin-bottom: 4px; justify-self: start; }
+.clogo.sm img { max-height: 36px; }
+.clogo.lg { height: 92px; max-width: 280px; margin-bottom: 6px; }
+.clogo.lg img { max-height: 72px; }

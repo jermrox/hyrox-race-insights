@@ -22,10 +22,16 @@ SITE = {
     "pageSuffix": "",       # club page links end in a folder on the public site
     # Optional. Google Analytics 4 measurement ID (G-XXXXXXX): repository variable GA_MEASUREMENT_ID.
     # Loaded only for visitors whose browser doesn't send Do Not Track / Global Privacy Control; ad features off.
+    # Either can also go in content/google.json ({"gaId": "...", "gscVerification": "..."}); IDs, not secrets.
     "gaId": os.environ.get("GA_MEASUREMENT_ID", ""),
     # Optional. Google Search Console HTML-tag verification code: repository variable GSC_VERIFICATION.
     "gscVerification": os.environ.get("GSC_VERIFICATION", ""),
 }
+_g = os.path.join(HERE, "..", "content", "google.json")
+if os.path.exists(_g):
+    for _k, _v in json.load(open(_g)).items():
+        if _v and not SITE.get(_k):
+            SITE[_k] = _v
 
 HEAD = """<!doctype html>
 <html lang="en">
@@ -123,6 +129,9 @@ write(os.path.join(SITE_DIR, "index.html"),
 race = read("race_page.tpl.html")
 race = race.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
 race = race.replace("<title>Hyrox Race Insights</title>", f"<title>Race analyser · {SITE['brand']}</title>")
+race = race.replace(f"<title>Race analyser · {SITE['brand']}</title>", f"<title>Race analyser · {SITE['brand']}</title>\n"
+                    f'<meta name="description" content="Find your HYROX result from any race since 2018 and see where you gained and lost time against your category, event by event.">\n'
+                    f'<link rel="canonical" href="https://{SITE["domain"]}/race/">', 1)
 race = race.replace("family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700", "family=Hanken+Grotesk:wght@400;500;600;700&family=Bebas+Neue")
 race = race.replace('--font-display: "Space Grotesk", "Inter", system-ui, sans-serif;', '--font-display: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;')
 race = race.replace('--font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;', '--font-body: "Hanken Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;')
@@ -201,4 +210,18 @@ NOT_FOUND = """<title>Page not found · HYROX NC</title>
 </div></main>
 <script>document.getElementById("nf").onsubmit = e => { e.preventDefault(); location.href = "/#search=" + encodeURIComponent(e.target.q.value); };</script>"""
 write(os.path.join(SITE_DIR, "404.html"), HEAD + NOT_FOUND + FOOT)
+# Sitemap: give every URL a last-modified date (club data date; blog posts use their own date).
+_sm = os.path.join(SITE_DIR, "sitemap.xml")
+if os.path.exists(_sm):
+    import datetime as _dt
+    _asof = json.load(open(os.path.join(SITE_DIR, "data", "gyms.json"))).get("asOf", "")
+    try:
+        _day = _dt.datetime.strptime(_asof, "%d %b %Y").date().isoformat()
+    except ValueError:
+        _day = _dt.date.today().isoformat()
+    def _lastmod(m):
+        u = m.group(1)
+        d = re.search(r"/blog/(\d{4}-\d{2}-\d{2})-", u)
+        return f"<url><loc>{u}</loc><lastmod>{d.group(1) if d else _day}</lastmod></url>"
+    write(_sm, re.sub(r"<url><loc>([^<]+)</loc></url>", _lastmod, open(_sm).read()))
 print("built", os.path.normpath(SITE_DIR))

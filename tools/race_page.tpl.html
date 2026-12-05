@@ -180,7 +180,7 @@ footer a { color: inherit; }
   const flag = nat => (nat || "").split(",").map(n => FLAGS[n.trim().toUpperCase()] || "").join(" ").trim();
 
   let index = [], raceData = null, rows = [], athlete = null, cmpAge = false, hr = null, example = false;
-  const cache = new Map();
+  const cache = new Map(); let loadSeq = 0;
 
   // --- tooltip
   const tip = $("tip");
@@ -214,7 +214,14 @@ footer a { color: inherit; }
   async function selectRace(id, preferCat, showExample) {
     const meta = index.find(r => r.id === id);
     $("status").textContent = `Loading ${raceName(meta)}…`;
-    if (!cache.has(id)) cache.set(id, await (await fetch(`data/${id}.json`)).json());
+    const seq = ++loadSeq;   // a newer pick wins even if this download finishes last
+    if (!cache.has(id)) {
+      let d;
+      try { const res = await fetch(`data/${id}.json`); if (!res.ok) throw new Error(res.status); d = await res.json(); }
+      catch (e) { if (seq === loadSeq) $("status").textContent = `Couldn't load ${raceName(meta)}. Check your connection and pick the race again.`; return; }
+      cache.set(id, d);
+    }
+    if (seq !== loadSeq) return;
     raceData = cache.get(id);
     const order = ["male|open","female|open","male|pro","female|pro","male|doubles","female|doubles","mixed|doubles","male|pro_doubles","female|pro_doubles","mixed|pro_doubles"];
     const keys = Object.keys(raceData).sort((a, b) => (order.indexOf(a) + 99) % 109 - (order.indexOf(b) + 99) % 109);

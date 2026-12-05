@@ -16,4 +16,5 @@ python3 "$ROOT/tools/enrich_gyms.py" official_todo.json enriched_official.json
 python3 "$ROOT/tools/build_gyms.py" "$ROOT/site/data"
 python3 "$ROOT/tools/link_gyms.py" "$ROOT/site/data/gyms.json"
 python3 "$ROOT/tools/price_plans.py" "$ROOT/site/data/gyms.json"
+python3 "$ROOT/tools/fetch_logos.py" "$ROOT/site/data/gyms.json" || echo "Logo fetch failed; clubs show initials instead."
 echo "Club data refreshed: $COUNT clubs collected."

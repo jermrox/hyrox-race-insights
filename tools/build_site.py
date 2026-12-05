@@ -33,8 +33,10 @@ HEAD = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="__FAVICON__">
-<link rel="apple-touch-icon" href="__TOUCH__">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="/favicon-192x192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <meta property="og:title" content="HYROX NC">
 <meta property="og:description" content="The North Carolina HYROX club index: every official HYROX Training Club with verified membership prices, intro offers, hours and booking links.">
 <meta property="og:image" content="https://__DOMAIN__/brand/og-image.png">
@@ -47,9 +49,6 @@ __EXTRA_HEAD__</head>
 FOOT = "\n</body>\n</html>\n"
 
 
-import base64
-def _data_uri(path, mime):
-    return f"data:{mime};base64," + base64.b64encode(open(path, "rb").read()).decode()
 _extra = ""
 if SITE.get("gscVerification"):
     _extra += f'<meta name="google-site-verification" content="{SITE["gscVerification"]}">\n'
@@ -60,8 +59,6 @@ if SITE.get("gaId"):
                'window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag("js",new Date());'
                f'gtag("config","{_ga}",{{allow_google_signals:false,allow_ad_personalization_signals:false}});}})();</script>\n')
 HEAD = HEAD.replace("__EXTRA_HEAD__", _extra).replace("__DOMAIN__", SITE["domain"])
-HEAD = HEAD.replace("__FAVICON__", _data_uri(os.path.join(HERE, "brand", "hyroxnc-icon-64.png"), "image/png")) \
-           .replace("__TOUCH__", _data_uri(os.path.join(HERE, "brand", "hyroxnc-icon-180.png"), "image/png"))
 
 
 def read(name):
@@ -77,7 +74,10 @@ CONFIG_TAG = f"<script>window.SITE = {json.dumps(SITE)};</script>"
 
 # Shared assets and custom domain
 shutil.copytree(os.path.join(HERE, "assets"), os.path.join(SITE_DIR, "assets"), dirs_exist_ok=True)
-shutil.copytree(os.path.join(HERE, "brand"), os.path.join(SITE_DIR, "brand"), dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.py"))
+shutil.copytree(os.path.join(HERE, "brand"), os.path.join(SITE_DIR, "brand"), dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.py", "icons"))
+# Favicons and app icons at the site root: Google Search only shows a favicon it can fetch from a real URL.
+for _f in os.listdir(os.path.join(HERE, "brand", "icons")):
+    shutil.copy(os.path.join(HERE, "brand", "icons", _f), os.path.join(SITE_DIR, _f))
 if SITE.get("domain"):
     write(os.path.join(SITE_DIR, "CNAME"), SITE["domain"] + "\n")
 
@@ -109,7 +109,15 @@ page = page.replace("/*LEAFLET_CSS*/", read("leaflet.css") + "\n" + read("mc.css
 page = page.replace("https://hyroxrdu.com/", f"https://{SITE['domain']}/").replace("<!--SITE_CONFIG-->", "").replace("<!--CITY_LINKS-->", CITY_LINKS)
 page = page.replace("<script>window.SITE = Object.assign(", f"<script>window.SITE = {json.dumps(SITE)}; window.SITE = Object.assign(", 1)
 page = page.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
-write(os.path.join(SITE_DIR, "index.html"), HEAD + page + FOOT)
+# Home page only: tells Google the site name and logo to show in search results.
+_d = SITE["domain"]
+SITE_LD = json.dumps([
+    {"@context": "https://schema.org", "@type": "WebSite", "name": SITE["brand"], "alternateName": "HYROX North Carolina",
+     "url": f"https://{_d}/"},
+    {"@context": "https://schema.org", "@type": "Organization", "name": SITE["brand"], "url": f"https://{_d}/",
+     "logo": f"https://{_d}/android-chrome-512x512.png"}])
+write(os.path.join(SITE_DIR, "index.html"),
+      HEAD.replace("</head>", f'<script type="application/ld+json">{SITE_LD}</script>\n</head>', 1) + page + FOOT)
 
 # Race analyser
 race = read("race_page.tpl.html")
@@ -176,8 +184,9 @@ write(os.path.join(SITE_DIR, "race", "index.html"), HEAD + race + SAVE_JS + FOOT
 write(os.path.join(SITE_DIR, "manifest.webmanifest"), json.dumps({
     "name": "HYROX NC", "short_name": "HYROX NC", "description": "The North Carolina HYROX club index",
     "start_url": "/", "display": "standalone", "background_color": "#0d0c11", "theme_color": "#0d0c11",
-    "icons": [{"src": "/brand/hyroxnc-icon-180.png", "sizes": "180x180", "type": "image/png"},
-              {"src": "/brand/hyroxnc-icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1))
+    "icons": [{"src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png"},
+              {"src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png"},
+              {"src": "/maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1))
 NOT_FOUND = """<title>Page not found · HYROX NC</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">

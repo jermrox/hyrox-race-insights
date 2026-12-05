@@ -28,6 +28,8 @@ HYROX NC is an independent community guide and is not affiliated with HYROX. Clu
 - [Map and search]({u("")}): every club on a map, filterable by city, offer, free trial and price
 - [All clubs]({u("clubs/")}): A to Z directory grouped by city
 - [NC HYROX index]({u("insights/")}): clubs by city and county, clubs per 100,000 residents, what clubs publish
+- [Fastest and slowest HYROX courses]({u("race/courses/")}): every race compared by median Open finish against its season, men and women
+- [Open HYROX resources]({u("resources/")}): open-source HYROX repos, results datasets and research, with licenses
 - [Free trials]({u("free-trials/")}): clubs with a free class or drop-in
 - [Compare clubs]({u("compare/")}): side by side prices, offers and hours
 - [Race time calculator]({u("calculator/")}): finish time benchmarks from open HYROX results

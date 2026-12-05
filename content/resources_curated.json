@@ -1,0 +1,128 @@
+{
+ "_note": "Hand-picked HYROX open resources. tools/find_resources.py merges these with a fresh GitHub search and writes content/resources.json. 'cat' is one of: data, analysis, tools, training, research. 'use' says how hyroxnc.com uses it, if at all.",
+ "github": {
+  "vmatei2/pyrox-client": {
+   "cat": "data",
+   "use": "Powers our race analyser, race benchmarks and course comparison.",
+   "pin": true
+  },
+  "imterence/hyrox_analysis": {
+   "cat": "analysis"
+  },
+  "JamesIves/hyrox-race-insights": {
+   "cat": "analysis",
+   "use": "The project this site grew from."
+  },
+  "JeffG05/Hyrox-Data-Analysis": {
+   "cat": "analysis"
+  },
+  "SJbrou/hyrox_scraper": {
+   "cat": "data"
+  },
+  "prigio/hyrox_splunk": {
+   "cat": "analysis"
+  },
+  "eduardo-jimenez/HyroxWebScraper": {
+   "cat": "data"
+  },
+  "nataliadzwonkowska/hyrox-performance-analysis": {
+   "cat": "analysis"
+  },
+  "kasiakicler/hyrox-performance-intelligence-platform": {
+   "cat": "analysis"
+  },
+  "jebberwocky/hyrox-stats": {
+   "cat": "analysis"
+  },
+  "DomFo/hyrox_research": {
+   "cat": "analysis"
+  },
+  "johnpapa/hyrox-predictor": {
+   "cat": "tools",
+   "desc": "Finish-time predictor for HYROX from your run and station times."
+  },
+  "akashhyadav/Hyrox-Race-Forge": {
+   "cat": "tools"
+  },
+  "Martsablon/hyrox-race-simulator": {
+   "cat": "tools"
+  },
+  "RomarQ/wall-ball-judge": {
+   "cat": "tools"
+  },
+  "RomanBoegli/OpenWOD": {
+   "cat": "training"
+  },
+  "k-schmidt/Garmin-Workout-Pipeline": {
+   "cat": "training"
+  },
+  "NolioApp/nolio-mcp": {
+   "cat": "training"
+  },
+  "opensportcoach/opensportcoach": {
+   "cat": "training"
+  },
+  "ebertoburgos/hyrox-coach-mcp": {
+   "cat": "training"
+  },
+  "fisha1616/hyrox-training-skill": {
+   "cat": "training"
+  },
+  "mwhitham/ath": {
+   "cat": "tools"
+  },
+  "moose-lab/awesome-sports-ai": {
+   "cat": "research"
+  }
+ },
+ "web": [
+  {
+   "name": "HYROX official results",
+   "url": "https://results.hyrox.com/",
+   "cat": "data",
+   "license": "HYROX terms",
+   "desc": "The official results service every open dataset is built from. Search any athlete or race here.",
+   "use": "Source of the public results that pyrox-client loads."
+  },
+  {
+   "name": "HYROX Kaggle results dataset",
+   "url": "https://www.kaggle.com/datasets/jgug05/hyrox-results",
+   "cat": "data",
+   "license": "see Kaggle page",
+   "desc": "Race results with splits for seasons 4 to 6 as downloadable tables."
+  },
+  {
+   "name": "HYRESULT",
+   "url": "https://www.hyresult.com/",
+   "cat": "analysis",
+   "license": "website",
+   "desc": "Athlete and race search with split breakdowns and rankings."
+  },
+  {
+   "name": "HYROX PRO and ELITE performance across seasons 1 to 7",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13409289/",
+   "cat": "research",
+   "license": "open access",
+   "desc": "Peer-reviewed study of how top-level HYROX times and pacing changed season to season."
+  },
+  {
+   "name": "HYROX race courses compared (hyroxcoursecorrect)",
+   "url": "https://github.com/dutchdutchdutch/hyroxcoursecorrect",
+   "cat": "analysis",
+   "license": "no license",
+   "desc": "Venue normalisation for HYROX races. Our course page uses the same idea with its own code.",
+   "use": "Inspired our fastest and slowest courses page."
+  }
+ ],
+ "skip": [
+  "xhorxhi-mene/Hacktoberfest26-Hyrox",
+  "shubhXlab/forgefit-studio",
+  "apradosgrx/boxmanager",
+  "FilledStacks/crush-hyrox-pages",
+  "solone313/hyroxwithjihwan",
+  "toroscemre/HyroxTraining",
+  "joaocssampaio/Sistema-de-treinos-HYROX-planner-",
+  "ginobaltazar7/hyrox-databricks-port",
+  "paulhedberg91/HYROX-Simulering-PACE"
+ ]
+}

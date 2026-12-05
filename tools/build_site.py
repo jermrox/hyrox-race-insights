@@ -105,6 +105,8 @@ print("blog posts:", build_clubs.build_blog(SITE_DIR, HEAD, os.path.join(HERE, "
 import build_landing, build_insights
 print("insights:", build_insights.build(SITE_DIR, HEAD, domain=SITE["domain"])["n"], "clubs")
 print("landing pages:", build_landing.build(SITE_DIR, HEAD, os.path.join(HERE, "..", "content", "race_benchmarks.json"), domain=SITE["domain"]))
+import build_resources
+print("courses and resources:", build_resources.build(SITE_DIR, HEAD, os.path.join(HERE, "..", "content"), domain=SITE["domain"]))
 import build_llms
 print("llms.txt:", build_llms.build(SITE_DIR, domain=SITE["domain"]), "clubs")
 CITY_LINKS = build_clubs.city_links(json.load(open(os.path.join(SITE_DIR, "data", "gyms.json")))["gyms"])

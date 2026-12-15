@@ -58,6 +58,12 @@ jobs:
           BRIGHTDATA_ZONE: ${{ vars.BRIGHTDATA_ZONE || 'web_unlocker1' }}
         run: python tools/crawl_news.py site/data
 
+      - name: Download the latest race results
+        run: python tools/export_races.py site/race/data
+
+      - name: Index results by athlete
+        run: python tools/build_athletes.py site/race/data site/results/a
+
       - name: Build pages
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
@@ -65,9 +71,6 @@ jobs:
           GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
           GSC_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
         run: python tools/build_site.py
-
-      - name: Download the latest race results
-        run: python tools/export_races.py site/race/data
 
       - uses: actions/configure-pages@v5
 

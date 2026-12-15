@@ -199,10 +199,17 @@ footer a { color: inherit; }
     index = await res.json();
     const seasons = [...new Set(index.map(r => r.season))].sort((a, b) => b - a);
     $("season").innerHTML = seasons.map(s => `<option value="${s}">Season ${s}</option>`).join("");
-    const start = index.find(r => r.id === "s8-stockholm-2025") || index[0];
+    // A link from the results pages: /race/?race=ID&cat=male|open&name=Smith, Ryan&t=4646
+    const q = new URLSearchParams(location.search), want = index.find(r => r.id === q.get("race"));
+    const start = want || index.find(r => r.id === "s8-stockholm-2025") || index[0];
     $("season").value = start.season;
     fillRaces(start.id);
-    await selectRace(start.id, "male|open", true);
+    await selectRace(start.id, want && q.get("cat") || "male|open", !want);
+    if (want && raceData) {
+      const t = +q.get("t"), nm = q.get("name") || "", k = $("cat").value;
+      const r = (raceData[k] || []).find(r => r[0] === nm && (!t || r[3] === t)) || (raceData[k] || []).find(r => r[0] === nm);
+      if (r) setAthlete(r); else if (nm) { nameInput.value = nm; showSuggest(); }
+    }
   }
   function fillRaces(selectedId) {
     const s = +$("season").value;
@@ -224,7 +231,8 @@ footer a { color: inherit; }
     if (seq !== loadSeq) return;
     raceData = cache.get(id);
     const order = ["male|open","female|open","male|pro","female|pro","male|doubles","female|doubles","mixed|doubles","male|pro_doubles","female|pro_doubles","mixed|pro_doubles"];
-    const keys = Object.keys(raceData).sort((a, b) => (order.indexOf(a) + 99) % 109 - (order.indexOf(b) + 99) % 109);
+    const rank = k => { const i = order.indexOf(k); return i < 0 ? 99 : i; };
+    const keys = Object.keys(raceData).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
     $("cat").innerHTML = keys.map(k => { const [g, d] = k.split("|"); return `<option value="${k}">${CAT_LABEL[g] || g} ${DIV_LABEL[d] || d} · ${raceData[k].length.toLocaleString()}</option>`; }).join("");
     $("cat").value = keys.includes(preferCat) ? preferCat : keys[0];
     selectCat(showExample);

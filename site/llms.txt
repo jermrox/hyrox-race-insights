@@ -9,6 +9,7 @@ HYROX NC is an independent community guide and is not affiliated with HYROX. Clu
 - [Map and search](https://hyroxnc.com/): every club on a map, filterable by city, offer, free trial and price
 - [All clubs](https://hyroxnc.com/clubs/): A to Z directory grouped by city
 - [NC HYROX index](https://hyroxnc.com/insights/): clubs by city and county, clubs per 100,000 residents, what clubs publish
+- [HYROX results](https://hyroxnc.com/results/): every HYROX result since 2018, searchable by athlete, with a page per race (winners, top 10, full results)
 - [Fastest and slowest HYROX courses](https://hyroxnc.com/race/courses/): every race compared by median Open finish against its season, men and women
 - [Open HYROX resources](https://hyroxnc.com/resources/): open-source HYROX repos, results datasets and research, with licenses
 - [Free trials](https://hyroxnc.com/free-trials/): clubs with a free class or drop-in

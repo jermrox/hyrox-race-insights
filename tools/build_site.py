@@ -107,6 +107,8 @@ print("insights:", build_insights.build(SITE_DIR, HEAD, domain=SITE["domain"])["
 print("landing pages:", build_landing.build(SITE_DIR, HEAD, os.path.join(HERE, "..", "content", "race_benchmarks.json"), domain=SITE["domain"]))
 import build_resources
 print("courses and resources:", build_resources.build(SITE_DIR, HEAD, os.path.join(HERE, "..", "content"), domain=SITE["domain"]))
+import build_results
+print("results pages:", build_results.build(SITE_DIR, HEAD, domain=SITE["domain"]))
 import build_llms
 print("llms.txt:", build_llms.build(SITE_DIR, domain=SITE["domain"]), "clubs")
 CITY_LINKS = build_clubs.city_links(json.load(open(os.path.join(SITE_DIR, "data", "gyms.json")))["gyms"])
@@ -189,7 +191,7 @@ race = race.replace("Analysis from <a href=\"https://github.com/jermrox/hyrox-ra
 race = race.replace("<h1>Hyrox Race Insights</h1>", "<h1>Race analyser</h1>")
 race = race.replace("Seasons 8–9, ", "every HYROX season since 2018, ")
 race = re.sub(r"snapshot of \d+ \w+ \d{4}", "refreshed weekly", race)
-race = race.replace('<a href="./" aria-current="page">Race analyser</a></nav>', '<a href="./" aria-current="page">Race analyser</a><a href="../account/">My account</a></nav>')
+race = race.replace('<a href="./" aria-current="page">Race analyser</a></nav>', '<a href="./" aria-current="page">Race analyser</a><a href="../results/">Results</a><a href="../account/">My account</a></nav>')
 write(os.path.join(SITE_DIR, "race", "index.html"), HEAD + race + SAVE_JS + FOOT)
 # Web app manifest and a 404 page (GitHub Pages serves /404.html for any missing path)
 write(os.path.join(SITE_DIR, "manifest.webmanifest"), json.dumps({
